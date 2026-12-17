@@ -1,0 +1,102 @@
+{
+  "first_filtration": {
+    "61": 7,
+    "62": 7,
+    "68": 8,
+    "69": 8,
+    "131": 9,
+    "132": 9,
+    "133": 11,
+    "135": 10,
+    "199": 12,
+    "200": 11,
+    "201": 12
+  },
+  "sigma_61_8_then_Sq64": [
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "raw_matrices_by_bottom_masks_1_2_3": {
+    "nu": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "W": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "U135_10_top_corrections": {
+    "h_2 h_5^2": [
+      0,
+      0
+    ],
+    "h_1^2 h_6": [
+      0,
+      0
+    ]
+  },
+  "h1_h6_on_U136_11": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "by_pinch_for_bottom_1_or_3": {
+    "h_1^2 h_6": 0,
+    "h_2 h_5^2": 1
+  },
+  "U201_through_filtration_11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "U199_12_eta": [
+    32,
+    0
+  ],
+  "conditional_on_the_input_and_compatible_extensions": {
+    "old_detection": [
+      12,
+      3
+    ],
+    "new_detection": [
+      13,
+      1
+    ],
+    "new_independent_residues": 1
+  }
+}

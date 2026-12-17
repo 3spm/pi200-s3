@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Independent ledger subtraction for the newly promoted incoming d3.\nThe geometric bridge and the inherited project hypotheses are premises;\nrelation rank itself is never counted as a lost homotopy class.\n",
+  "new_source": [
+    201,
+    20,
+    8
+  ],
+  "target": [
+    200,
+    23
+  ],
+  "nonzero_target_functional": 28,
+  "exact_target_B2": [],
+  "new_uniform_incoming_rank_lower_bound": 1,
+  "previous_paid_incoming_rank_at23": 0,
+  "previous_paid_outgoing_length_rank_at23": 0,
+  "independent_additional_length_credit": 1,
+  "old_band_E3_dimension": 28,
+  "old_band_length_allowance": 26,
+  "new_band_length_allowance": 25,
+  "unchanged_outside_band_length_allowance": 52,
+  "old_global_length": 78,
+  "new_global_length": 77,
+  "old_global_generators": 74,
+  "new_global_generators": 74,
+  "new_generator_credit": 0,
+  "generator_overlap_explanation": "The new incoming image may be line16, exactly the paid h0 image from22 to23; the repaired finite point realizes that overlap.",
+  "ceilings_under_inherited_project_hypotheses": {
+    "L": 77,
+    "G": 74,
+    "a": 74,
+    "b": 38
+  },
+  "input_sha256": {
+    "higher_comparison_workspace/computation/audit_length_credit.py": "aeaa73aada484dad6b3a8ff65f45352c01d46caf37a6881751b6df7f1137e6a4",
+    "higher_comparison_workspace/computation/promoted431/relations.json": "bebcefc0f32557f55666322bd419bd24932f71224c833b3fbd454e3500ea3708",
+    "higher_comparison_workspace/computation/independent_candidate_polynomial.json": "ccd87c66ff3fffb1db5fef28c9fd2c465051b1ab91dc7593327ccbb349cae4ed",
+    "filtration20_26_workspace/primary/band_primary_certificate.json": "e240e54d5cdf5baace96b31ea89d4170729340e5c12a2ff091a8305c92ccbdf6",
+    "filtration20_26_workspace/audit_d3/independent_audit.json": "2a140185812c833f7f191d3f0fb2ec865fb0b86afc8c241dd30b1f52979e7486",
+    "filtration20_26_workspace/root/run430/U_d3_current.json": "1d669e59926655d79d041abfeeada5d5156fff9fcb1eecfcb99dd890d680329e",
+    "higher_comparison_workspace/computation/promoted431/point.json": "8f9d2c423d22fa9ee8fb316396aaf46b8c2c57fff6e9ff061b33dcbf1204be48",
+    "higher_comparison_workspace/computation/promoted431/necessary_point_replay.json": "1697f8411e91313f155d95bb0220bbb4a36035e0c0a16b222747922180b51fc1",
+    "upper_merged_workspace/work/global_rank_20261214/operations/doubling_certificate.json": "9f0d71356166958019268cb7b2eb46ab944b2a4aebec3a8b6f98a988974fa4ec"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "primary_header": [
+    25,
+    48,
+    166,
+    204
+  ],
+  "primary_overlap": 1955,
+  "secondary_width": 19,
+  "secondary_equations": 66215,
+  "hashes": {
+    "hidden.cpp": "229065d90014a8a264e37772f5c6306d78642188e14bccfc179b59e2d13649b6",
+    "power28.alg": "e39cda330b8ffd5ea9cd744114f07f09762adb5c4fd020fcce2409edce9089cf",
+    "extended.res": "8523078a6e077f8b27be9b8f91ce4ed29ce1914b7cb5d4eb2f5c612d66985af6",
+    "extended.json": "2aef14d28c7c89955e4e078a16ce1a1a7b2a83f1e40cd39634d1edcf9efa084b"
+  }
+}

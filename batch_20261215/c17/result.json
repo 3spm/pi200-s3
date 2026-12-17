@@ -1,0 +1,39 @@
+{
+  "ordinary_resolution_sha256": "88b668771761afd86fde141f4d7e73b5d84c1a28ff39f1e4e3741f585e2ca222",
+  "distinct_secondary_rows": 3664,
+  "witnesses": 111,
+  "d2_on_195_14_first": 45,
+  "sigma_source": 3,
+  "sigma_on_194_17": [
+    146,
+    12,
+    112,
+    96,
+    0
+  ],
+  "test_mask": 130,
+  "hidden_test_on_inputs_1_4_8_32": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "nu_cone_test_zero_on": [
+    4,
+    8,
+    32,
+    2,
+    20,
+    67
+  ],
+  "eta_cone_bit2_zero_on": 3,
+  "bit128_of_d3_on_U202_15": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

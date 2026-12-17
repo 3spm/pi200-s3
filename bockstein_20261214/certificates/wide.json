@@ -1,0 +1,443 @@
+{
+  "programs": {
+    "driver.py": "315f4192417d535be579079717e042179968767d51b3db0352e2288758231c2c",
+    "compact.cpp": "b263034852a710603bbdc527e1773ca05aa8fcf2dae038e31fe07e601f393f20",
+    "match.py": "92f186b83175acb50e4f80e09d9583b4f095eb50e38a53c62243eb9f85946a8c"
+  },
+  "stages": [
+    {
+      "stage": 35,
+      "diagonal": [
+        35,
+        239,
+        6,
+        51112,
+        51106,
+        94919,
+        43813,
+        237
+      ],
+      "next_kernel": [
+        35,
+        240,
+        -1,
+        0,
+        53237,
+        98942,
+        45705,
+        242
+      ],
+      "generators": 408,
+      "hashes": {
+        "stage35.bin": "21a8682252da2e71c5eb4de7f8e1b7ef762983ca2c8850a67be830ae828e8f0c",
+        "rows35.txt": "04735fc0332ac44be3d5344362baf8f5630bdf1bb12666d228e4efa4303e707d",
+        "sq35.txt": "3cfc7ea216097067c280de92cd9d13116c9fff17f9ea107856b7c05af631d01a",
+        "dg35.bin": "036b078a09e898898e292213acdc57995f49b591c976082df47d57af9ae98ecf"
+      },
+      "timestamp": "2026-12-13T14:47:39.084319+00:00"
+    },
+    {
+      "stage": 36,
+      "diagonal": [
+        36,
+        240,
+        8,
+        45705,
+        45697,
+        84628,
+        38931,
+        227
+      ],
+      "next_kernel": [
+        36,
+        241,
+        -1,
+        0,
+        47330,
+        87682,
+        40352,
+        238
+      ],
+      "generators": 396,
+      "hashes": {
+        "stage36.bin": "bbca8bfc7e8570cced5ddc66a3d91d47ea92cb04806e98fdeae6a48082ff1b8e",
+        "rows36.txt": "77d6b71612ba49ee57a3e592502a21b47cf1f9dd040cf2d61ccdd95d128fd78b",
+        "sq36.txt": "79141444005c647e094aa7fc609d8640c80ff27a63704750a1dd2f314b1a3ff4",
+        "dg36.bin": "a412cb9b13c13170fc1b8c37af4873513fc13e8a208d50b474ed2c294c8d0749"
+      },
+      "timestamp": "2026-12-14T21:32:19.850683+00:00"
+    },
+    {
+      "stage": 37,
+      "diagonal": [
+        37,
+        241,
+        9,
+        40352,
+        40343,
+        78084,
+        37741,
+        219
+      ],
+      "next_kernel": [
+        37,
+        242,
+        -1,
+        0,
+        42115,
+        81522,
+        39407,
+        220
+      ],
+      "generators": 391,
+      "hashes": {
+        "stage37.bin": "db265d3a0e3b9351a929f586d1d67b76d1b82acc7c227419023e0d8d78c09d52",
+        "rows37.txt": "19da6dfa6c25f26683878d782da934d52d6143407413d258447b9bbec13b86ab",
+        "sq37.txt": "b438aeb32a5df18705edb49ad8eb7cf77ae19914657da5ddf01df3358d4a8870",
+        "dg37.bin": "9c72575a01f5292d63030f237265d27b289be59444d04f7d8294b8da02122e27"
+      },
+      "timestamp": "2026-12-14T21:32:37.730777+00:00"
+    },
+    {
+      "stage": 38,
+      "diagonal": [
+        38,
+        242,
+        7,
+        39407,
+        39400,
+        76275,
+        36875,
+        206
+      ],
+      "next_kernel": [
+        38,
+        243,
+        -1,
+        0,
+        40891,
+        79159,
+        38268,
+        214
+      ],
+      "generators": 384,
+      "hashes": {
+        "stage38.bin": "4401a7b1a9e855de51ad5b6a546e8bee95a630a1d1b16d17a34d3c2b9a2a84b3",
+        "rows38.txt": "36111463712186bc5e38b0f9f707774bcfeb5c4f24da265675bda749c12ab682",
+        "sq38.txt": "40e148125eb57a42aab6e4803ba50ce07a704c8046baf451917c9931c028e7f8",
+        "dg38.bin": "b1825a4582e021c8e25aeb21d4eef674f5b800b77fba8d542a7bfdf575ca02da"
+      },
+      "timestamp": "2026-12-14T21:32:54.010993+00:00"
+    },
+    {
+      "stage": 39,
+      "diagonal": [
+        39,
+        243,
+        7,
+        38268,
+        38261,
+        70852,
+        32591,
+        196
+      ],
+      "next_kernel": [
+        39,
+        244,
+        -1,
+        0,
+        39863,
+        73861,
+        33998,
+        208
+      ],
+      "generators": 372,
+      "hashes": {
+        "stage39.bin": "f7f4fd015339fbe91598ce7a0a4d882f9cd4bde2bb268d563ab52c028e577325",
+        "rows39.txt": "6058dcb6e918c3a3ac6848fbb5b3ae02a04ae5010b48394caa131436324815b6",
+        "sq39.txt": "e8689c5da0016c462c1f14cd5b49a187f28b6b8954f7d6df8e76ae224d105c2f",
+        "dg39.bin": "c7bb77792d7482d839e94f3718a1a3bb8ab093eefec2650917255985a667c242"
+      },
+      "timestamp": "2026-12-14T21:33:16.165647+00:00"
+    },
+    {
+      "stage": 40,
+      "diagonal": [
+        40,
+        244,
+        7,
+        33998,
+        33991,
+        62787,
+        28796,
+        196
+      ],
+      "next_kernel": [
+        40,
+        245,
+        -1,
+        0,
+        35278,
+        65180,
+        29902,
+        196
+      ],
+      "generators": 357,
+      "hashes": {
+        "stage40.bin": "d6314dac91013b329ea200bcdf2ff04daa1196ce82d5384e39c490eda73b133d",
+        "rows40.txt": "1320bd3cfa3fc0abd3f0f28d70e9d5be7b1e45897f8a7300db23c4a574fd6ec3",
+        "sq40.txt": "50bb2eb0b47cf905dbfd9b3c9f51dc0d9d1a9069532af998cc90f25dca681298",
+        "dg40.bin": "10fb59b2fc81894b02330d46ceaf3282cf3768407d9cf835ce0568b6f0c6357e"
+      },
+      "timestamp": "2026-12-14T21:33:34.446754+00:00"
+    },
+    {
+      "stage": 41,
+      "diagonal": [
+        41,
+        245,
+        10,
+        29902,
+        29892,
+        57905,
+        28013,
+        178
+      ],
+      "next_kernel": [
+        41,
+        246,
+        -1,
+        0,
+        31267,
+        60570,
+        29303,
+        180
+      ],
+      "generators": 344,
+      "hashes": {
+        "stage41.bin": "6b3854c9395a2f15ea4f65dd1ce6bd965ab73c4ff29b45bb3381fd881e19f5f2",
+        "rows41.txt": "4e4a899f08ad305b5ac60ddb0ab6f78b062d959066c7cb4d45cffffd542c6366",
+        "sq41.txt": "4044334e424b24a43ab0ae3b762bf564ca666cc6dab40e087189d07117a80ec2",
+        "dg41.bin": "85d1d3ad2f5b4c9c8e7747f340a8d1ad3bd0d42cc744e4cdcc846f2924139168"
+      },
+      "timestamp": "2026-12-14T21:33:49.353208+00:00"
+    },
+    {
+      "stage": 42,
+      "diagonal": [
+        42,
+        246,
+        7,
+        29303,
+        29296,
+        56773,
+        27477,
+        172
+      ],
+      "next_kernel": [
+        42,
+        247,
+        -1,
+        0,
+        30336,
+        58787,
+        28451,
+        184
+      ],
+      "generators": 330,
+      "hashes": {
+        "stage42.bin": "d75e57a8ff14b7bce5f68322d6e3a4d0a647c96e51838bbaed6148177b7f3cc5",
+        "rows42.txt": "3d5f5f285ef995fffc317801f5b84f73637b467aab9018fd270dba4bc6ddf095",
+        "sq42.txt": "161d1e4b9654a701c1a127ac9d009cdffde98fabc049f0d3b4fbc4b342d0f139",
+        "dg42.bin": "36e2b330bf12c90dbb907fe5f775cc623ef7c22ca5d2566137d63600f97abb77"
+      },
+      "timestamp": "2026-12-14T21:34:02.890476+00:00"
+    },
+    {
+      "stage": 43,
+      "diagonal": [
+        43,
+        247,
+        7,
+        28451,
+        28444,
+        52626,
+        24182,
+        169
+      ],
+      "next_kernel": [
+        43,
+        248,
+        -1,
+        0,
+        29736,
+        55054,
+        25318,
+        170
+      ],
+      "generators": 313,
+      "hashes": {
+        "stage43.bin": "aa3ac3c028bc0c632dc74fae4f8bba51cbe700a9e3b36e5b82a0c6dd552f60f9",
+        "rows43.txt": "5154b349227804e89a4a397c46c4fa4aa26edf9011c5e4acdac54ec9544df4b4",
+        "sq43.txt": "d1c06718eba15fe8220fbdd34211701785b7ec7b68bc41e9e561400b7b37c152",
+        "dg43.bin": "736ccdd04989dfd03092ccb66d488fa07cf4b6f28c79caf4a35759927f4f1c90"
+      },
+      "timestamp": "2026-12-14T21:34:14.954893+00:00"
+    },
+    {
+      "stage": 44,
+      "diagonal": [
+        44,
+        248,
+        8,
+        25318,
+        25310,
+        46731,
+        21421,
+        159
+      ],
+      "next_kernel": [
+        44,
+        249,
+        -1,
+        0,
+        26254,
+        48481,
+        22227,
+        152
+      ],
+      "generators": 297,
+      "hashes": {
+        "stage44.bin": "4f0c3a6f30ffd474f91bb08842935352b8b58492bb0c860c68b56a8a50ba798e",
+        "rows44.txt": "e2f90a63fb6b6a395805ca02589d37a8b5cb3a38d17d73a98878d4a898ec1e33",
+        "sq44.txt": "1c1d57ba4bf3a9f63e9e73c01d226e8347c0ea81283ecefb6ed25ca6492ec4b5",
+        "dg44.bin": "7b2b898769f30ddd57a7d099841b6dc6deb6dafa31a82c35c7e3a4ae60a3b0b7"
+      },
+      "timestamp": "2026-12-14T21:34:26.504225+00:00"
+    },
+    {
+      "stage": 45,
+      "diagonal": [
+        45,
+        249,
+        6,
+        22227,
+        22221,
+        43129,
+        20908,
+        141
+      ],
+      "next_kernel": [
+        45,
+        250,
+        -1,
+        0,
+        23225,
+        45076,
+        21851,
+        161
+      ],
+      "generators": 282,
+      "hashes": {
+        "stage45.bin": "8a59b6fb2987f3f7d451662d7ce73695c1c8ff74fe366b7e210525d902108f27",
+        "rows45.txt": "37df9773505a2fd4c51ab7330523b004c0a83eb205f766795255e355dbcc2dcf",
+        "sq45.txt": "fce7600c9f9fd7c7ac4d3ffb0ca73140228f7918b000993352bdcbd8de9d9d9c",
+        "dg45.bin": "d53dcc2da383582387567a8019887a310937ebd33c3b47fdfda8f69442b67f9e"
+      },
+      "timestamp": "2026-12-14T21:34:37.778451+00:00"
+    },
+    {
+      "stage": 46,
+      "diagonal": [
+        46,
+        250,
+        6,
+        21851,
+        21845,
+        42417,
+        20572,
+        146
+      ],
+      "next_kernel": [
+        46,
+        251,
+        -1,
+        0,
+        22643,
+        43967,
+        21324,
+        153
+      ],
+      "generators": 270,
+      "hashes": {
+        "stage46.bin": "ad2da8c4732bf550a304d9e53863be1fd50ccd2fa755084f43aaa6d15dcc9558",
+        "rows46.txt": "1c01bb053668aa19220d2280017770168193959f73990f21281001e21cca2c4c",
+        "sq46.txt": "f34d656ac4f6318c8c1dde41b4deb948adb4ce272769d2168765004bdf8a3fe9",
+        "dg46.bin": "cf8ec2a4d10b70cc1741e92edd141cd0b56862374c40fde1eee8d921eaca1544"
+      },
+      "timestamp": "2026-12-14T21:34:49.055962+00:00"
+    },
+    {
+      "stage": 47,
+      "diagonal": [
+        47,
+        251,
+        8,
+        21324,
+        21316,
+        39474,
+        18158,
+        141
+      ],
+      "next_kernel": [
+        47,
+        252,
+        -1,
+        0,
+        22317,
+        41351,
+        19034,
+        129
+      ],
+      "generators": 258,
+      "hashes": {
+        "stage47.bin": "125d4f6795ffb6aea8e6a2f347044e9d44e8a2f1748ad114b48bc5b67fd8115a",
+        "rows47.txt": "54bec67ab06ead5a3370c08c69edb7fc08fa1e7ed0470aef06988b530c0832a7",
+        "sq47.txt": "63238d7143c64b74ea07093fe0a6f43f5880a5924eb0e69c217b46d6abe9e069",
+        "dg47.bin": "a180a4a2ed5ffef2a7f5d93f83f6527c06ff403bf946522f794efb5959e734a8"
+      },
+      "timestamp": "2026-12-14T21:34:59.956520+00:00"
+    },
+    {
+      "stage": 48,
+      "diagonal": [
+        48,
+        252,
+        6,
+        19034,
+        19028,
+        35183,
+        16155,
+        121
+      ],
+      "next_kernel": [
+        48,
+        253,
+        -1,
+        0,
+        19663,
+        36353,
+        16690,
+        140
+      ],
+      "generators": 243,
+      "hashes": {
+        "stage48.bin": "bd5de005fb369dc82bee86917c449174798c8b717926fde026236899e7c29698",
+        "rows48.txt": "2691745ac73e7d6760d09ea8f1298d3ae529916d45a8d63b7a92cef609125fea",
+        "sq48.txt": "1fdc7e14c4f0a534a81786e7f70dcc1ca47ca1e4f759aff12ffcb56d271e7546",
+        "dg48.bin": "fe70e01dc6251984fe25e31f6c76668fecf0aa4f457556d74242de9e08acb547"
+      },
+      "timestamp": "2026-12-14T21:35:10.622844+00:00"
+    }
+  ]
+}

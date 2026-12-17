@@ -1,0 +1,503 @@
+{
+  "incoming_d3": {
+    "23": [
+      16
+    ],
+    "28": [
+      1,
+      8
+    ],
+    "32": [
+      64
+    ]
+  },
+  "nonliteral_primary": {
+    "22": [
+      16
+    ],
+    "29": [
+      64
+    ],
+    "34": [
+      64
+    ]
+  },
+  "kernels": [
+    {
+      "t": 12,
+      "local_bits": 3,
+      "cases": 8,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 13,
+      "local_bits": 4,
+      "cases": 16,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 14,
+      "local_bits": 8,
+      "cases": 256,
+      "representatives": [
+        [
+          2,
+          68
+        ],
+        [
+          8,
+          68
+        ],
+        [
+          10,
+          68
+        ],
+        [
+          32,
+          68
+        ],
+        [
+          34,
+          68
+        ],
+        [
+          40,
+          68
+        ],
+        [
+          68
+        ]
+      ],
+      "cap": 1
+    },
+    {
+      "t": 15,
+      "local_bits": 1,
+      "cases": 2,
+      "representatives": [
+        [
+          256
+        ]
+      ],
+      "cap": 1
+    },
+    {
+      "t": 16,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 17,
+      "local_bits": 1,
+      "cases": 2,
+      "representatives": [
+        [],
+        [
+          64
+        ]
+      ],
+      "cap": 1
+    },
+    {
+      "t": 18,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 19,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        [
+          4,
+          8
+        ]
+      ],
+      "cap": 2
+    },
+    {
+      "t": 20,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 21,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 22,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 23,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        [
+          8,
+          16
+        ]
+      ],
+      "cap": 0
+    },
+    {
+      "t": 24,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 25,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 26,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        [
+          4
+        ]
+      ],
+      "cap": 1
+    },
+    {
+      "t": 27,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 28,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        [
+          8
+        ]
+      ],
+      "cap": 0
+    },
+    {
+      "t": 29,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 30,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 31,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 32,
+      "local_bits": 2,
+      "cases": 4,
+      "representatives": [
+        [
+          5
+        ]
+      ],
+      "cap": 0
+    },
+    {
+      "t": 33,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 34,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    },
+    {
+      "t": 35,
+      "local_bits": 1,
+      "cases": 2,
+      "representatives": [
+        [
+          32
+        ]
+      ],
+      "cap": 0
+    },
+    {
+      "t": 36,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        [
+          32
+        ]
+      ],
+      "cap": 0
+    },
+    {
+      "t": 37,
+      "local_bits": 0,
+      "cases": 1,
+      "representatives": [
+        []
+      ],
+      "cap": 0
+    }
+  ],
+  "cases": 309,
+  "early_cap": 6,
+  "jump_one_cap": 0,
+  "jump_two_cap": 7,
+  "necessary": [
+    {
+      "b": 0,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 1,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 2,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 3,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 4,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 5,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 0,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 6,
+      "extra_needed": 0,
+      "deep_needed": 0,
+      "extra_needed_delta0": 1,
+      "deep_needed_delta0": 0
+    },
+    {
+      "b": 7,
+      "extra_needed": 1,
+      "deep_needed": 0,
+      "extra_needed_delta0": 2,
+      "deep_needed_delta0": 1
+    },
+    {
+      "b": 8,
+      "extra_needed": 2,
+      "deep_needed": 1,
+      "extra_needed_delta0": 3,
+      "deep_needed_delta0": 2
+    },
+    {
+      "b": 9,
+      "extra_needed": 3,
+      "deep_needed": 2,
+      "extra_needed_delta0": 4,
+      "deep_needed_delta0": 3
+    },
+    {
+      "b": 10,
+      "extra_needed": 4,
+      "deep_needed": 3,
+      "extra_needed_delta0": 5,
+      "deep_needed_delta0": 4
+    },
+    {
+      "b": 11,
+      "extra_needed": 5,
+      "deep_needed": 4,
+      "extra_needed_delta0": 6,
+      "deep_needed_delta0": 5
+    },
+    {
+      "b": 12,
+      "extra_needed": 6,
+      "deep_needed": 5,
+      "extra_needed_delta0": 7,
+      "deep_needed_delta0": 6
+    },
+    {
+      "b": 13,
+      "extra_needed": 7,
+      "deep_needed": 6,
+      "extra_needed_delta0": 8,
+      "deep_needed_delta0": 7
+    },
+    {
+      "b": 14,
+      "extra_needed": 8,
+      "deep_needed": 7,
+      "extra_needed_delta0": 9,
+      "deep_needed_delta0": 8
+    },
+    {
+      "b": 15,
+      "extra_needed": 9,
+      "deep_needed": 8,
+      "extra_needed_delta0": 10,
+      "deep_needed_delta0": 9
+    },
+    {
+      "b": 16,
+      "extra_needed": 10,
+      "deep_needed": 9,
+      "extra_needed_delta0": 11,
+      "deep_needed_delta0": 10
+    },
+    {
+      "b": 17,
+      "extra_needed": 11,
+      "deep_needed": 10,
+      "extra_needed_delta0": 12,
+      "deep_needed_delta0": 11
+    },
+    {
+      "b": 18,
+      "extra_needed": 12,
+      "deep_needed": 11,
+      "extra_needed_delta0": 13,
+      "deep_needed_delta0": 12
+    },
+    {
+      "b": 19,
+      "extra_needed": 13,
+      "deep_needed": 12,
+      "extra_needed_delta0": 14,
+      "deep_needed_delta0": 13
+    },
+    {
+      "b": 20,
+      "extra_needed": 14,
+      "deep_needed": 13,
+      "extra_needed_delta0": 15,
+      "deep_needed_delta0": 14
+    },
+    {
+      "b": 21,
+      "extra_needed": 15,
+      "deep_needed": 14,
+      "extra_needed_delta0": 16,
+      "deep_needed_delta0": 15
+    },
+    {
+      "b": 22,
+      "extra_needed": 16,
+      "deep_needed": 15,
+      "extra_needed_delta0": 17,
+      "deep_needed_delta0": 16
+    },
+    {
+      "b": 23,
+      "extra_needed": 17,
+      "deep_needed": 16,
+      "extra_needed_delta0": 18,
+      "deep_needed_delta0": 17
+    },
+    {
+      "b": 24,
+      "extra_needed": 18,
+      "deep_needed": 17,
+      "extra_needed_delta0": 19,
+      "deep_needed_delta0": 18
+    },
+    {
+      "b": 25,
+      "extra_needed": 19,
+      "deep_needed": 18,
+      "extra_needed_delta0": 20,
+      "deep_needed_delta0": 19
+    },
+    {
+      "b": 26,
+      "extra_needed": 20,
+      "deep_needed": 19,
+      "extra_needed_delta0": 21,
+      "deep_needed_delta0": 20
+    }
+  ]
+}

@@ -1,0 +1,5977 @@
+{
+  "scope": "Impose the old odd Q2 boundary while keeping global d3 correlations.\n\nIts source lies in span(4,8) in U(201,24), so at least one of the two\ntested d3 coordinates is one. Enumerating all three cases is exhaustive.\nNo case is selected and no new ledger credit is asserted by this script.\n",
+  "branches": [
+    {
+      "branch": [
+        0,
+        1
+      ],
+      "consistent": true,
+      "changes": [
+        {
+          "source": [
+            201,
+            24
+          ],
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "rows": [
+        {
+          "source": [
+            200,
+            12
+          ],
+          "target": [
+            199,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 9,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            13
+          ],
+          "target": [
+            199,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            256
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              136,
+              24
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            14
+          ],
+          "target": [
+            199,
+            17
+          ],
+          "domain_cycles": [
+            2,
+            5,
+            8,
+            16,
+            32,
+            65
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            15
+          ],
+          "target": [
+            199,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            65,
+            256
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              16,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            16
+          ],
+          "target": [
+            199,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [
+            4
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            17
+          ],
+          "target": [
+            199,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            18
+          ],
+          "target": [
+            199,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16,
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            19
+          ],
+          "target": [
+            199,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8,
+              1,
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            20
+          ],
+          "target": [
+            199,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            21
+          ],
+          "target": [
+            199,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            18,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            22
+          ],
+          "target": [
+            199,
+            25
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            23
+          ],
+          "target": [
+            199,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            24
+          ],
+          "target": [
+            199,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [
+            57
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            25
+          ],
+          "target": [
+            199,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            26
+          ],
+          "target": [
+            199,
+            29
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            27
+          ],
+          "target": [
+            199,
+            30
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            32,
+            8
+          ],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              1
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            28
+          ],
+          "target": [
+            199,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8
+          ],
+          "source_B2_lower": [
+            2
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            29
+          ],
+          "target": [
+            199,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [
+            12
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            30
+          ],
+          "target": [
+            199,
+            33
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 3,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              5,
+              2,
+              16
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 2,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            31
+          ],
+          "target": [
+            199,
+            34
+          ],
+          "domain_cycles": [
+            3,
+            5
+          ],
+          "source_B2_lower": [
+            6
+          ],
+          "target_B2_upper": [
+            1,
+            4,
+            72,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            32
+          ],
+          "target": [
+            199,
+            35
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            64,
+            256
+          ],
+          "source_B2_lower": [
+            269,
+            77,
+            8
+          ],
+          "target_B2_upper": [
+            23,
+            2,
+            4
+          ],
+          "target_quotient_tests": [
+            8,
+            17
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            12
+          ],
+          "target": [
+            200,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 7,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            13
+          ],
+          "target": [
+            200,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            14
+          ],
+          "target": [
+            200,
+            17
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            10
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            10,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              20,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            15
+          ],
+          "target": [
+            200,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            16
+          ],
+          "target": [
+            200,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 15,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            17
+          ],
+          "target": [
+            200,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            18
+          ],
+          "target": [
+            200,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            19
+          ],
+          "target": [
+            200,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 1,
+              "constant": 4,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            20
+          ],
+          "target": [
+            200,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 5,
+            "free": 28,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            21
+          ],
+          "target": [
+            200,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            57
+          ],
+          "target_quotient_tests": [
+            2,
+            4,
+            9,
+            17,
+            33
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              28,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            22
+          ],
+          "target": [
+            200,
+            25
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            23
+          ],
+          "target": [
+            200,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 4,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8,
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            24
+          ],
+          "target": [
+            200,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            64
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 8,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            25
+          ],
+          "target": [
+            200,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            2
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              4,
+              0
+            ],
+            "variation_image": [
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 1,
+              "directions": []
+            },
+            {
+              "source_mask": 8,
+              "constant": 4,
+              "directions": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            26
+          ],
+          "target": [
+            200,
+            29
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            27
+          ],
+          "target": [
+            200,
+            30
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 3,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              32,
+              16
+            ],
+            "variation_image": [
+              2,
+              4,
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "source_mask": 8,
+              "constant": 16,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            28
+          ],
+          "target": [
+            200,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [
+            3
+          ],
+          "target_B2_upper": [
+            6
+          ],
+          "target_quotient_tests": [
+            1,
+            6
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              3
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            29
+          ],
+          "target": [
+            200,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            6,
+            16
+          ],
+          "target_B2_upper": [
+            269,
+            77,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            5,
+            16,
+            32,
+            128,
+            321
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              32,
+              32,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            },
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            30
+          ],
+          "target": [
+            200,
+            33
+          ],
+          "domain_cycles": [
+            4,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            31
+          ],
+          "target": [
+            200,
+            34
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            16
+          ],
+          "source_B2_lower": [
+            16
+          ],
+          "target_B2_upper": [
+            1,
+            12
+          ],
+          "target_quotient_tests": [
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            32
+          ],
+          "target": [
+            200,
+            35
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            8,
+            32
+          ],
+          "target_B2_upper": [
+            74,
+            2,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        }
+      ]
+    },
+    {
+      "branch": [
+        1,
+        0
+      ],
+      "consistent": true,
+      "changes": [
+        {
+          "source": [
+            201,
+            24
+          ],
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "rows": [
+        {
+          "source": [
+            200,
+            12
+          ],
+          "target": [
+            199,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 9,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            13
+          ],
+          "target": [
+            199,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            256
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              136,
+              24
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            14
+          ],
+          "target": [
+            199,
+            17
+          ],
+          "domain_cycles": [
+            2,
+            5,
+            8,
+            16,
+            32,
+            65
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            15
+          ],
+          "target": [
+            199,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            65,
+            256
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              16,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            16
+          ],
+          "target": [
+            199,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [
+            4
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            17
+          ],
+          "target": [
+            199,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            18
+          ],
+          "target": [
+            199,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16,
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            19
+          ],
+          "target": [
+            199,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8,
+              1,
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            20
+          ],
+          "target": [
+            199,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            21
+          ],
+          "target": [
+            199,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            18,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            22
+          ],
+          "target": [
+            199,
+            25
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            23
+          ],
+          "target": [
+            199,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            24
+          ],
+          "target": [
+            199,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [
+            57
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            25
+          ],
+          "target": [
+            199,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            26
+          ],
+          "target": [
+            199,
+            29
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            27
+          ],
+          "target": [
+            199,
+            30
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            32,
+            8
+          ],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              1
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            28
+          ],
+          "target": [
+            199,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8
+          ],
+          "source_B2_lower": [
+            2
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            29
+          ],
+          "target": [
+            199,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [
+            12
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            30
+          ],
+          "target": [
+            199,
+            33
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 3,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              5,
+              2,
+              16
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 2,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            31
+          ],
+          "target": [
+            199,
+            34
+          ],
+          "domain_cycles": [
+            3,
+            5
+          ],
+          "source_B2_lower": [
+            6
+          ],
+          "target_B2_upper": [
+            1,
+            4,
+            72,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            32
+          ],
+          "target": [
+            199,
+            35
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            64,
+            256
+          ],
+          "source_B2_lower": [
+            269,
+            77,
+            8
+          ],
+          "target_B2_upper": [
+            23,
+            2,
+            4
+          ],
+          "target_quotient_tests": [
+            8,
+            17
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            12
+          ],
+          "target": [
+            200,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 7,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            13
+          ],
+          "target": [
+            200,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            14
+          ],
+          "target": [
+            200,
+            17
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            10
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            10,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              20,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            15
+          ],
+          "target": [
+            200,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            16
+          ],
+          "target": [
+            200,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 15,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            17
+          ],
+          "target": [
+            200,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            18
+          ],
+          "target": [
+            200,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            19
+          ],
+          "target": [
+            200,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 1,
+              "constant": 4,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            20
+          ],
+          "target": [
+            200,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 5,
+            "free": 28,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            21
+          ],
+          "target": [
+            200,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            57
+          ],
+          "target_quotient_tests": [
+            2,
+            4,
+            9,
+            17,
+            33
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              28,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            22
+          ],
+          "target": [
+            200,
+            25
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            23
+          ],
+          "target": [
+            200,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 4,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8,
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            24
+          ],
+          "target": [
+            200,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            64
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 1,
+              "directions": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            25
+          ],
+          "target": [
+            200,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            2
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              4,
+              0
+            ],
+            "variation_image": [
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 1,
+              "directions": []
+            },
+            {
+              "source_mask": 8,
+              "constant": 4,
+              "directions": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            26
+          ],
+          "target": [
+            200,
+            29
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            27
+          ],
+          "target": [
+            200,
+            30
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 3,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              32,
+              16
+            ],
+            "variation_image": [
+              2,
+              4,
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "source_mask": 8,
+              "constant": 16,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            28
+          ],
+          "target": [
+            200,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [
+            3
+          ],
+          "target_B2_upper": [
+            6
+          ],
+          "target_quotient_tests": [
+            1,
+            6
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              3
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            29
+          ],
+          "target": [
+            200,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            6,
+            16
+          ],
+          "target_B2_upper": [
+            269,
+            77,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            5,
+            16,
+            32,
+            128,
+            321
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              32,
+              32,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            },
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            30
+          ],
+          "target": [
+            200,
+            33
+          ],
+          "domain_cycles": [
+            4,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            31
+          ],
+          "target": [
+            200,
+            34
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            16
+          ],
+          "source_B2_lower": [
+            16
+          ],
+          "target_B2_upper": [
+            1,
+            12
+          ],
+          "target_quotient_tests": [
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            32
+          ],
+          "target": [
+            200,
+            35
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            8,
+            32
+          ],
+          "target_B2_upper": [
+            74,
+            2,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        }
+      ]
+    },
+    {
+      "branch": [
+        1,
+        1
+      ],
+      "consistent": true,
+      "changes": [
+        {
+          "source": [
+            201,
+            24
+          ],
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "rows": [
+        {
+          "source": [
+            200,
+            12
+          ],
+          "target": [
+            199,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 9,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            13
+          ],
+          "target": [
+            199,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            256
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              136,
+              24
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            14
+          ],
+          "target": [
+            199,
+            17
+          ],
+          "domain_cycles": [
+            2,
+            5,
+            8,
+            16,
+            32,
+            65
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            15
+          ],
+          "target": [
+            199,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            65,
+            256
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              16,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            16
+          ],
+          "target": [
+            199,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [
+            4
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            17
+          ],
+          "target": [
+            199,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            18
+          ],
+          "target": [
+            199,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 6,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16,
+              2,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            19
+          ],
+          "target": [
+            199,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8,
+              1,
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            20
+          ],
+          "target": [
+            199,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            1
+          ],
+          "target_quotient_tests": [],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            21
+          ],
+          "target": [
+            199,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            18,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            22
+          ],
+          "target": [
+            199,
+            25
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            23
+          ],
+          "target": [
+            199,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            24
+          ],
+          "target": [
+            199,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [
+            57
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 12,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            25
+          ],
+          "target": [
+            199,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            26
+          ],
+          "target": [
+            199,
+            29
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            27
+          ],
+          "target": [
+            199,
+            30
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            32,
+            8
+          ],
+          "target_B2_upper": [
+            16
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              1
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            28
+          ],
+          "target": [
+            199,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            8
+          ],
+          "source_B2_lower": [
+            2
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            29
+          ],
+          "target": [
+            199,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [
+            12
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 2,
+            "exact_range": true,
+            "constant_columns": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              6
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            30
+          ],
+          "target": [
+            199,
+            33
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            16,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 3,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              5,
+              2,
+              16
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 2,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            200,
+            31
+          ],
+          "target": [
+            199,
+            34
+          ],
+          "domain_cycles": [
+            3,
+            5
+          ],
+          "source_B2_lower": [
+            6
+          ],
+          "target_B2_upper": [
+            1,
+            4,
+            72,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            200,
+            32
+          ],
+          "target": [
+            199,
+            35
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            64,
+            256
+          ],
+          "source_B2_lower": [
+            269,
+            77,
+            8
+          ],
+          "target_B2_upper": [
+            23,
+            2,
+            4
+          ],
+          "target_quotient_tests": [
+            8,
+            17
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            12
+          ],
+          "target": [
+            200,
+            15
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 7,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              256
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            13
+          ],
+          "target": [
+            200,
+            16
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            4
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            14
+          ],
+          "target": [
+            200,
+            17
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [
+            10
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            10,
+            16,
+            32,
+            64
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              20,
+              32
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            15
+          ],
+          "target": [
+            200,
+            18
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            8
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            16
+          ],
+          "target": [
+            200,
+            19
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 3,
+            "free": 15,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            17
+          ],
+          "target": [
+            200,
+            20
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            18
+          ],
+          "target": [
+            200,
+            21
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            64
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            19
+          ],
+          "target": [
+            200,
+            22
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 1,
+              "constant": 4,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            20
+          ],
+          "target": [
+            200,
+            23
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 5,
+            "free": 28,
+            "exact_range": false,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            21
+          ],
+          "target": [
+            200,
+            24
+          ],
+          "domain_cycles": [
+            1,
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            57
+          ],
+          "target_quotient_tests": [
+            2,
+            4,
+            9,
+            17,
+            33
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": [
+              2,
+              28,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            22
+          ],
+          "target": [
+            200,
+            25
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            10
+          ],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 2,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            23
+          ],
+          "target": [
+            200,
+            26
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 4,
+            "free": 10,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              4,
+              8,
+              2
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            24
+          ],
+          "target": [
+            200,
+            27
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16,
+            64
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 2,
+            "free": 5,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "variation_image": [
+              1,
+              4
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 1,
+              "directions": [
+                4
+              ]
+            },
+            {
+              "source_mask": 8,
+              "constant": 1,
+              "directions": []
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            25
+          ],
+          "target": [
+            200,
+            28
+          ],
+          "domain_cycles": [
+            1,
+            4,
+            8,
+            32
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            2
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            8
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 2,
+            "free": 3,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              1,
+              4,
+              0
+            ],
+            "variation_image": [
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 1,
+              "directions": []
+            },
+            {
+              "source_mask": 8,
+              "constant": 4,
+              "directions": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            26
+          ],
+          "target": [
+            200,
+            29
+          ],
+          "domain_cycles": [
+            2
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            16
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0
+            ],
+            "variation_image": [
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            27
+          ],
+          "target": [
+            200,
+            30
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 2,
+            "upper": 3,
+            "free": 8,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              32,
+              16
+            ],
+            "variation_image": [
+              2,
+              4,
+              1
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "source_mask": 8,
+              "constant": 16,
+              "directions": [
+                1,
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            28
+          ],
+          "target": [
+            200,
+            31
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            4
+          ],
+          "source_B2_lower": [
+            3
+          ],
+          "target_B2_upper": [
+            6
+          ],
+          "target_quotient_tests": [
+            1,
+            6
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              3
+            ]
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            29
+          ],
+          "target": [
+            200,
+            32
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "source_B2_lower": [
+            6,
+            16
+          ],
+          "target_B2_upper": [
+            269,
+            77,
+            8
+          ],
+          "target_quotient_tests": [
+            2,
+            5,
+            16,
+            32,
+            128,
+            321
+          ],
+          "rank": {
+            "lower": 1,
+            "upper": 1,
+            "free": 1,
+            "exact_range": true,
+            "constant_columns": [
+              32,
+              32,
+              0,
+              0
+            ],
+            "variation_image": [
+              2
+            ]
+          },
+          "forced_nonzero_columns": [
+            {
+              "source_mask": 2,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            },
+            {
+              "source_mask": 4,
+              "constant": 32,
+              "directions": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "source": [
+            201,
+            30
+          ],
+          "target": [
+            200,
+            33
+          ],
+          "domain_cycles": [
+            4,
+            16
+          ],
+          "source_B2_lower": [],
+          "target_B2_upper": [
+            32,
+            64
+          ],
+          "target_quotient_tests": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            128
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            31
+          ],
+          "target": [
+            200,
+            34
+          ],
+          "domain_cycles": [
+            1,
+            2,
+            16
+          ],
+          "source_B2_lower": [
+            16
+          ],
+          "target_B2_upper": [
+            1,
+            12
+          ],
+          "target_quotient_tests": [
+            2,
+            12
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 0,
+            "free": 0,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0
+            ],
+            "variation_image": []
+          },
+          "forced_nonzero_columns": []
+        },
+        {
+          "source": [
+            201,
+            32
+          ],
+          "target": [
+            200,
+            35
+          ],
+          "domain_cycles": [
+            2,
+            4,
+            8,
+            32,
+            64,
+            128
+          ],
+          "source_B2_lower": [
+            8,
+            32
+          ],
+          "target_B2_upper": [
+            74,
+            2,
+            8
+          ],
+          "target_quotient_tests": [
+            1,
+            4,
+            16,
+            32
+          ],
+          "rank": {
+            "lower": 0,
+            "upper": 1,
+            "free": 4,
+            "exact_range": true,
+            "constant_columns": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "variation_image": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "forced_nonzero_columns": []
+        }
+      ]
+    }
+  ],
+  "unconditional_rank_improvements": [
+    {
+      "source": [
+        201,
+        24
+      ],
+      "old_lower": 0,
+      "new_lower": 1
+    }
+  ],
+  "seconds": 27.9
+}

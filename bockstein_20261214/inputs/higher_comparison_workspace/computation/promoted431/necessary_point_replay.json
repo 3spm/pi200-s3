@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "scope": "Bounded replay of necessary original rank/image/comparison tests at431.\nOld no-extra endpoint conditions are relaxed only at the new U20120 incoming\nmap. No permanent survival or geometric realization is asserted.\n",
+  "original_rank_criteria_passed": 2445,
+  "chart_rank_maps_passed": 7857,
+  "ordinary_nu_comparison_equations_passed": 14321,
+  "comparison_assignment_hex": "0x1",
+  "Boolean_polynomials_passed": 2133,
+  "exact_image_preimages_passed": 91,
+  "old_conditional_linear_rows_withdrawn": [
+    "p2451=0",
+    "p2456=0"
+  ],
+  "withdrawn_rows_are_exactly_new_U20120_incoming_coordinates": true,
+  "all_other_original_U_and_M_d3_matrices_unchanged": {
+    "U": [
+      "201,20"
+    ],
+    "M": []
+  },
+  "old_paid_caps_and_ORs_and_Q2_passed": true,
+  "new_incoming_U20120_rank": 1,
+  "geometric_realization_or_permanent_survival_asserted": false,
+  "input_sha256": {
+    "higher_comparison_workspace/computation/check_promoted_point.py": "4474e67f6cb11efcbaad13af07d915aa1ffe0eca64840c3bdf67c9311dac6b26",
+    "higher_comparison_workspace/computation/promoted431/point.json": "8f9d2c423d22fa9ee8fb316396aaf46b8c2c57fff6e9ff061b33dcbf1204be48",
+    "filtration20_26_workspace/closure/all_images_point.json": "ee36ec84af6d954a62111735361d3972e00a509fb325b8d2449a6dfcb48ca239",
+    "upper_merged_workspace/work/sub60/operations/d3_joint_solution.json": "586f117c7c9eb093d06c99f3adb8f63ad6aee2ece6e5150517f9c8fecc449f35",
+    "upper_merged_workspace/work/sub60/moore_d3/solution_joint.json": "fd87a16401b626ecd34b395238a4d4a1ad13b99ec334a8b7807d0195a205cf65",
+    "numerical_upper_workspace/bounds/verify_cnu_point.py": "6e142517dbe00e29a989f18d294482a96139093620897273d9329c30ddedf8cd",
+    "upper_merged_workspace/work/global_rank_20261213/coherence/global_exact_nu_d3.json": "6d3468ca3c5a05eda9c7dd69a5e593529afa6ab08b506dce24962ed39ec18dbd",
+    "filtration20_26_workspace/closure/all_images_boolean_model.json.gz": "c62d87d2a9b0619a104012de2611a62fe0f3e43fd76437cefd55d9ae75f6899b",
+    "filtration20_26_workspace/audit_higher/constant_boundary_projection.json": "c501612b4fe00d8681e7c9eb80342dec90c1c4885cdbf2384a18d9fc3f21d64e",
+    "numerical_upper_workspace/bounds/verify_cnu_orientation.py": "d754747afb7ae9a77a2f0f8b5e28b428cef6a1018c575ef3bf97c38789506ca3"
+  }
+}

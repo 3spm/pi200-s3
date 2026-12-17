@@ -1,0 +1,423 @@
+{
+  "scope": "Conditional current budget after the independently verified outgoing filtration-25 differential. No exploratory search result is charged.",
+  "raw_csv_sha256": "faa7762dc5c28e33a9e15921497e8dfeb5d54a408819cc2d2724daaa24b19a2e",
+  "rows": [
+    {
+      "filtration": 11,
+      "E2": 1,
+      "out": 1,
+      "in": 0,
+      "residual": 0,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 0
+    },
+    {
+      "filtration": 12,
+      "E2": 2,
+      "out": 0,
+      "in": 0,
+      "residual": 2,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 2
+    },
+    {
+      "filtration": 13,
+      "E2": 6,
+      "out": 0,
+      "in": 0,
+      "residual": 6,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 6
+    },
+    {
+      "filtration": 14,
+      "E2": 7,
+      "out": 1,
+      "in": 0,
+      "residual": 6,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 6
+    },
+    {
+      "filtration": 15,
+      "E2": 9,
+      "out": 1,
+      "in": 0,
+      "residual": 8,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 8
+    },
+    {
+      "filtration": 16,
+      "E2": 4,
+      "out": 0,
+      "in": 1,
+      "residual": 3,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 3
+    },
+    {
+      "filtration": 17,
+      "E2": 7,
+      "out": 0,
+      "in": 1,
+      "residual": 6,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 6
+    },
+    {
+      "filtration": 18,
+      "E2": 5,
+      "out": 1,
+      "in": 0,
+      "residual": 4,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 4
+    },
+    {
+      "filtration": 19,
+      "E2": 5,
+      "out": 0,
+      "in": 0,
+      "residual": 5,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 5
+    },
+    {
+      "filtration": 20,
+      "E2": 4,
+      "out": 0,
+      "in": 0,
+      "residual": 4,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 4
+    },
+    {
+      "filtration": 21,
+      "E2": 6,
+      "out": 1,
+      "in": 0,
+      "residual": 5,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 5
+    },
+    {
+      "filtration": 22,
+      "E2": 4,
+      "out": 1,
+      "in": 0,
+      "residual": 3,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 3
+    },
+    {
+      "filtration": 23,
+      "E2": 5,
+      "out": 0,
+      "in": 0,
+      "residual": 5,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 5
+    },
+    {
+      "filtration": 24,
+      "E2": 6,
+      "out": 1,
+      "in": 1,
+      "residual": 4,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 4
+    },
+    {
+      "filtration": 25,
+      "E2": 3,
+      "out": 0,
+      "in": 0,
+      "residual": 3,
+      "extra_out": 1,
+      "extra_in": 0,
+      "reasons": [
+        "New d3 U(200,25)[2] = U(199,28)[1]"
+      ],
+      "length_cap_before_m19_allocation": 2
+    },
+    {
+      "filtration": 26,
+      "E2": 4,
+      "out": 0,
+      "in": 0,
+      "residual": 4,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 4
+    },
+    {
+      "filtration": 27,
+      "E2": 7,
+      "out": 1,
+      "in": 2,
+      "residual": 4,
+      "extra_out": 2,
+      "extra_in": 1,
+      "reasons": [
+        "n27",
+        "Q2 odd incoming direction"
+      ],
+      "length_cap_before_m19_allocation": 1
+    },
+    {
+      "filtration": 28,
+      "E2": 4,
+      "out": 1,
+      "in": 1,
+      "residual": 2,
+      "extra_out": 0,
+      "extra_in": 2,
+      "reasons": [
+        "I28",
+        "g squared V"
+      ],
+      "length_cap_before_m19_allocation": 0
+    },
+    {
+      "filtration": 29,
+      "E2": 5,
+      "out": 1,
+      "in": 1,
+      "residual": 3,
+      "extra_out": 1,
+      "extra_in": 0,
+      "reasons": [
+        "Q2 at 29"
+      ],
+      "length_cap_before_m19_allocation": 2
+    },
+    {
+      "filtration": 30,
+      "E2": 7,
+      "out": 1,
+      "in": 1,
+      "residual": 5,
+      "extra_out": 1,
+      "extra_in": 2,
+      "reasons": [
+        "m30",
+        "p31, located by compatible doubling",
+        "Q2 at 30"
+      ],
+      "length_cap_before_m19_allocation": 2
+    },
+    {
+      "filtration": 31,
+      "E2": 3,
+      "out": 1,
+      "in": 1,
+      "residual": 1,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 1
+    },
+    {
+      "filtration": 32,
+      "E2": 9,
+      "out": 4,
+      "in": 3,
+      "residual": 2,
+      "extra_out": 0,
+      "extra_in": 1,
+      "reasons": [
+        "m30"
+      ],
+      "length_cap_before_m19_allocation": 1
+    },
+    {
+      "filtration": 33,
+      "E2": 8,
+      "out": 3,
+      "in": 2,
+      "residual": 3,
+      "extra_out": 1,
+      "extra_in": 1,
+      "reasons": [
+        "g35",
+        "m33, located by compatible doubling"
+      ],
+      "length_cap_before_m19_allocation": 1
+    },
+    {
+      "filtration": 34,
+      "E2": 4,
+      "out": 1,
+      "in": 2,
+      "residual": 1,
+      "extra_out": 0,
+      "extra_in": 0,
+      "reasons": [],
+      "length_cap_before_m19_allocation": 1
+    },
+    {
+      "filtration": 35,
+      "E2": 7,
+      "out": 3,
+      "in": 3,
+      "residual": 1,
+      "extra_out": 1,
+      "extra_in": 0,
+      "reasons": [
+        "high-cycle exhaustion"
+      ],
+      "length_cap_before_m19_allocation": 0
+    },
+    {
+      "filtration": 36,
+      "E2": 7,
+      "out": 3,
+      "in": 3,
+      "residual": 1,
+      "extra_out": 1,
+      "extra_in": 0,
+      "reasons": [
+        "high-cycle exhaustion"
+      ],
+      "length_cap_before_m19_allocation": 0
+    }
+  ],
+  "coupled_length_constraints": [
+    {
+      "filtrations": [
+        21,
+        22
+      ],
+      "cap": 7,
+      "reason": "m19"
+    }
+  ],
+  "generator_block_constraints": [
+    {
+      "filtrations": [
+        12,
+        14
+      ],
+      "cap": 7,
+      "reason": "N12 + C14 >= 1"
+    },
+    {
+      "filtrations": [
+        17,
+        18,
+        19
+      ],
+      "cap": 14,
+      "reason": "N17 + N18 + C19 >= 2, including raw N18 >= 1"
+    },
+    {
+      "filtrations": [
+        21,
+        22,
+        23
+      ],
+      "cap": 11,
+      "reason": "m19 boundary in 21/22 and N22 + C23 >= 2"
+    },
+    {
+      "filtrations": [
+        24,
+        26
+      ],
+      "cap": 7,
+      "reason": "N24 + C26 >= 2, including raw N24 >= 1"
+    }
+  ],
+  "prefix": {
+    "length": 75,
+    "generators": 71
+  },
+  "tail": [
+    2,
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "global": {
+    "length": 78,
+    "generators": 74,
+    "a": 74,
+    "b": 38
+  },
+  "band_caps": [
+    {
+      "filtrations": [
+        12,
+        19
+      ],
+      "length": 40,
+      "generators": 38
+    },
+    {
+      "filtrations": [
+        20,
+        26
+      ],
+      "length": 26,
+      "generators": 24
+    },
+    {
+      "filtrations": [
+        27,
+        36
+      ],
+      "length": 9,
+      "generators": 9
+    },
+    {
+      "filtrations": [
+        37,
+        null
+      ],
+      "length": 3,
+      "generators": 3
+    }
+  ],
+  "max_saving_at_or_above_27": 12,
+  "ceiling_after_hypothetical_complete_high_elimination": {
+    "length": 66,
+    "generators": 62
+  },
+  "necessary_low_filtration_savings_for_both_ceilings_below_60": {
+    "length": 7,
+    "generators": 3
+  },
+  "new_outgoing_certificate_sha256": "1488adeac47ba5e1d4e3a6a5ff68bda5e5222315bde15429ba7dda15e6ad763a"
+}

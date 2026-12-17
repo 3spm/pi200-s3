@@ -1,0 +1,56 @@
+{
+  "normalized": [
+    2,
+    8,
+    16
+  ],
+  "literal_kernel": [
+    4,
+    10,
+    34
+  ],
+  "joint_values": [
+    0,
+    0,
+    1
+  ],
+  "shared_lift": [
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "stable_pairs": [
+    [
+      8,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      16,
+      32
+    ]
+  ],
+  "mixed_rows": 106,
+  "mixed_witnesses": 74,
+  "identities": 126,
+  "secondary_entries": 329,
+  "secondary_rows": 28031,
+  "sha256": {
+    "work/prime2/w27.res": "88b668771761afd86fde141f4d7e73b5d84c1a28ff39f1e4e3741f585e2ca222",
+    "higher_comparison_workspace/secondary_extension/m_v8.res": "9a607764e3d82c476d6e1f680467c009df61454c4dc67c4257b8aac1de2d6e09",
+    "higher_comparison_workspace/primary_extension/nu_degree8_normalized.txt": "b73b3b5825d9198492455c45f8fb42a3635495e6c527ac1c6b06ae62d74f3b61",
+    "work/lower/m200.res": "82bcc1ce8d60361897953a5f228f48d3c619c532d2493bb6561aef54fee2f39f",
+    "work/sub60/moore_d3/solution_joint.json": "fd87a16401b626ecd34b395238a4d4a1ad13b99ec334a8b7807d0195a205cf65",
+    "higher_comparison_workspace/secondary_extension/m_v8_28.json": "c7d988c7a5b0f5f241008d83bd408bfc3ab93411ae0c500d2aeba306f07c2df4",
+    "higher_comparison_workspace/secondary_extension/u_v8_28.json": "2e943922967826835d9a038e3cd78b46bb4e6491fac7cb333848575b92ea7723"
+  }
+}

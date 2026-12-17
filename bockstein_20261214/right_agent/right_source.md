@@ -1,0 +1,35 @@
+# Simultaneous ordinary and four finite-source differentials
+
+The filtration-23 proof in second23.md is independent and has its own short replay. The larger auxiliary calculation supplies 940 independent uniform third-differential equations relative to the 718-row core, and a separate 23-equation extension file. Equation counts do not measure rank lost in homotopy.
+
+## Model and hypotheses
+
+Use the archived minimal unstable tower, actual high-degree finite-source comparisons, the same primary and secondary lifts giving the recorded coefficient equations, and filtered right composition with sufficiently suspended stable maps. For k = 1,2,4,8 use Cₖ(N,s) for the ordinary tower with source the two-cell Hopf cofiber whose upper cell is at N, lower cell at N−k. Here C₁ is the source Moore space. The stable Moore target variable chart plays no role in constructing these coefficient groups. Write Hₖ for the primary matrix pairing with ξ₁ᵏ. In raw top-then-bottom coordinates, the second page is
+
+    U(N,s) / Hₖ U(N−k+1,s−1)  ⊕  ker(Hₖ on U(N−k,s)).
+
+The method Primary.raw in secondary.py recovers the minimized cochain representatives from the surviving cell labels. For k = 1 it uses the actual Moore-source correction T from the ordinary family. For k = 2,4,8 it uses the archived actual mapping-tower secondary equations for η at width 18, ν in the high18 window and σ at width 20. All four families are joined through actual primary inclusion and restriction, the right Hopf maps, and the maps below. Scalar operators on these pages are those of one shared affine family. No value of the free variables is prescribed.
+
+A suspended map of finite sources with zero mod-two cohomology map contributes its one-filtration operation by the connecting homomorphism of its cofiber on primary cochains. Extend the first-layer cochain by zero in the extra cells. Its next obstruction in the added cells, modulo their internal primary differential, calculates the composite on the two-layer interval. The composite on the first layer vanishes. Correcting the lift by a map into the next GEM does not change that composite. The inherited filtered composition premise gives the commuting maps on subsequent pages. For ordinary inclusion and restriction, use the filtration-zero maps of the actual tower.
+
+In the operation data a term (i,j,m) is the Milnor-coordinate mask m going from source component i to target component j. Component 0 means the top cell and component 1 means the lower cell. The operation degree is the difference of the absolute cell stems plus the filtration shift. The formulas follow by the Cartan diagonal and the primary cofiber description.
+
+* Smashing a Hopf map of cell separation d with a two-cell source gives H_d on both diagonal components and the ξ₁^(d+k) coefficient from bottom to top.
+* For adjacent k and d in 1,2,4 use the extension and coextension of the Hopf map across the other Hopf cofiber. Their existence uses 2η = ην = 0. The cross coefficient in degree k+d is ξ₂^min(k,d) or its antipode according to the order of the two attachments. Its reduced coproduct is the ordered pair of adjacent ξ₁ powers. This determines the coefficient uniquely since there is no primitive of that non-power-of-two degree. Specifically for U → Cₖ the antipode occurs if k < d. For Cₖ → U it occurs if k > d.
+* The additional maps between C₁ and C₄ use the four-cell module with successive Sq¹, Sq² and Sq⁴. The lift of η to the Moore space pinching to η exists since 2η = 0. It extends over the ν attachment since the stable Moore group in degree five vanishes by the vanishing of sphere stems four and five. The reverse map follows by duality. The higher coefficients in degrees three, six and seven are determined by the ordered coproduct rule. The two possibilities under reversal have masks (2,4,8) or (3,5,15) respectively.
+
+## Projection to ordinary third differentials
+
+For any affine second-differential matrix the uniform cycles are the intersection of its kernels. The boundary envelope is the sum of the incoming images. Let Z be the former, Q the whole primary space modulo the latter. Every actual third differential gives a map from Z to Q in the appropriate bidegrees. It vanishes on the common boundaries and lands in the image in Q of the sum of possible cycle spaces. All of these conditions are linear. For a block with more than eight parameters, the code uses zero as a lower bound on common boundaries and the entire ambient space as the upper bound on the sum of cycles. It still computes the uniform cycles and the boundary envelope exactly. Natural maps preserve uniform cycles and boundary envelopes since the family has already been restricted by second-page commutation. The solver imposes the commutation of these induced maps with every new differential. It matches the inherited ordinary chart on the intersections of source cycles and target tests that are defined in both systems.
+
+Every new row follows by eliminating all auxiliary differential variables. The additional 23 rows in right_extension.json use the complementary two-layer argument of second23.md with the following replacements. Choose an extension over the k-cofiber with bottom Hopf map of separation d, allowing adjacent pairs through νσ = 0. Add arbitrary top-collapse Hopf maps into other sphere summands. The top correction y is chosen to cancel the full primary top sum, including the extension coefficient. Restricting the resulting null to the bottom cofiber of the d-map calculates the lower component of the obstruction by the actual C_d secondary differential on (y,x), modulo the ordinary H_d ambiguity. The target functional t on Cₖ is retained only if t D₂ on that entire cofiber is a constant functional a on its lower restriction, killing that H_d ambiguity. It must also kill the tested chart indeterminacies after every pullback. The scalar test of the C_d differential must be fixed for every affine assignment. These checks are explicit in joint_extension.py. The proof of second23.md is the special case k = 2, d = 1 without added summands.
+
+## Reproduction
+
+Use the supplementary inputs in the parent directory and the master archive at ~/Downloads/Pi200-work-log.zip. From this directory run
+
+    python3 -B secondary.py
+    python3 -B third.py
+    python3 -B joint_extension.py
+
+The first script reads the original resolution and all four scalar coefficient families and writes the small coefs.pkl.gz cache. The second starts from swarm/core.json and reproduces the 940 equations in swarm/hidden_right.json. The third verifies every recorded witness in joint_extension_rows.json and its exported row in swarm/right_extension.json directly, independently of the order of subsequent improvements. The wide model uses only retained bidegrees, adjacent off-diagonal products of known primary widths, and the indicated filtrations where inclusion and restriction are checked. The common-page third-differential allocation covers source filtrations 13–29 through absolute cell stem 203.

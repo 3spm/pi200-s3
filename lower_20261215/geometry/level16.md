@@ -1,0 +1,29 @@
+# Extending the degree-68 doubling calculation through level 15
+
+This supplements [the secondary test](x61.md). Under its tower hypotheses and the partial comparison below, \(2(x_{61}\sigma)\in F^{16}\). The finite checks are in [order61.json](order61.json) and the shared replay script. An actual nullhomotopy is still required for a Moore extension.
+
+Write \(B_j\) for the original \(S^3\) tower and \(k_{j+1}:B_j\to BL_{j+1}\) for its principal invariant. Put \(C=S^{61}\cup_{\sigma}e^{69}\). At level 15 we match \(2x_{61}\) modulo higher filtration by restrictions from \(C\).
+
+## The filtration-12 coefficient
+
+As in the main argument let \(z:S^{58}\to B_{13}\) represent \(U(58,11)[1]\), and let \(\mu:C\to S^{58}\) extend \(\nu\). The level-14 obstruction \(k_{14}z\) is a first cycle. By changing \(z\) at level 13 it can be put entirely on the minimal coordinate \(U(57,14)\). Thus \(z\mu\) lifts to \(B_{14}\) using a null of \((k_{14}z)\mu\), since \(H^{58}C=0\).
+
+It lifts further to \(B_{15}\) for a suitable choice of null. Write \(K_j=K(\mathbb F_2,j)\). If \(k_{14}z=0\), choose a lift of \(z\) and precompose. Otherwise use the pullback of the level-14 fibration to \(S^{58}\) and restrict to the single nonzero coordinate. This gives a map \(\operatorname{fib}(S^{58}\to K_{58})\to B_{14}\). The restriction of \(k_{15}\) along it is determined in degrees 61 and 69 by restriction to \(K_{57}\), by the Serre spectral sequence since the other possible fiber degrees would be 3 and 11. On that fiber the restriction is the loop of the primary matrix \(\delta:K_{58}\to B^2 L_{15}\). Consequently its value on the lift of \(\mu\) is obtained by applying \(\delta\) to the bottom class on \(C(\mu)\), then reading the relative class. Indeed the stable operation on \(K_{58}\) evaluated on the sphere is null in the relevant degrees. A choice of null gives the indicated loop restriction, and pulling back to the lifted map gives the cone computation. One can replace the sphere by \(QS^{58}\), since all degrees are in the Freudenthal range.
+
+The relevant entries from \(U(57,14)\) to \(U(60,15)\) and the two coordinates of \(U(68,15)\) are respectively \(0,Sq^{11}Sq^1,0\). The latter composite vanishes on the bottom class since \(H^{59}C(\mu)=0\). Contractible summands contribute zero by the primary splitting. This proves the required extension over \(C\) to level 15. Subtract its bottom restriction, or zero as needed, to leave filtration at least 13.
+
+## The filtration-13 coefficient
+
+The only \(U(61,13)\) generator is the primary product of \(U(41,9)[1]\) with \(g\), checked by the comparison product replay. The left class lifts to level 12 since \(U(40,11)=U(40,12)=0\). Take \(\bar\kappa\) detected by \(g\). The relation \(\bar\kappa\sigma=0\) is used explicitly by [Wang–Xu, p. 55](https://archive.ymsc.tsinghua.edu.cn/pacm_download/293/8755-61sphere_final.pdf#page=55). Thus it extends stably over \(C\) with target \(S^{41}\). Any such extension has filtration at least 4. Indeed the two sphere stems 20 and 28 have zero stable second pages below filtration 4, as checked in the replay. Apply the coefficient long exact sequence. The resulting leading class on the bottom cell is \(g\).
+
+Here are details of the partial composition, since the left class is not assumed permanent. Use the stable Adams tower \(A_i=\bar H^{\wedge i}\wedge S^{41}\), \(G_i=H\wedge A_i\), \(H=H\mathbb F_2\), and write \(F^s_j=\operatorname{fib}(B_j\to B_{s-1})\). Starting with the filtered lift on the 41-sphere, successively construct comparisons
+\[
+ \Omega^\infty A_i\longrightarrow F^{9+i}_{12+i},\qquad 0\le i\le4,
+\]
+in the required dimension range. At step \(i\) work through skeleton \(79-2i\), allowing a dimension for homotopies at each step. All input spectra have bottom at least 41. The comparison of \(S^{41}\) with \(QS^{41}\) and the stable counit for these spectra induce the cohomology and homotopy comparisons needed through degree 79 by Freudenthal. In particular the initial comparison can be made on the 79-skeleton.
+
+To lift the top index after precomposition from the next Adams stage, the new obstruction is zero. It factors through the transition \(\Omega^\infty A_{i+1}\to\Omega^\infty A_i\), which is homologically zero in range by the stable counit and the \(H\)-null transition of the stable Adams tower. To raise the bottom index, factor the layer map from \(\Omega^\infty A_i\) into \(L_{9+i}\) through \(\Omega^\infty G_i\), possible by the free \(H\)-module adjunction on all relevant cohomology classes. Use the resulting map of fibers with the chosen factorization homotopy. The upper lift and lower null are independent since the lower target is already a projection from level \(12+i\).
+
+The successive maps \(\Omega^\infty G_i\to L_{9+i}\) are the ordinary primary comparison after splitting. Restrict the fiber map to \(\Omega\Omega^\infty G_i\). Its composite into the next layer is the loop of the preceding factorization followed by the layer boundary. Factoring through the next \(G_{i+1}\) identifies the same restriction with the source boundary followed by the next comparison. This gives the primary chain condition. All operations needed from input degree 41 through the internal shift 24 of \(g\) are stable, so equality after looping gives the ordinary Steenrod chain condition. By uniqueness of primary comparison up to chain homotopy, the induced operation is the Yoneda product as in [the project product comparison](../../work/differentials/leibniz.md). Choices of upper lift do not modify the layer at that step.
+
+Compose the filtered extension over \(C\) with the fourth comparison, then project to \(B_{15}\). Its bottom restriction has the claimed symbol. Subtract it if needed. The remaining filtration is at least 14, and the ordinary primary matrix for right \(\sigma\) on \(U(61,14)\) is zero on both columns. Thus \(2x_{61}\) composed with \(\sigma\) vanishes at level 15.

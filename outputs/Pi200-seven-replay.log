@@ -1,0 +1,11 @@
+PASS 6825 distinct original rows, 54 XOR identities
+PASS cone bases, first and next symbols, simultaneous ranks
+PASS d3 projected ranks at most (1,0,0,0,0,0)
+{'rho_le': 0, 'H': 80, 'b': 24, 'at_L64_min_a': 32, 'outer_pairs': 908, 'excluded': 52}
+{'rho_le': 1, 'H': 81, 'b': 25, 'at_L64_min_a': 30, 'outer_pairs': 920, 'excluded': 40}
+{'rho_le': 2, 'H': 82, 'b': 25, 'at_L64_min_a': 28, 'outer_pairs': 928, 'excluded': 32}
+{'rho_le': 3, 'H': 83, 'b': 25, 'at_L64_min_a': 26, 'outer_pairs': 935, 'excluded': 25}
+{'rho_le': 4, 'H': 84, 'b': 26, 'at_L64_min_a': 24, 'outer_pairs': 945, 'excluded': 15}
+{'rho_le': 5, 'H': 85, 'b': 26, 'at_L64_min_a': 22, 'outer_pairs': 951, 'excluded': 9}
+{'rho_le': 6, 'H': 86, 'b': 26, 'at_L64_min_a': 20, 'outer_pairs': 956, 'excluded': 4}
+{'rho_le': 7, 'H': 87, 'b': 26, 'at_L64_min_a': 18, 'outer_pairs': 960, 'excluded': 0}

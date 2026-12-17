@@ -1,0 +1,109 @@
+{
+  "scope": "Frozen U d3 family after D2/B2 feedback and exhaustive Q2 branches. No additional prefix unit beyond outgoing25.",
+  "ceilings": {
+    "L": 78,
+    "G": 74,
+    "b": 38
+  },
+  "rows": 987,
+  "shared_parameters": 2966,
+  "source_region": [
+    157,
+    204,
+    10,
+    32
+  ],
+  "source_cycle_20130": [
+    4,
+    16
+  ],
+  "D2_20130_constant": [
+    269,
+    8,
+    0,
+    320,
+    0
+  ],
+  "D2_20130_parameter_direction": [
+    320,
+    0,
+    0,
+    0,
+    0
+  ],
+  "B2_20032": [
+    77,
+    269,
+    8
+  ],
+  "B3_20033": [
+    32,
+    64
+  ],
+  "B3_20034": [
+    1,
+    12
+  ],
+  "files": {
+    "out25.md": {
+      "sha256": "42e97213190868d8ccbe9d8b1b3452ea90a7a9fc5f5d1edbdc1bb8b866d7154a",
+      "bytes": 8238
+    },
+    "verify_out25.py": {
+      "sha256": "bc3ae9dce86eaeb6aabb50bd09583b9485050c6b28c259559d4471bfe4e0638b",
+      "bytes": 11567
+    },
+    "out25_certificate.json": {
+      "sha256": "1488adeac47ba5e1d4e3a6a5ff68bda5e5222315bde15429ba7dda15e6ad763a",
+      "bytes": 5988
+    },
+    "out25_stable_inputs.json": {
+      "sha256": "a1e60885f4db73240694ca67014bdc3d146a4e37bde141c1cb4608acb46a79a3",
+      "bytes": 5413
+    },
+    "out25_replay.log": {
+      "sha256": "d0f624973c6b3d1c803694f9167e01514b737f6739759278f35c262382cde12b",
+      "bytes": 2602
+    },
+    "solve_d3.py": {
+      "sha256": "d38f566a5fa7c712bf3a6e429f5f9d38533932eb1b9abb33db7a968503e46614",
+      "bytes": 21295
+    },
+    "d3_checkpoint.md": {
+      "sha256": "3c0052a3a5b325091638454ef8bdefb907d97ebf846fec1946d0d333a7d6330a",
+      "bytes": 7143
+    },
+    "d3_solution.json": {
+      "sha256": "b8bf2ab47ed20a70e79474a8b9a4c6ed41421bdae0e2d97257b3d32be4a1cb70",
+      "bytes": 2371314
+    },
+    "d3_simultaneous.json": {
+      "sha256": "31878d60354c918dbe6f7d44cae1dc42797ff6bc305e3d0a86562a221e9a6794",
+      "bytes": 69537
+    },
+    "d3_simultaneous.log": {
+      "sha256": "1f0cbff2e2352d902cbfd9df54a73b17af314c843da9e31b89a1c6b8e7d1f71d",
+      "bytes": 15578
+    },
+    "branch_q2.py": {
+      "sha256": "7cdbc34814abce7a6bdb7f5e0f250dd7e2418e6db5d6e62d67b9fe74f790ec29",
+      "bytes": 2032
+    },
+    "q2_rank_branches.json": {
+      "sha256": "354d4778b63f6705c7917f14ad8b96b44bc015b09076e72b4822b0d30bb04520",
+      "bytes": 115327
+    },
+    "q2_rank_branches.log": {
+      "sha256": "feb5a941f6ac1033b7a16c891a30254bd8ebdf6f03656f5bed0fdb15afee18d7",
+      "bytes": 12795
+    },
+    "d3_products.json": {
+      "sha256": "5b459e52963cc6275a3cf7ca78153637d955b2df6d1ac20f4545773a1a01edf3",
+      "bytes": 1248534
+    },
+    "nu_low27_width18.txt": {
+      "sha256": "f703ce96daece2c4fa41422b54a363d7f62f7b1a4909e5c9de4b886daddf95b5",
+      "bytes": 347426
+    }
+  }
+}

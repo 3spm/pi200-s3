@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "scope": "Fresh exact leftmost replay, archived opposite-order equality, source hash audit.",
+  "source_library_file_id": "libfile_6561a0ec093c8191950a0bc09109e155",
+  "source_filename": "pi200_filtration9_certificate.zip",
+  "archive_hashes_checked": 8,
+  "records": [
+    {
+      "stem": 201,
+      "filtration": 9,
+      "fresh_matches_both_archived_orders": true,
+      "invariants": {
+        "a": 2,
+        "s": 9,
+        "p": 198,
+        "chain_dimension": 8480383,
+        "homology_dimension": 0,
+        "rank_in": 100443,
+        "rank_out": 8379940,
+        "chain_in": 100623,
+        "chain_out": 341513022
+      },
+      "fresh_sha256": "7eaa81f84700251f8edcb5496613de2b7c00cc30461910ad9bc2090074288546"
+    },
+    {
+      "stem": 202,
+      "filtration": 9,
+      "fresh_matches_both_archived_orders": true,
+      "invariants": {
+        "a": 2,
+        "s": 9,
+        "p": 199,
+        "chain_dimension": 8483017,
+        "homology_dimension": 0,
+        "rank_in": 99145,
+        "rank_out": 8383872,
+        "chain_in": 99316,
+        "chain_out": 344915194
+      },
+      "fresh_sha256": "e4971affd6310889dce5f5a9f5831f43b4ecc33ae12e4996966298e98d04c282"
+    }
+  ],
+  "both_omitted_incoming_d3_sources_vanish": true,
+  "no_upper_bound_gain": true,
+  "no_geometric_realization_claim": true,
+  "source_program_sha256": "0e6fa238fb06496407c853d2a4480ba3a8c86af0d14eb97ce502075e11588142"
+}

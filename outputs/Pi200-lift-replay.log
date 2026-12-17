@@ -1,0 +1,23 @@
+PASS   input hashes
+PASS   geometry / -B generator.py
+PASS   bockstein / -B k42.py
+PASS   literature / -B right.py
+PASS   literature / -B check_nu65.py
+PASS   literature / -B extend_eta.py lower_20261215/inputs/kervaire_database.zip
+PASS   collective / -B extend.py
+PASS   collective / -B k13check.py lower_20261215/inputs/Pi200-work-log.zip
+PASS   global / -B y_exact.py lower_20261215/inputs/Pi200-work-log.zip
+PASS   geometry / -std=c++17 -O2 allres.cpp -o allres
+PASS   geometry / -ec mkdir -p cert3 && cd cert3 && ../allres 69 27 1 0 >log 2>timing
+PASS   geometry / -B certify61.py
+PASS   geometry / -B anu.py
+PASS   bockstein / detect_W.sh
+PASS   bockstein / -B detection.py
+PASS   bockstein / -B scale13.py
+PASS   geometry / zeta.sh lower_20261215/inputs/kervaire_database.zip
+PASS   collective / extend19.sh
+PASS   root/core / replay.sh
+PASS   degree-61 lift selection, degree-61 order and degree-62 extension
+PASS   root/extend / -B threecells.py
+PASS   root/scale / -B selection.py
+All finite checks passed. The topology and source assumptions are in LIFTS.md and LOWER.md.

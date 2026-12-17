@@ -1,0 +1,483 @@
+{
+  "scope": "Reference rates only. No probability model, no change to the certified bounds.",
+  "rows": [
+    {
+      "n": 4,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        1
+      ],
+      "primary": []
+    },
+    {
+      "n": 5,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        2
+      ],
+      "primary": []
+    },
+    {
+      "n": 6,
+      "length": 2,
+      "b": 1,
+      "e2": [
+        2,
+        3
+      ],
+      "primary": [
+        2
+      ]
+    },
+    {
+      "n": 7,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        3
+      ],
+      "primary": []
+    },
+    {
+      "n": 8,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        4
+      ],
+      "primary": []
+    },
+    {
+      "n": 9,
+      "length": 0,
+      "b": 0,
+      "e2": [],
+      "primary": []
+    },
+    {
+      "n": 10,
+      "length": 0,
+      "b": 0,
+      "e2": [],
+      "primary": []
+    },
+    {
+      "n": 11,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        3
+      ],
+      "primary": []
+    },
+    {
+      "n": 12,
+      "length": 2,
+      "b": 0,
+      "e2": [
+        4,
+        5
+      ],
+      "primary": []
+    },
+    {
+      "n": 13,
+      "length": 3,
+      "b": 1,
+      "e2": [
+        4,
+        5,
+        6
+      ],
+      "primary": [
+        4
+      ]
+    },
+    {
+      "n": 14,
+      "length": 4,
+      "b": 1,
+      "e2": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "primary": [
+        6
+      ]
+    },
+    {
+      "n": 15,
+      "length": 2,
+      "b": 0,
+      "e2": [
+        6,
+        7
+      ],
+      "primary": []
+    },
+    {
+      "n": 16,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        8
+      ],
+      "primary": []
+    },
+    {
+      "n": 17,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        5
+      ],
+      "primary": []
+    },
+    {
+      "n": 18,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        5
+      ],
+      "primary": []
+    },
+    {
+      "n": 19,
+      "length": 2,
+      "b": 0,
+      "e2": [
+        6,
+        7
+      ],
+      "primary": []
+    },
+    {
+      "n": 20,
+      "length": 4,
+      "b": 1,
+      "e2": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "primary": [
+        6
+      ]
+    },
+    {
+      "n": 21,
+      "length": 4,
+      "b": 1,
+      "e2": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "primary": [
+        8
+      ]
+    },
+    {
+      "n": 22,
+      "length": 3,
+      "b": 1,
+      "e2": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "primary": [
+        10
+      ]
+    },
+    {
+      "n": 23,
+      "length": 2,
+      "b": 0,
+      "e2": [
+        6,
+        10,
+        11
+      ],
+      "primary": []
+    },
+    {
+      "n": 24,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        12
+      ],
+      "primary": []
+    },
+    {
+      "n": 25,
+      "length": 1,
+      "b": 0,
+      "e2": [
+        7
+      ],
+      "primary": []
+    },
+    {
+      "n": 26,
+      "length": 2,
+      "b": 1,
+      "e2": [
+        6,
+        9
+      ],
+      "primary": []
+    },
+    {
+      "n": 27,
+      "length": 3,
+      "b": 0,
+      "e2": [
+        5,
+        8,
+        10,
+        11
+      ],
+      "primary": []
+    },
+    {
+      "n": 28,
+      "length": 5,
+      "b": 1,
+      "e2": [
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13
+      ],
+      "primary": [
+        5,
+        10
+      ]
+    },
+    {
+      "n": 29,
+      "length": 5,
+      "b": 1,
+      "e2": [
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14
+      ],
+      "primary": [
+        12
+      ]
+    },
+    {
+      "n": 30,
+      "length": 5,
+      "b": 1,
+      "e2": [
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15
+      ],
+      "primary": [
+        14
+      ]
+    },
+    {
+      "n": 31,
+      "length": 4,
+      "b": 0,
+      "e2": [
+        6,
+        7,
+        10,
+        14,
+        15
+      ],
+      "primary": []
+    },
+    {
+      "n": 32,
+      "length": 3,
+      "b": 0,
+      "e2": [
+        8,
+        9,
+        16
+      ],
+      "primary": []
+    },
+    {
+      "n": 33,
+      "length": 3,
+      "b": 1,
+      "e2": [
+        7,
+        8,
+        11
+      ],
+      "primary": []
+    },
+    {
+      "n": 34,
+      "length": 4,
+      "b": 0,
+      "e2": [
+        6,
+        7,
+        8,
+        10,
+        13
+      ],
+      "primary": []
+    },
+    {
+      "n": 35,
+      "length": 4,
+      "b": 1,
+      "e2": [
+        6,
+        7,
+        9,
+        12,
+        14,
+        15
+      ],
+      "primary": [
+        6
+      ]
+    },
+    {
+      "n": 36,
+      "length": 3,
+      "b": 0,
+      "e2": [
+        7,
+        11,
+        14,
+        15,
+        16,
+        17
+      ],
+      "primary": [
+        14
+      ]
+    }
+  ],
+  "visible_by_dimension": [
+    6,
+    13,
+    14,
+    20,
+    21
+  ],
+  "hidden_by_zero_primary": [
+    26,
+    33
+  ],
+  "windows": [
+    {
+      "degrees": [
+        4,
+        36
+      ],
+      "total_length": 79,
+      "b4": 12,
+      "unadjusted": 9.722,
+      "primary_count_range": [
+        5,
+        10
+      ],
+      "scaled_after_removing_primary_pairs": [
+        2.169,
+        6.493
+      ]
+    },
+    {
+      "degrees": [
+        20,
+        36
+      ],
+      "total_length": 56,
+      "b4": 9,
+      "unadjusted": 10.286,
+      "primary_count_range": [
+        2,
+        7
+      ],
+      "scaled_after_removing_primary_pairs": [
+        3.048,
+        8.615
+      ]
+    },
+    {
+      "degrees": [
+        22,
+        36
+      ],
+      "total_length": 48,
+      "b4": 7,
+      "unadjusted": 9.333,
+      "primary_count_range": [
+        0,
+        5
+      ],
+      "scaled_after_removing_primary_pairs": [
+        3.368,
+        9.333
+      ]
+    },
+    {
+      "degrees": [
+        26,
+        36
+      ],
+      "total_length": 41,
+      "b4": 6,
+      "unadjusted": 9.366,
+      "primary_count_range": [
+        0,
+        4
+      ],
+      "scaled_after_removing_primary_pairs": [
+        3.879,
+        9.366
+      ]
+    },
+    {
+      "degrees": [
+        28,
+        36
+      ],
+      "total_length": 36,
+      "b4": 5,
+      "unadjusted": 8.889,
+      "primary_count_range": [
+        0,
+        4
+      ],
+      "scaled_after_removing_primary_pairs": [
+        2.286,
+        8.889
+      ]
+    }
+  ]
+}
