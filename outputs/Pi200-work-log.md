@@ -1,15 +1,31 @@
-# π₂₀₀(S³) — compact research log
+# π₂₀₀(S³) compact research log
 
-Updated 15 December 2026, New York time. Section 1 gives the latest region. Subsequent historical entries record earlier bounds.
+## December 21, 2026
 
-## 1. Current numerical bounds
+**787 pairs remain under the project's hypotheses.** For the two-primary group $C_2^a\oplus C_4^b$, the [current table](Pi200-allowed.csv) consists of all integer pairs satisfying
+
+$$
+3\le a\le57,\quad 0\le b\le22,\quad a+b\le57,\quad a+2b\le59,\quad a+3b\le78,\quad 3b-a\le57.
+$$
+
+The [December 20 proofs](../bounds_20261220/) remove [161 rows](Pi200-excluded.csv) from the December 15 starting set. The final [four-cell restriction](../bounds_20261220/proofs/twentyone.md) removes 25 of the previous 812. The [conditional proof at three](Pi200-c5-proof.md) gives $c=5$ separately.
+
+The [returned J and N maps](Pi200-return-analysis.md), [overnight audit](Pi200-overnight-audit.md) and [partial target results](Pi200-Targets-partial.md) do not eliminate further pairs. The [structural comparison](../structural_20261221/) gives an exact formula for losses on projection to stage 37. The index 32 calculated from the indicated six rows is conditional, and those losses were already included in the ledger. See [the handoff](../handoff/START-HERE.md) for the missing measurements.
+
+---
+
+## December 15, 2026 snapshot
+
+All entries below record earlier bounds and use the terminology of their respective dates.
+
+## 1. December 15 numerical bounds
 
 For \(X=\pi_{200}(S^3)_{(2)}=C_2^a\oplus C_4^b\), let \(L=a+2b\) and \(G=a+b\). Under the project's stated comparison, convergence, exponent and chart hypotheses,
 \[
  \boxed{3\le a\le61,\quad 0\le b\le25,\quad 3\le G\le61,\quad 3\le L\le64,\quad 3\le a+3b\le87.}
 \]
 
-Also \(\boxed{3b-a\le68}\). The current outer region contains **948** integer pairs. At \(b=25\) the interval is \(7\le a\le12\). At \(a=3\) one has \(b\le23\), and at \(4\le a\le6\) one has \(b\le24\). Attainability remains open.
+Also \(\boxed{3b-a\le68}\). The December 15 outer region contained **948** integer pairs. At \(b=25\) the interval is \(7\le a\le12\). At \(a=3\) one has \(b\le23\), and at \(4\le a\le6\) one has \(b\le24\). Attainability remains open.
 
 ### Second test at filtration 16, 15 December 2026
 

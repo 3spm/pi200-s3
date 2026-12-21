@@ -1,0 +1,7 @@
+table 0 t 130 reps 96 time 0.188717 mem 5
+table 1 t 130 reps 38 time 0.270733 mem 6
+processed 11 214 prefixes 631 in 0 rows 0 129 calls 1276 events 2845 cpu 0.275026 mem 6
+processed 10 213 prefixes 8629 in 0 rows 0 934 calls 8274 events 26957 cpu 0.316305 mem 6
+processed 9 212 prefixes 63905 in 56 rows 837 10953 calls 137404 events 1122121 cpu 2.30478 mem 18
+processed 8 211 prefixes 216834 in 217 rows 2616 21265 calls 427803 events 3979382 cpu 15.6413 mem 38
+stop 533.758 310

@@ -1,0 +1,33 @@
+case,checked pairs,integer points,exclusion certificates,missing or unresolved,required additional hypotheses
+000-lifts,300,167,133,487,m17.19>=1 and m24.26>=1
+000-single,300,245,55,487,m17.19>=1
+001-early,787,720,67,0,z20>=1 and i26>=2 and z12>=1
+001-lifts,787,639,148,0,z20>=1 and i26>=2 and m17.19>=1 and m12.14>=1
+001-single,787,691,96,0,z20>=1 and i26>=2 and m17.19>=1
+010-early,787,721,66,0,z16>=1 and i19>=1 and z12>=1
+010-lifts,787,632,155,0,z16>=1 and i19>=1 and m17.19>=1 and m24.26>=1
+010-rank,787,746,41,0,z16>=1 and i19>=1
+010-single,787,691,96,0,z16>=1 and i19>=1 and m17.19>=1
+011-early,787,676,111,0,z16>=1 and i19>=1 and z20>=1 and i26>=2 and z12>=1
+011-lifts,787,597,190,0,z16>=1 and i19>=1 and z20>=1 and i26>=2 and m17.19>=1 and m12.14>=1
+011-rank,787,700,87,0,z16>=1 and i19>=1 and z20>=1 and i26>=2
+011-single,787,647,140,0,z16>=1 and i19>=1 and z20>=1 and i26>=2 and m17.19>=1
+100-early,787,700,87,0,z14>=1 and z15>=1 and i19>=1 and z12>=1
+100-lifts,787,614,173,0,z14>=1 and z15>=1 and i19>=1 and m17.19>=1 and m24.26>=1
+100-rank,787,725,62,0,z14>=1 and z15>=1 and i19>=1
+100-single,787,671,116,0,z14>=1 and z15>=1 and i19>=1 and m17.19>=1
+101-early,787,655,132,0,z14>=1 and z15>=1 and i19>=1 and z20>=1 and i26>=2 and z12>=1
+101-lifts,787,578,209,0,z14>=1 and z15>=1 and i19>=1 and z20>=1 and i26>=2 and m17.19>=1 and m12.14>=1
+101-rank,787,679,108,0,z14>=1 and z15>=1 and i19>=1 and z20>=1 and i26>=2
+101-single,787,627,160,0,z14>=1 and z15>=1 and i19>=1 and z20>=1 and i26>=2 and m17.19>=1
+110-lifts,787,573,214,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and m17.19>=1 and m24.26>=1
+110-single,787,627,160,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and m17.19>=1
+111-early,787,611,176,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and z20>=1 and i26>=2 and z12>=1
+111-lifts,787,537,250,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and z20>=1 and i26>=2 and m17.19>=1 and m12.14>=1
+111-rank,787,634,153,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and z20>=1 and i26>=2
+111-single,787,584,203,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and z20>=1 and i26>=2 and m17.19>=1
+current,787,787,0,0,none
+early,787,766,21,0,z12>=1
+full,787,655,132,0,z14>=1 and z15>=1 and z16>=1 and i19>=2 and z12>=1
+joint,787,679,108,0,z14>=1 and z15>=1 and z16>=1 and i19>=2
+paired,787,744,43,0,z20>=1 and i26>=2

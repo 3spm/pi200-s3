@@ -1,0 +1,14 @@
+Original, release and partial-return pair tables match. SHA256 d36ecc2f8a6720275bf2b80c3c0afd9cdd1bf0437d8ea8c021ef3b71b5226e3e
+Candidate pairs 787 ranges for a,b,a+b,a+2b,a+3b [(3, 57), (0, 22), (3, 57), (3, 59), (3, 78)]
+Rank check conditional on the nine-cell proof {0: 3, 1: 3}
+Empty word degree 3. High split filtration arithmetic 93. Stable range d=197 gives L=99.
+Finite abelian group cross-checks {'groups': 25, 'subgroups': 375, 'elementary_steps': 1430, 'thresholds_including_zero': 4529, 'three_step_chains': 3155}
+Algebraic examples 787 distinct lengths 57 comparison-only exclusions 0
+Hypothetical b >= 1 would remove 55
+Hypothetical b >= 2 would remove 109
+Hypothetical b >= 3 would remove 162
+Hypothetical a >= 7 would remove 85
+Hypothetical a+b >= 17 would remove 105
+Hypothetical a+2b >= 22 would remove 100
+Hypothetical a+b >= 6 would remove 6
+PASS. The calculations concern the stated algebra and inherited inequalities only.

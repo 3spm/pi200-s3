@@ -1,22 +1,26 @@
-# π₂₀₀(S³) · New chat handoff
+# π₂₀₀(S³) research handoff
 
-**Last completed result, 15 December 2026.** For \(X=\pi_{200}(S^3)_{(2)}\cong C_2^a\oplus C_4^b\), the current region under the project's exponent, chart, comparison and convergence assumptions is
+**21 December 2026.** Start with the [787-pair table](../outputs/Pi200-allowed.csv) and the [proof of the bounds](../bounds_20261220/README.md). The 948-pair table belongs to the December 15 calculation. The exact two-primary isomorphism type remains open.
 
-\[
-3\le a\le61,\quad 0\le b\le25,\quad a+b\le61,\quad a+2b\le64,
-\quad a+3b\le87,\quad 3b-a\le68.
-\]
+Under the project's exponent, chart, comparison and convergence assumptions, write $X=\pi_{200}(S^3)_{(2)}\cong C_2^a\oplus C_4^b$. The current outer region is
 
-**948 integer pairs remain.** These are outer bounds. No positive lower bound for \(b\) has been proved. The most recent change lowered \(3b-a\) from 70 to 68. It excluded \((3,24),(5,25),(6,25)\). The later theory discussion did not change any numbers.
+$$
+\begin{gathered}
+3\le a\le57,\qquad 0\le b\le22,\qquad
+a+b\le57,\qquad a+2b\le59,\\
+a+3b\le78,\qquad 3b-a\le57.
+\end{gathered}
+$$
 
-## Suggested message for the next chat
+At $b=22$, the remaining values are $9\le a\le12$. No positive lower bound on $b$ has been proved. The [three-primary calculation](../outputs/Pi200-c5-proof.md) gives $c=5$ under its stated inputs.
 
-> Continue the π₂₀₀(S³) work from START-HERE.md. Read only the opening of the master log and the theory leads first. Prioritize a structural argument reducing the global bound on b across multiple filtrations. Avoid spending the session on one endpoint, replays or parameter samples. Keep the hypotheses explicit. Report the numerical effect of each proved improvement and save its proof. Do not run paid API workers.
+## Where to resume
 
-## Short reading path
+1. Read the [structural audit](../structural_20261221/) and [finite-stage correction](../structural_20261221/proofs/03-application.md). The first-column obstruction prevents inferring $b\ge3$ from the known rank-three differential.
+2. Compute the invariant factors of the image $Q_{41}$ of degree-200 classes from the stage through filtration 40 in the stage through 37. Bound the remaining outgoing loss from sources through 37 to targets at or above 41 in degree 199. Under the split-class assumption, the surviving image $B$ gives $b=\dim 2B$ and $a=1+\log_2|B|-2b$.
+3. Keep the [returned comparisons](../outputs/Pi200-return-analysis.md), [overnight data](../outputs/Pi200-overnight-audit.md) and [partial target audit](../outputs/Pi200-Targets-partial.md) distinct. The Moore first-Bockstein dimension 26 on page three does not determine the rank of doubling on $B$. The index 32 between projected groups is conditional on six chart rows and cannot be charged again.
+4. Rank new calculations by their [effect on the current set](../structural_20261221/results/sensitivity.csv). Keep shared variables across filtrations. For example, the [joint identity](../bounds_20261220/proofs/joint24.md) proves $p_{2099}=p_{2315}$ and leaves the shared value open.
 
-1. Read [the first entry of the master log](outputs/Pi200-work-log.md) through “Second test at filtration 16”. Later entries are historical.
-2. See [open theory leads](THEORY-LEADS.md) for what was left unfinished. The [latest proof](batch_20261215/transfer/plane16.md) gives the precise filtration argument.
-3. Look up the [948 pairs](outputs/Pi200-plane16-allowed.csv), [global ranks](outputs/Pi200-plane16-global.csv) or [conditional table](outputs/Pi200-plane16-conditional.csv) as needed. The last table assumes a bound on an unknown rank sum.
+## Reproduction
 
-For data locations and optional checks see the [file map](Handoff-index/FILE-MAP.md). The small ZIP includes the latest replay inputs. The full Mac folder also includes the original inputs, raw matrices, historical archives and links to older working files. No research job needs to be started to read the results.
+The [offline checks](../README.md#verification-and-replay) include the numerical certificates, the finite group and crossing checks, and instructions for the larger replays. The [research log](../outputs/Pi200-work-log.md) preserves the earlier results. The [December 15 file map](Handoff-index/FILE-MAP.md) and [theory leads](THEORY-LEADS.md) describe that earlier snapshot. No paid service is needed for verification.

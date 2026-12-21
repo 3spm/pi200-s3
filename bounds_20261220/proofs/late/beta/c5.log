@@ -1,0 +1,14 @@
+setup 3 4 255 1.49255 48
+active 0 0
+active 1 0
+active 2 2 115 119
+active 3 2 147 153
+active 4 2 163 169
+active 5 1 209
+processed 2 115 1 5 8 4 cpu 1.50799 mem 106
+processed 2 119 2 24 13 9 cpu 1.50816 mem 106
+processed 3 147 1 681 173 89 cpu 1.51286 mem 108
+processed 3 153 3 1812 359 139 cpu 1.51826 mem 108
+processed 4 163 0 4077 546 196 cpu 1.52588 mem 108
+processed 4 169 2 7581 2200 476 cpu 1.53807 mem 108
+processed 5 209 5 8441 23918 743 cpu 1.67753 mem 110

@@ -1,0 +1,48 @@
+table 0 t 58 reps 3 time 0.010704 mem 2
+table 1 t 58 reps 4 time 0.011786 mem 2
+result 2 58 0 check 0 cpu 0.011874 peak 2
+table 0 t 60 reps 4 time 0.010397 mem 2
+table 1 t 60 reps 4 time 0.011748 mem 2
+result 2 60 1 check 0 cpu 0.01189 peak 2
+processed 1 60 prefixes 1 in 0 rows 0 0 calls 6 events 4 cpu 0.012008 mem 2
+table 0 t 86 reps 17 time 0.021417 mem 2
+table 1 t 86 reps 12 time 0.030767 mem 2
+result 2 86 0 check 0 cpu 0.030857 peak 2
+table 0 t 86 reps 17 time 0.020857 mem 2
+table 1 t 86 reps 12 time 0.030067 mem 2
+prefixs 2 1 1 cpu 0.030158 peak 2
+result 3 86 0 check 0 cpu 0.030211 peak 2
+table 0 t 90 reps 21 time 0.024555 mem 2
+table 1 t 90 reps 13 time 0.035918 mem 2
+prefixs 2 1 1 cpu 0.036031 peak 2
+result 3 90 0 check 0 cpu 0.036085 peak 2
+table 0 t 102 reps 34 time 0.040888 mem 2
+table 1 t 102 reps 19 time 0.061056 mem 2
+prefixs 2 3 1 cpu 0.061289 peak 2
+result 3 102 0 check 0 cpu 0.061337 peak 2
+prefixs 2 3 1 cpu 0.061432 peak 2
+result 3 102 0 check 0 cpu 0.061484 peak 2
+table 0 t 106 reps 39 time 0.048206 mem 3
+table 1 t 106 reps 21 time 0.071819 mem 3
+prefixs 2 4 2 cpu 0.071961 peak 3
+result 3 106 0 check 0 cpu 0.072044 peak 3
+prefixs 2 2 1 cpu 0.072128 peak 3
+result 3 106 0 check 0 cpu 0.072273 peak 3
+table 0 t 90 reps 21 time 0.024556 mem 2
+table 1 t 90 reps 13 time 0.035806 mem 2
+prefixs 3 3 2 cpu 0.035986 peak 2
+prefixs 2 8 2 cpu 0.036055 peak 2
+result 4 106 0 check 0 cpu 0.036109 peak 2
+prefixs 3 2 2 cpu 0.036243 peak 2
+prefixs 2 5 1 cpu 0.036285 peak 2
+result 4 106 0 check 0 cpu 0.036333 peak 2
+table 0 t 86 reps 17 time 0.020788 mem 2
+table 1 t 86 reps 12 time 0.030116 mem 2
+prefixs 4 3 1 cpu 0.030205 peak 2
+prefixs 3 1 0 cpu 0.030248 peak 2
+prefixs 2 0 0 cpu 0.03029 peak 2
+result 5 118 0 check 0 cpu 0.030337 peak 2
+prefixs 4 4 3 cpu 0.030427 peak 2
+prefixs 3 9 1 cpu 0.030524 peak 2
+prefixs 2 2 0 cpu 0.030564 peak 2
+result 5 118 0 check 0 cpu 0.030611 peak 2

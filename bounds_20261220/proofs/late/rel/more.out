@@ -1,0 +1,40 @@
+rank 3 91 1 cycles 0 rank 0 cpu 0.038228 mem 2
+rank 4 102 1 cycles 0 rank 0 cpu 0.03077 mem 2
+rank 3 107 1 cycles 0 rank 0 cpu 0.075174 mem 3
+rank 4 107 1 cycles 0 rank 0 cpu 0.037937 mem 2
+2 108 99 9 6 1 2
+rank 3 108 1 cycles 1 rank 0 cpu 0.079901 mem 3
+rank 3 110 1 cycles 0 rank 0 cpu 0.085828 mem 3
+rank 4 110 1 cycles 0 rank 0 cpu 0.043359 mem 2
+2 114 105 11 8 2 1
+rank 3 114 2 cycles 1 rank 0 cpu 0.104553 mem 3
+rank 4 114 2 cycles 0 rank 0 cpu 0.051897 mem 2
+rank 3 115 2 cycles 0 rank 0 cpu 0.104714 mem 3
+rank 4 115 2 cycles 0 rank 0 cpu 0.054873 mem 3
+2 116 107 11 7 2 2
+rank 3 116 2 cycles 2 rank 0 cpu 0.112915 mem 4
+3 116 106 22 19 2 1
+rank 4 116 3 cycles 1 rank 0 cpu 0.060153 mem 3
+rank 3 117 1 cycles 0 rank 0 cpu 0.11341 mem 4
+2 118 109 18 10 5 3
+rank 3 118 2 cycles 1 rank 1 cpu 0.122717 mem 4
+rank 4 118 1 cycles 0 rank 0 cpu 0.061703 mem 3
+rank 3 119 1 cycles 0 rank 0 cpu 0.122451 mem 4
+rank 4 119 1 cycles 0 rank 0 cpu 0.064393 mem 3
+2 120 111 10 7 2 1
+rank 3 120 2 cycles 2 rank 0 cpu 0.132086 mem 3
+3 120 110 20 17 2 1
+rank 4 120 1 cycles 1 rank 0 cpu 0.069582 mem 3
+2 121 112 10 7 2 1
+rank 3 121 1 cycles 1 rank 0 cpu 0.13336 mem 4
+rank 4 121 1 cycles 0 rank 0 cpu 0.069574 mem 3
+2 122 113 19 10 7 2
+rank 3 122 2 cycles 2 rank 0 cpu 0.144545 mem 4
+3 122 112 43 36 5 2
+rank 4 122 1 cycles 1 rank 1 cpu 0.080034 mem 4
+2 123 114 8 4 3 1
+rank 3 123 1 cycles 1 rank 1 cpu 0.144694 mem 4
+2 124 115 16 9 6 1
+rank 3 124 1 cycles 1 rank 1 cpu 0.154346 mem 4
+3 124 114 39 33 5 1
+rank 4 124 1 cycles 1 rank 0 cpu 0.085187 mem 3

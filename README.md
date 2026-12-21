@@ -1,25 +1,51 @@
-# $\pi_{200}(S^3)$ Research Archive
+# $\pi_{200}(S^3)$ research archive
 
-Consolidated newest computations, proofs, replay bundles, odd-primary audits, and certificates for the unstable integral homotopy group $\pi_{200}(S^3)$.
+**21 December 2026 · 787 candidate pairs remain.** Under the project's hypotheses the working decomposition is
 
-## Latest State (updated 21 December 2026)
+$$
+\pi_{200}(S^3)\cong
+(\mathbb Z/2)^a\oplus(\mathbb Z/4)^b\oplus
+(\mathbb Z/3)^5\oplus(\mathbb Z/5)^2.
+$$
 
-* **2-primary ($X = \pi_{200}(S^3)_{(2)} \cong C_2^a \oplus C_4^b$, $L = a+2b$, $G = a+b$):**
-  Under the project's stated comparison, convergence, exponent, and chart hypotheses (see [`outputs/Pi200-work-log.md`](outputs/Pi200-work-log.md), [`handoff/START-HERE.md`](handoff/START-HERE.md), and [`lower_20261217/LOWER_AUDIT.md`](lower_20261217/LOWER_AUDIT.md)):
-  * **Outer bounds (Dec 15 `plane16`):** `3 <= a <= 61`, `0 <= b <= 25`, `3 <= G <= 61`, `3 <= L <= 64`, `3 <= a + 3b <= 87`, `3b - a <= 68` (`948` allowed integer pairs in [`outputs/Pi200-plane16-allowed.csv`](outputs/Pi200-plane16-allowed.csv)).
-  * **Lower-bound & Bockstein audit (Dec 17 [`lower_20261217/LOWER_AUDIT.md`](lower_20261217/LOWER_AUDIT.md)):**
-    * Unconditional lower bounds remain sharp (`a >= 3`, `b >= 0`, `G >= 3`, `L >= 3`); explicit nonnegative integer witnesses for `(3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (5, 0)` satisfy all `340` augmented inequalities ([`witnesses.json`](lower_20261217/witnesses.json)).
-    * **Conditional coupling:** Exact integer dual proof of $G + \sum_{s=12}^{17} I_s \ge 12$, sharpening `plane16.md`'s $a + I \ge 11$ by one unit in $G = a + b$ ([`conditional_I_bounds.csv`](lower_20261217/conditional_I_bounds.csv)).
-    * **Structural EHP refinement:** $H_2(B'L) \ne 0$ in $K = H_2(X)$ and $K_0 = \ker(j_* s|_K) \ne 0$.
-  * **Joint comparison jobs (Dec 20):** Scripts and source code for the layer `10..20` CPU job ([`jobs/pi200-hf/`](jobs/pi200-hf/)) and layer `10..34` L4 GPU job ([`jobs/pi200-gpu/`](jobs/pi200-gpu/)) testing left maps $J$ and $N$ on the $S^3$ resolution (referencing an `846`-pair sensitivity checkpoint). Large binary `payload.zip` archives (32 MB HF / 622 MB GPU) and compiled Mach-O binaries are excluded from Git; checksums are stored in each job's `payload.sha256`.
-* **Odd primes** (see [`docs/Homotopy_Work_START_HERE.md`](docs/Homotopy_Work_START_HERE.md) and [`docs/PI200_Codex_Handoff.md`](docs/PI200_Codex_Handoff.md)):
-  * **Prime 3:** conditional $c \in \{5, 6\}$.
-  * **Prime 5:** conditional $(\mathbb{Z}/5)^2$ ($d = 2$).
-  * **Primes $\ge 7$:** historical vanishing arguments under stated hypotheses.
+The exact values of $a$ and $b$ remain open. The [two-primary proof](bounds_20261220/README.md) assumes the order-four exponent bound, convergence, filtration support and the stated chart and tower comparisons. The [proof at three](outputs/Pi200-c5-proof.md) and the [other odd-primary arguments](docs/pi200_S3_odd_primary_complete_research.md) have their own hypotheses. Finite checks verify the supplied algebra. They do not establish the geometric comparisons.
+
+## Current bounds at two
+
+Let $X$ be the two-primary group, $G=\dim_{\mathbb F_2}(X/2X)=a+b$ and $L=\log_2 |X|=a+2b$.
+
+| Quantity | Dec 15 | Current |
+|---|---:|---:|
+| $a$ | 3–61 | 3–57 |
+| $b$ | 0–25 | 0–22 |
+| $G=a+b$ | 3–61 | 3–57 |
+| $L=a+2b$ | 3–64 | 3–59 |
+| $a+3b$ | ≤ 87 | ≤ 78 |
+| $3b-a$ | ≤ 68 | ≤ 57 |
+| Integer pairs | 948 | **787** |
+
+[Current pairs](outputs/Pi200-allowed.csv) · [161 excluded pairs](outputs/Pi200-excluded.csv) · [Sensitivity by threshold](outputs/Pi200-sensitivity.csv) · [Proofs and verification](bounds_20261220/)
+
+When $b=22$, only $a=9,10,11,12$ remain. No positive lower bound for $b$ has been established. The [December 17 audit](lower_20261217/LOWER_AUDIT.md) describes the earlier system. Its witnesses and the [newer integer witnesses](outputs/Pi200-overnight-audit.md) establish feasibility in their respective systems of inequalities. They do not prove realization by homotopy groups.
+
+## What changed
+
+* **December 19, prime three.** The [conditional proof of $c=5$](outputs/Pi200-c5-proof.md) identifies a nonzero attaching map using a finite Adams lift. This resolves the older alternatives $c=5,6$ under the stated inputs. The [odd-primary checks](outputs/Pi200-c5-verification.zip) include the premise extracts and finite matrices.
+* **December 20, prime two.** The [sequence of reductions](bounds_20261220/README.md#how-the-bounds-changed) includes the [transfer at 29](bounds_20261220/proofs/transfer29.md), [two ranks at 33](bounds_20261220/proofs/grade33.md), [nine-cell test at 26](bounds_20261220/proofs/grade26.md), and [two late sources](bounds_20261220/proofs/latecharges.md). The [four-cell calculation at 21](bounds_20261220/proofs/twentyone.md) removed the last [25 pairs](outputs/Pi200-newly-excluded.csv) from the [812-pair list](outputs/Pi200-previous812.csv).
+* **December 20–21, returned computations.** The [joint comparison](outputs/Pi200-return-analysis.md), [overnight audit](outputs/Pi200-overnight-audit.md) and [partial target audit](outputs/Pi200-Targets-partial.md) leave all 787 pairs. The Moore first-Bockstein homology on page three has dimension 26 in the measured range. The eight retained marked modules failed their stated necessary lift tests.
+* **December 21, structural comparison.** The [stable Adams theorem](structural_20261221/proofs/01-theorem.md) relates differential lengths to cyclic factors. Its [unstable application](structural_20261221/proofs/03-application.md) explains why the rank-three differential into filtration 26 does not imply $b\ge3$. On the six specified chart rows the image projected to stage 37 shrinks by an index of 32 between the two cutoffs. Those losses were already charged in the bounds. The fourth-page assumptions are explicit in the note.
+
+## What would determine the group
+
+Under the filtration-38 splitting, let $B$ be the image of actual degree-200 classes in the stage through filtration 37. Then $b=\dim_{\mathbb F_2}(2B)$ and $a=1+\log_2|B|-2b$. The next target is the image from the stage through 40 into the stage through 37, together with the loss from later obstructions. [Theorem 3](structural_20261221/proofs/03-application.md#4-the-part-that-transfers-exactly) specifies exactly which differential ranks enter that loss.
+
+[Research handoff](handoff/START-HERE.md) · [Structural checkpoint](structural_20261221/) · [Two-page summary](structural_20261221/Adams-comparison.pdf) · [Connected-cover rank pilot](outputs/Pi200-primitive-ranks.md)
 
 ## Repository Layout
 
-* [`outputs/`](outputs/) — Latest consolidated work log ([`Pi200-work-log.md`](outputs/Pi200-work-log.md)), allowed/excluded `(a, b)` pair CSVs, rank tables, replay logs, SHA-256 checksums, and compact Dec 15 replay archives (`Pi200-plane16.zip`, `Pi200-rankcuts.zip`, `Pi200-b-replay.zip`, `Pi200-seven-replay.zip`).
+* [December 20 verification](bounds_20261220/) contains the two-primary arguments, chart inputs and integer certificates for the 787-pair region.
+* [December 21 structural audit](structural_20261221/) contains the stable theorems, the unstable application and finite checks.
+* [Outputs](outputs/) include the [current pair list](outputs/Pi200-allowed.csv), the conditional three-primary proof, the December 21 audit reports, the research log ([`Pi200-work-log.md`](outputs/Pi200-work-log.md)), allowed/excluded `(a, b)` pair CSVs, rank tables, replay logs, SHA-256 checksums, and compact Dec 15 replay archives (`Pi200-plane16.zip`, `Pi200-rankcuts.zip`, `Pi200-b-replay.zip`, `Pi200-seven-replay.zip`).
 * [`handoff/`](handoff/) — Compact handoff guides ([`START-HERE.md`](handoff/START-HERE.md), [`THEORY-LEADS.md`](handoff/THEORY-LEADS.md), [`Handoff-index/FILE-MAP.md`](handoff/Handoff-index/FILE-MAP.md), [`Handoff-index/REPLAY.md`](handoff/Handoff-index/REPLAY.md)).
 * [`lower_20261217/`](lower_20261217/) — Dec 17 2-primary lower-bound and Bockstein audit ([`LOWER_AUDIT.md`](lower_20261217/LOWER_AUDIT.md), [`verify_lower.py`](lower_20261217/verify_lower.py), [`witnesses.json`](lower_20261217/witnesses.json), [`conditional_I_bounds.csv`](lower_20261217/conditional_I_bounds.csv)).
 * [`lower_20261215/`](lower_20261215/) — Dec 15 lower-bound constructions (`a >= 3`, split factors; [`LIFTS.md`](lower_20261215/LIFTS.md), [`LOWER.md`](lower_20261215/LOWER.md), [`verify.py`](lower_20261215/verify.py)), plus `bockstein/` (`prod_W.cpp`, `prod_moore.cpp`, detection logs) and `geometry/` (`allres.cpp`, `order61.cpp`, `cert3/`, replay logs and JSON outputs).
@@ -29,23 +55,36 @@ Consolidated newest computations, proofs, replay bundles, odd-primary audits, an
   * [`pi200-hf/`](jobs/pi200-hf/) — CPU (`cpu-upgrade`, layers `10..20`) launcher scripts, `job.json`, `payload.sha256`, and extracted source (`src/joint.cpp`, `src/driver.py`, `src/run.py`, `src/manifest.json`).
   * [`pi200-gpu/`](jobs/pi200-gpu/) — L4 GPU (layers `10..34`) launcher scripts, `README.md`, and `payload.sha256`.
 * [`work/`](work/) — Core resolution/chart/Adams inputs and intermediate data referenced by the replay scripts.
-* [`docs/`](docs/) — Latest overall handoffs, master audit through §226 ([`PI200_Master_Audit_through_sec226.md`](docs/PI200_Master_Audit_through_sec226.md)), odd-primary research ([`pi200_S3_odd_primary_complete_research.md`](docs/pi200_S3_odd_primary_complete_research.md), [`pi200_c6.md`](docs/pi200_c6.md)), Adams windows PDF, research notebook ([`pi200_S3_research.ipynb`](docs/pi200_S3_research.ipynb)), and multi-agent research architecture ([`RESEARCH_SYSTEM_NEON_DEEPSEEK.md`](docs/RESEARCH_SYSTEM_NEON_DEEPSEEK.md)).
+* [`docs/`](docs/) — Historical handoffs, master audit through §226 ([`PI200_Master_Audit_through_sec226.md`](docs/PI200_Master_Audit_through_sec226.md)), odd-primary research ([`pi200_S3_odd_primary_complete_research.md`](docs/pi200_S3_odd_primary_complete_research.md), [`pi200_c6.md`](docs/pi200_c6.md)), Adams windows PDF, research notebook ([`pi200_S3_research.ipynb`](docs/pi200_S3_research.ipynb)), and multi-agent research architecture ([`RESEARCH_SYSTEM_NEON_DEEPSEEK.md`](docs/RESEARCH_SYSTEM_NEON_DEEPSEEK.md)).
 * [`certificates/`](certificates/) — Section 207, 223, 225 certificates and `pi200_bruteforce.zip`.
 
----
+## Verification and replay
 
-## Verification & Replay
+From the repository root, use Python 3.11 or newer with assertions enabled. These checks run offline with the standard library.
 
-Start with [`handoff/START-HERE.md`](handoff/START-HERE.md), [`batch_20261215/transfer/plane16.md`](batch_20261215/transfer/plane16.md), [`lower_20261217/LOWER_AUDIT.md`](lower_20261217/LOWER_AUDIT.md), and [`outputs/Pi200-work-log.md`](outputs/Pi200-work-log.md).
+~~~bash
+python3 -B bounds_20261220/bounds.py
+python3 -B structural_20261221/certificates/verify.py
+python3 -B structural_20261221/certificates/verify_images.py
+python3 -B structural_20261221/certificates/crossings.py
+python3 -B structural_20261221/evidence/verify_moore.py
+~~~
 
-From the repository root, use Python 3.11 or newer with assertions enabled:
+The first command verifies 161 integer certificates against the supplied constraints and checks the tables. The structural checks verify the group calculations, examples and the two conditional crossing counts. For the [full two-primary replay](bounds_20261220/README.md#reproduction-and-assumptions) use a C++20 compiler. The [odd-primary package](outputs/Pi200-c5-verification.zip) runs separately with C++17.
 
-    python3 -B batch_20261215/transfer/plane16.py
-    python3 -B batch_20261215/transfer/plane16check.py
-    python3 -B lower_20261217/verify_lower.py
+~~~bash
+(cd bounds_20261220 && python3 -B verify_all.py --full)
+scratch="$(mktemp -d)"
+unzip -q outputs/Pi200-c5-verification.zip -d "$scratch"
+(cd "$scratch/Pi200-c5" && python3 -B check_odd.py)
+~~~
 
-The first checks exact integer combinations of the `plane16` rank inequalities. The second recomputes the common third matrices from the included chart and comparison inputs. The third checks the Dec 17 lower-bound audit, `G + I >= 12` dual certificate, and integer witnesses. None of these commands require a network connection or an external solver.
-The proofs use the project's assumptions on the tower and the earlier
-certified input rows. This archive does not regenerate those older inputs
-from the original resolution. Some historical links in the notes point
-to additional material in the full workspace.
+The [December 21 checksums](SHA256SUMS-20261221) cover the new research files. Run `shasum -a 256 -c SHA256SUMS-20261221` from the root. The older [plane16](batch_20261215/transfer/plane16.md) and [lower-audit](lower_20261217/LOWER_AUDIT.md) replays remain available.
+
+~~~bash
+python3 -B batch_20261215/transfer/plane16.py
+python3 -B batch_20261215/transfer/plane16check.py
+python3 -B lower_20261217/verify_lower.py
+~~~
+
+Some historical notes reference the full research workspace. The dated replays here use their included input snapshots.

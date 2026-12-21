@@ -1,0 +1,4 @@
+Verified actual Q and B subgroup pairs, with 4B=0: 445
+Verified individual intervals and target-column losses: 7220
+Zero-loss recovery passed for all 787 synthetic quotient presentations.
+No presentation of the actual projected group is inferred.

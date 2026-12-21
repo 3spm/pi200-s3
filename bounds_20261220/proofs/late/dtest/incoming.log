@@ -1,0 +1,4 @@
+table 0 t 207 reps 821 time 2.85845 mem 24
+table 1 t 207 reps 147 time 3.35188 mem 25
+processed 2 207 prefixes 821 in 488 rows 921 67 calls 19987 events 63664 cpu 4.88966 mem 29
+processed 3 208 prefixes 16652 in 3501 rows 11755 2782 calls 282970 events 2465189 cpu 17.7367 mem 35

@@ -1,0 +1,65 @@
+
+Running python3 -B bounds.py
+PASS 161 integer certificates
+Bounds for u*a+w*b by (u,w) {(-1, 3): 57, (1, 1): 57, (1, 2): 59, (1, 3): 78, (1, 0): 57, (0, 1): 22, (0, 3): 67}
+Pairs 948 to 787
+At b maximum [(9, 22), (10, 22), (11, 22), (12, 22)]
+PASS integer pair list, exclusions and jump bounds
+
+Running python3 -B proofs/transfer29.py source
+PASS dimensions and 21782 overlapping nonzero blocks, all weights through 21
+PASS entire Moore entries at (15,3) and (33,4) survive
+product 163 22 15 3 [(1, 0), (2, 0)]
+product 162 25 15 3 [(0, 0), (8, 0), (1, 0), (2, 0), (4, 0), (0, 0)]
+product 168 22 33 4 [(0, 0), (16, 0), (32, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+product 167 25 33 4 [(0, 0), (256, 0), (0, 0)]
+PASS independent right products
+PASS R square, both transfer tests and ordinary incoming at 29
+PASS forced fourth differential at 24 and independent third differential into 29
+
+Running python3 -B proofs/grade26/transfer.py source
+PASS both right Moore classes are defined and closed through the third page
+PASS lower and upper Hopf maps, input second differentials and paid direction
+Moore generators [2, 0]
+PASS right product maps the cycle to 64 and target bit 2 to bit 4
+PASS two independent incoming directions at (200,26) conditional on the nine-cell lemma
+PASS sigma product and 3 independent ranks including BOTH previously charged directions
+
+Running python3 -B proofs/grade26/secondary.py
+PASS Steenrod relations
+PASS 3218 minimal generators and truncated square zero
+PASS 2615 minimal generators and truncated square zero
+PASS lift 2120 connecting columns [16, 32, 16520, 262208, 524424, 0, 1] quotient columns [0, 1, 4096, 0, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 4096]
+Recomputing V at width 15
+primary solved: rows 949795 rank 492341 units 36273 time 35.6369 peak 153
+Recomputing W at width 15
+primary solved: rows 633603 rank 325634 units 23630 time 22.7578 peak 111
+PASS 4 secondary tests using 580 of 23630 equations
+PASS 12 secondary tests using 1398 of 36273 equations
+PASS the only relevant contribution is the Moore entry on cell 10
+
+Running python3 -B proofs/twentyone/check.py source
+PASS Moore restriction at 173,23 and primary ambiguity at 172,25
+PASS d3 on the Moore lift is (1+p2152) times 8, connecting image of 8 is nonzero
+PASS two independent outgoing third images at filtration 21
+PASS the new boundary at Y24 misses the full primary test modulo paid boundaries
+
+Running python3 -B proofs/twentyone/four.py
+PASS Steenrod relations
+PASS 3468 minimal generators and truncated square zero
+PASS both primary inputs and coordinate systems
+primary solved: rows 824734 rank 384076 units 20781 time 9.49639 peak 86
+PASS 7 secondary tests using 838 of 20781 equations
+PASS the two second differentials have the same tested coefficient and the other six coordinates vanish
+
+Running python3 -B proofs/identities/structure_check.py
+C2^0 + C4^0   1 chains   0 intervals
+C2^1 + C4^0   1 chains   1 intervals
+C2^2 + C4^0   4 chains   10 intervals
+C2^0 + C4^1   1 chains   3 intervals
+C2^3 + C4^0   36 chains   169 intervals
+C2^1 + C4^1   7 chains   36 intervals
+C2^4 + C4^0   696 chains   5236 intervals
+C2^2 + C4^1   95 chains   759 intervals
+C2^0 + C4^2   25 chains   207 intervals
+Verified 866 filtered groups and 6421 intervals

@@ -1,0 +1,26 @@
+labels 1308495 units 11903 fixed 0 time 0.186949 peak 27
+band 10 rank 31 entries 72 units 9 affine 6 adds 76 time 0.187064 peak 27
+band 20 rank 349 entries 1760 units 39 affine 24 adds 1824 time 0.195423 peak 27
+band 30 rank 1240 entries 10066 units 88 affine 40 adds 9338 time 0.204279 peak 27
+band 40 rank 2745 entries 35537 units 126 affine 50 adds 25719 time 0.214823 peak 27
+band 50 rank 5136 entries 74399 units 184 affine 63 adds 51973 time 0.227132 peak 27
+band 60 rank 9033 entries 141006 units 323 affine 92 adds 89787 time 0.242187 peak 27
+band 70 rank 15523 entries 331512 units 497 affine 128 adds 174972 time 0.266573 peak 28
+band 80 rank 28598 entries 769624 units 737 affine 157 adds 393947 time 0.31446 peak 30
+band 90 rank 36250 entries 1018139 units 851 affine 176 adds 534356 time 0.348124 peak 31
+band 100 rank 45221 entries 1478888 units 1001 affine 194 adds 713961 time 0.395512 peak 33
+band 110 rank 55137 entries 2115777 units 1188 affine 220 adds 899389 time 0.450557 peak 35
+band 120 rank 71490 entries 3197776 units 1608 affine 287 adds 1246579 time 0.547369 peak 39
+band 130 rank 102142 entries 6365537 units 3103 affine 384 adds 2088727 time 0.844546 peak 52
+band 140 rank 166446 entries 16932791 units 4356 affine 452 adds 4556510 time 1.74555 peak 92
+band 150 rank 221712 entries 27983452 units 4938 affine 513 adds 7065461 time 2.68309 peak 135
+band 160 rank 303360 entries 42830628 units 6718 affine 598 adds 10221008 time 3.97365 peak 192
+band 170 rank 368459 entries 55664970 units 7781 affine 626 adds 12524604 time 5.01848 peak 241
+band 180 rank 404213 entries 67447252 units 8044 affine 651 adds 14393712 time 6.18228 peak 286
+band 190 rank 459080 entries 72305427 units 9581 affine 684 adds 16154573 time 6.7314 peak 305
+band 200 rank 519170 entries 77209666 units 11317 affine 723 adds 18060975 time 7.20587 peak 324
+band 201 rank 523245 entries 77647678 units 11413 affine 727 adds 18257271 time 7.2601 peak 325
+All primary columns verified. The ordinary d2 and incoming boundary checks use the separate degree-200 certificates.
+PASS left multiplication at the two ends of the third obstruction
+PASS the two coordinates are p2075 and p2178 on the first input
+PASS the hidden double is 128 with no higher possible incoming source
