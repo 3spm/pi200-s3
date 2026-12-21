@@ -1,0 +1,54 @@
+{
+  "unstable_dimensions_70": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+  ],
+  "d2_71_8": 1,
+  "comparison_columns_F13": [
+    4
+  ],
+  "comparison_columns_F16": [
+    1,
+    2
+  ],
+  "coordinate_cells_M66_F12": [
+    0,
+    1,
+    1
+  ],
+  "coordinate_cells_M66_F15": [
+    0,
+    1
+  ],
+  "incoming_M66_F12": "bottom",
+  "surviving_M66_F15": "bottom",
+  "M59_filtrations": [
+    8,
+    10,
+    13,
+    29,
+    30
+  ],
+  "M59_bottom_lifts": [
+    10,
+    13,
+    29
+  ],
+  "S59_sigma_zero": true,
+  "actual_lower_filtration_70": 17
+}

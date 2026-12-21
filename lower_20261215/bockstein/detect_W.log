@@ -1,0 +1,17 @@
+stable s=1 gens=9 sec=0.04
+stable s=2 gens=32 sec=0.17
+stable s=3 gens=58 sec=0.58
+products s=0 generators=0 sec=0.625
+products s=1 generators=0 sec=0.625
+products s=2 generators=0 sec=0.625
+products s=3 generators=0 sec=0.625
+products s=4 generators=0 sec=0.625
+products s=5 generators=0 sec=0.625
+products s=6 generators=0 sec=0.625
+products s=7 generators=0 sec=0.625
+products s=8 generators=0 sec=0.625
+products s=9 generators=1 sec=0.669
+products s=10 generators=0 sec=0.669
+products s=11 generators=0 sec=0.669
+products s=12 generators=0 sec=0.669
+peak byte 107249664
