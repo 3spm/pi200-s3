@@ -1,6 +1,6 @@
 # π₂₀₀(S³) research handoff
 
-**21 December 2026.** Start with the [787-pair table](../outputs/Pi200-allowed.csv) and the [proof of the bounds](../bounds_20261220/README.md). The 948-pair table belongs to the December 15 calculation. The exact two-primary isomorphism type remains open.
+**23 December 2026.** Start with the [754-pair table](../bounds_20261223/allowed.csv) and the [filtration-37 proof and replay](../bounds_20261223/README.md). The [787-pair baseline](../bounds_20261220/README.md) is retained separately. The exact two-primary isomorphism type remains open.
 
 Under the project's exponent, chart, comparison and convergence assumptions, write $X=\pi_{200}(S^3)_{(2)}\cong C_2^a\oplus C_4^b$. The current outer region is
 
