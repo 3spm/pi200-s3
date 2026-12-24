@@ -47,7 +47,7 @@ through four, internal degree through 73, and the first
 higher-degree sentinel. Internal degrees are recovered from the
 homogeneous differential, rather than trusting the CSV t field.
 The replay checks every stable differential square in the slice
-and agrees with all 311 overlapping operation coefficients of
+and agrees with all 308 overlapping operation coefficients of
 degree at most 21 in the pinned checkout's Lin table.
 
 Run both replay scripts in this folder by absolute path from the

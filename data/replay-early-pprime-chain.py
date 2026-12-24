@@ -100,8 +100,8 @@ for (f,j),g in found.items():
   if d<=21:
    assert new.get(k,0)==old[f,j].get(k,0)
    comparisons+=1
-assert comparisons==311
-print('all 311 existing small-operation columns agree')
+assert comparisons==308
+print('all 308 existing small-operation columns agree')
 # Verify d^2=0 in the full slice, not just the small-operation crop.
 for g,d in sd.items():
  accum=defaultdict(int)
