@@ -1,8 +1,0 @@
-completed rows [((196, 6), 1), ((196, 7), 0), ((196, 8), 0), ((196, 9), 0), ((196, 10), 0), ((196, 11), 0), ((197, 4), 3), ((197, 5), 4), ((197, 6), 2), ((198, 2), 0), ((198, 3), 1)]
-u, r, lower F5 D, lower K[2] 0 0 1 2
-u, r, lower F5 D, lower K[2] 1 0 2 2
-u, lower image of stage-four 2-torsion, lower K[2] 0 3 4
-u, lower image of stage-four 2-torsion, lower K[2] 1 4 4
-h0 to filtration 2 rank 1
-h0 to filtration 5 rank 0
-incoming low dimensions 0 2

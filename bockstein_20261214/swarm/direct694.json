@@ -1,7 +1,0 @@
-{
- "scope": "Uniform under the ordinary chart, actual Cnu and Csigma secondary equations and finite-source eta and sigma extensions across nu. No R operation required.",
- "xor": [
-  "0x400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
- ],
- "notes": "Independent route to p694=1. See right_agent/direct694.md. Run python3 -B right_agent/direct694.py with the original master archive."
-}

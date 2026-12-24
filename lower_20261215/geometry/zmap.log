@@ -1,9 +1,0 @@
-labels 22653 units 517 fixed 0 time 0.0737493 peak 5
-band 10 rank 12 entries 25 units 6 affine 6 adds 23 time 0.0740438 peak 5
-band 20 rank 103 entries 296 units 27 affine 26 adds 471 time 0.0771299 peak 5
-band 30 rank 545 entries 3753 units 66 affine 65 adds 3495 time 0.0804127 peak 5
-band 40 rank 1098 entries 7366 units 103 affine 97 adds 6574 time 0.0874035 peak 5
-band 50 rank 2071 entries 15933 units 151 affine 134 adds 13607 time 0.0947038 peak 5
-band 60 rank 3368 entries 27285 units 234 affine 190 adds 21747 time 0.0980362 peak 5
-band 70 rank 6085 entries 48635 units 366 affine 254 adds 39235 time 0.104936 peak 5
-band 78 rank 9757 entries 98697 units 516 affine 311 adds 75482 time 0.117094 peak 5

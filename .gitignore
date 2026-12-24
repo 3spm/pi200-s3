@@ -2,9 +2,3 @@
 __pycache__/
 *.pyc
 *.pyo
-
-# Compiled binaries
-lower_20261215/bockstein/prod_W
-lower_20261215/geometry/allres
-lower_20261215/geometry/order61
-lower_20261215/geometry/zcompare

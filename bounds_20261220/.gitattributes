@@ -1,3 +1,0 @@
-# Keep the verification inputs and their embedded hashes identical on every checkout.
-source/** -text
-proofs/** -text

@@ -1,4 +1,0 @@
-PASS Moore-source filtration test
-PASS sphere 5, degree 200, source F3 rank two
-PASS sphere 3, degree 200, target F4 rank three
-PASS 2188 simultaneous rank configurations
