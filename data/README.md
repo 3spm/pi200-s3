@@ -14,6 +14,7 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 ## Subdirectories
 
 - **`replay_dec23/`** — Self-contained replay script (`replay.py`) and `SHA256SUMS-20261223`.
+- **`replay_dec24.py`** — Exact replay for the Dec 24 conditional bounds (`07-prime2-dec24-checkpoint.md`, `08-prime2-z15-gates.md`).
 - **`baseline_787/`** — Dec 20 baseline: `allowed.csv` (787 pairs), `excluded.csv` (161 pairs), `newly-excluded.csv` (25 pairs), `previous812.csv`, `previous846.csv`, `plane16-allowed.csv` (948 pairs), `jumps.csv`, `certificates.json`, `bounds.py`, `sensitivity.py`, and the minimal `transfer/` Python LP/dual checker chain.
 - **`resolutions/`** — Minimal deduplicated resolution and chart inputs required by `replay_dec23/replay.py`: `lin45.{ids,res}`, `lin38.{ids,res}`, `q198.ids`, `cmp44w14.txt`, `PI200_section217_certificate.zip`, `thirdpage/kappa.py`, and `secondary/milnor.py`.
 - **`structural/`** — Dec 21 finite check logs, JSONs, CSVs (`audit.log`, `crossings.log`, `image-checks.log`, `moore.log`, `targeted-replay.log`, `finite-checks.json`, `formal-examples.csv`, `sensitivity.csv`), and check scripts in `scripts/`.

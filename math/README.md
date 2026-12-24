@@ -1,8 +1,8 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (6 files)
+## Start here (8 files)
 
-To understand where $\pi_{200}(S^3)$ stands right now, you only need these 6 entries:
+To understand where $\pi_{200}(S^3)$ stands right now, you only need these entries:
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -12,6 +12,8 @@ To understand where $\pi_{200}(S^3)$ stands right now, you only need these 6 ent
 | 4 | **[`04-general-lemmas.md`](04-general-lemmas.md)** | Unconditional $4A_n = 0$ (James), Theorem W, shadow audit, $p_{2330}/p_{2378}$ no-go, short-doubling audit | Audits & lemmas |
 | 5 | **[`05-prime3-c5-proof.md`](05-prime3-c5-proof.md)** | Conditional finite Adams lift giving $\pi_{200}(S^3)_{(3)} \cong (\mathbb{Z}/3)^5$ | $c = 5$ |
 | 6 | **[`06-prime5-and-odd-primary.md`](06-prime5-and-odd-primary.md)** | Summary of $\pi_{200}(S^3)_{(5)} \cong (\mathbb{Z}/5)^2$ and superseded $c = 6$ note | $d = 2$ |
+| 7 | **[`07-prime2-dec24-checkpoint.md`](07-prime2-dec24-checkpoint.md)** | Dec 24 refinements on $X_{20}$, $Y_{20}[4]$, $X_{15}[256]$, and conditional exclusion table | Conditional |
+| 8 | **[`08-prime2-z15-gates.md`](08-prime2-z15-gates.md)** | Dec 24 filtration-15 gates on $Z_{15} = U(201,15)$ ($I_{15} \ge 1$ vs $I_{15}=0$) | Conditional |
 
 ---
 
