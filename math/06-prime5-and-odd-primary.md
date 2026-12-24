@@ -20,7 +20,7 @@ By Serre finiteness and the odd-primary exponent theorem for $S^3$, $\pi_{200}(S
 
 ## Prime 3: Superseded $c = 6$ → Current Conditional $c = 5$
 
-The November 2026 dossier reduced $\pi_{200}(S^3)_{(3)} \cong (\mathbb{Z}/3)^c$ to $c = 6 - v$ with $v = \ell_3(\operatorname{im}\partial_G) \le 1$, and conditionally argued $c = 6$ under the assumption that $\partial_G = 0$.
+The November 2026 dossier reduced $\pi_{200}(S^3)_{(3)} \cong (\mathbb{Z}/3)^c$ to $c = 6 - v$ with $v = \ell_3(\mathrm{im}\partial_G) \le 1$, and conditionally argued $c = 6$ under the assumption that $\partial_G = 0$.
 
 On 19 December 2026, a finite Adams lift resolved this step conditionally in favor of **$v = 1$**, giving
 

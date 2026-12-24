@@ -20,7 +20,7 @@ Take the obstruction O to lifting B from 13 through 16. It is a map from the des
 | 194 | 2 |
 | 191 | 16 |
 
-This is the projective calculation in [grid.py](grid.py). In the raw complex the primary differential on the cochain of mask 4 in cell 190 of V at filtration 13 is exactly the sum of mask 16 at 191 and mask 8 at 195. Thus the third entry can be replaced by (195,8). All three terms are now supported in the top three cells.
+This is the projective calculation in [grid.py](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/bounds_20261220/proofs/projective/grid.py). In the raw complex the primary differential on the cochain of mask 4 in cell 190 of V at filtration 13 is exactly the sum of mask 16 at 191 and mask 8 at 195. Thus the third entry can be replaced by (195,8). All three terms are now supported in the top three cells.
 
 The quotient by the preceding cells of the desuspended source is Q = S¹⁹⁴ ∨ P₁₉₅, with Pₘ the Moore space with bottom m. Indeed the quotient of V by the lower cells is the suspended stunted projective space on cells 4,5,6. The attaching degree of 5 is zero. The projection of the attaching map of 6 to 4 is zero since Sq² on degree 4 vanishes and the stable first stem is detected by that operation. The degree onto 5 is two. All these maps are in the stable range.
 

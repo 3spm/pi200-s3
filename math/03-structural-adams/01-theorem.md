@@ -11,8 +11,8 @@ This note proposes a rank comparison and a diagonal identity. I have not establi
 Fix a prime $p$. Work with spectra localized at $p$, put $R=\mathbb Z_{(p)}$, $H=H\mathbb F_p$, $D=HR$, and let $S$ be the local sphere. Write
 
 $$
-I=\operatorname{fib}(S\longrightarrow H),\qquad
- J=\operatorname{fib}(S\longrightarrow D)=\tau_{\ge1} S.
+I=\mathrm{fib}(S\longrightarrow H),\qquad
+ J=\mathrm{fib}(S\longrightarrow D)=\tau_{\ge1} S.
 $$
 
 Write $I^j$ for the $j$-fold smash power, $I^0=S$, and omit smash signs when unambiguous. The augmentation $I\to S$ gives the tower $I^j X$. Its cofiber layers are $HI^j X$. Use
@@ -27,7 +27,7 @@ $$
 G=\pi_m X,\qquad A_j=\pi_m(I^j X),\qquad i_j:A_{j+1}\longrightarrow A_j.
 $$
 
-Thus $G=A_0$. Write $F^jG=\operatorname{im}(A_j\to A_0)$.
+Thus $G=A_0$. Write $F^jG=\mathrm{im}(A_j\to A_0)$.
 
 For a finitely generated $R$-module $M$, let $g_i(M)$ be its positive torsion exponents, sorted in decreasing order and padded by zeros. A summand $R/p^g$ contributes $g$. Free summands do not enter. For integers $u\ge0$ put
 
@@ -38,7 +38,7 @@ $$
 Let $e=g_1(G)$, with $e=0$ in the torsion-free case. For each **fixed** $s\ge0$ and $u\ge1$, define
 
 $$
-D_s(u)=\sum_{r>u}\operatorname{rank}_{\mathbb F_p}
+D_s(u)=\sum_{r>u}\mathrm{rank}_{\mathbb F_p}
  (d_r:E_r^{s,s+m+1}\longrightarrow E_r^{s+r,s+r+m}).
 $$
 
@@ -116,7 +116,7 @@ For $s,u\ge0$ put
 
 $$
 K_{s,u}=\ker i_s\ \cap\
-       \operatorname{im}(A_{s+1+u}\longrightarrow A_{s+1}).
+       \mathrm{im}(A_{s+1+u}\longrightarrow A_{s+1}).
 $$
 
 The kernel of $i_s$ is the image of the connecting map
@@ -138,11 +138,11 @@ The proof below supplies this eventual vanishing, so (5) does not depend on a co
 
 $$
 \eta_j(p^{u+\ell}G)
- \ \subseteq\ \operatorname{im}(A_{j+u+\ell}\to A_j)
+ \ \subseteq\ \mathrm{im}(A_{j+u+\ell}\to A_j)
  \ \subseteq\ \eta_j(p^uG).                                     \tag{6}
 $$
 
-The left inclusion follows by applying the transitions to $\eta_{j+u+\ell}$. More generally $\eta_j(p^uG)\subseteq\operatorname{im}(A_{j+u}\to A_j)$.
+The left inclusion follows by applying the transitions to $\eta_{j+u+\ell}$. More generally $\eta_j(p^uG)\subseteq\mathrm{im}(A_{j+u}\to A_j)$.
 
 For the right inclusion first replace $X$ by $P$. The fiber of $X\to P$ is $(m+1)$-connective, and all $I^j$ are connective. This preserves each $A_j$ and each transition. Here and below truncations of spectra use the homotopy $t$-structure.
 
@@ -173,7 +173,7 @@ is the required transition, by associativity and naturality. This proves (6). Th
 
 The bottom splittings after smashing with $D$ imply $N_j\subseteq\ker h$. Also $N_0=0,\ N_j\subseteq N_{j+1}$ and $pN_{j+1}\subseteq N_j$, the last relation following from $i_j\eta_{j+1}=p\eta_j$. Multiplication by $p^\ell$ on $P$ factors through the same $B$, by precomposing with $\widetilde p^{\,\ell}$. The Hurewicz map for $B$ is split injective by its module action. Naturality therefore kills $\ker h$ under $p^\ell$, using the isomorphism on $H_m(-;R)$ from $X$ to $P$.
 
-The quotient $G/N_j\to G/N_{j+1}$ has kernel killed by $p$. It induces a surjection on torsion, and there is a reverse surjection on torsion onto $p\,\operatorname{tors}(G/N_j)$ by multiplication by $p$ on lifts. For an epimorphism of finite $p$-groups the sorted exponents decrease coordinatewise, by applying the map to all quotients $p^u M/p^{u+1}M$. This proves the successive bounds. Using $p^\kappa N_j=0$ in the same argument proves the total bound. All these arguments apply to the torsion summands because the relevant kernels are finite.
+The quotient $G/N_j\to G/N_{j+1}$ has kernel killed by $p$. It induces a surjection on torsion, and there is a reverse surjection on torsion onto $p\,\mathrm{tors}(G/N_j)$ by multiplication by $p$ on lifts. For an epimorphism of finite $p$-groups the sorted exponents decrease coordinatewise, by applying the map to all quotients $p^u M/p^{u+1}M$. This proves the successive bounds. Using $p^\kappa N_j=0$ in the same argument proves the total bound. All these arguments apply to the torsion summands because the relevant kernels are finite.
 
 Intersecting (6) for $j=s+1$ with $\ker i_s$ gives
 
@@ -231,7 +231,7 @@ $$
 
 Only positive $s$ occurs in the maximum. In particular the diagonal $h_0$-tower is exempt from the positive-stem vanishing line. The coarser $L_2(d)=\lfloor(d+1)/2\rfloor+1$ also works for $d>0$.
 
-**Derivation.** Write $\mathcal A$ for the Steenrod algebra and use $\operatorname{Ext}^{s,t}_{\mathcal A}(M,\mathbb F_p)$ with internal degree $t$ represented by a target shift $\Sigma^t$. In the rest of this section cohomology is mod $p$. There is a short exact sequence
+**Derivation.** Write $\mathcal A$ for the Steenrod algebra and use $\mathrm{Ext}^{s,t}_{\mathcal A}(M,\mathbb F_p)$ with internal degree $t$ represented by a target shift $\Sigma^t$. In the rest of this section cohomology is mod $p$. There is a short exact sequence
 
 $$
 0\to\Sigma H^*J\to H^*D\to\mathbb F_p\to0 .
@@ -240,11 +240,11 @@ $$
 The Ext of $H^*D$ is concentrated on the diagonal by change of rings over the exterior algebra of the Bockstein. For $t-s>0$, the long exact sequence at internal degree $t+1$ therefore gives
 
 $$
-\operatorname{Ext}^{s,t}(H^*J,\mathbb F_p)
- \cong \operatorname{Ext}^{s+1,t+1}(\mathbb F_p,\mathbb F_p).
+\mathrm{Ext}^{s,t}(H^*J,\mathbb F_p)
+ \cong \mathrm{Ext}^{s+1,t+1}(\mathbb F_p,\mathbb F_p).
 $$
 
-The shifts here follow from $\operatorname{Ext}^{s,t+1}(\Sigma M,\mathbb F_p)=\operatorname{Ext}^{s,t}(M,\mathbb F_p)$. There are no nonpositive stems for $J$, which starts in degree one.
+The shifts here follow from $\mathrm{Ext}^{s,t+1}(\Sigma M,\mathbb F_p)=\mathrm{Ext}^{s,t}(M,\mathbb F_p)$. There are no nonpositive stems for $J$, which starts in degree one.
 
 The classical positive-stem lower bounds at filtration $f>0$ are $t-f\ge (2p-2)f-2$ at odd primes and $t-f\ge q_2(f)$ at two. See [Mathew, Proposition 3.3](https://arxiv.org/pdf/1501.07561#page=6) for the odd bound and the coarser bound at two, and [Lin, Theorem 4.25, after Adams](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/lin-weinan.pdf#page=24) for the sharper positive-stem values. We use only the positive-stem statement. The Ext shift for $J$ was derived above to fix the convention independently. At $f=L_p(d)+1$ all positive sphere stems through $d$ vanish. Thus at filtration $\ell=L_p(d)$ the minimal resolution for $J$ has no generator of stem at most $d$.
 
@@ -261,13 +261,13 @@ This independent refinement uses the **sphere** resolution. It does not require 
 $$
 B=B_N\twoheadrightarrow B_{N-1}\twoheadrightarrow\cdots
     \twoheadrightarrow B_0=F^N G,\qquad
- B_j=\operatorname{im}(A_N\to A_j)\quad(0\le j<N).
+ B_j=\mathrm{im}(A_N\to A_j)\quad(0\le j<N).
 $$
 
 For $v\ge0$, $F^{N+v}G=p^v F^N G$. If $0\le s<N$ and $r=N+v-s\ge2$, then
 
 $$
-\operatorname{rank}d_r^{s,s+m+1}
+\mathrm{rank}d_r^{s,s+m+1}
        =\rho_v(B_{s+1})-\rho_v(B_s).                               \tag{10}
 $$
 
@@ -275,7 +275,7 @@ In particular for every $v\ge1$,
 
 $$
 \boxed{\ \rho_v(F^N G)=\rho_v(H_m(X;R))
-       -\sum_{s=0}^{N-1}\operatorname{rank} d_{N+v-s}^{s,s+m+1}.\ } \tag{11}
+       -\sum_{s=0}^{N-1}\mathrm{rank} d_{N+v-s}^{s,s+m+1}.\ } \tag{11}
 $$
 
 Only differentials crossing from a source to the left of $N$ into the single target filtration $N+v$ enter the sum. For $s\ge N$ one has $D_s(u)=\rho_u(B)$ for $u\ge1$. The group recovered by (11) is the high-filtration subgroup. For $v=0$ the last term of the proposed sum would be a first differential, so (11) is not asserted there.

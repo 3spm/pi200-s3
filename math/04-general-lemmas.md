@@ -2,7 +2,7 @@
 
 This note records general statements that hold in every high degree. It also gives an exact audit of where the 787-pair region can and cannot move. All finite checks run offline in this folder (`README.md`). No numerical bound in the repository is changed by this note. The 787 pairs stand.
 
-Notation follows [`bounds_20261220/proofs/identities`](../bounds_20261220/proofs/identities/). Write $A_n=\pi_n(S^3)_{(2)}$ for $n\ge 12$ and $K_n=A_n[2]$, $B_n=2A_n$. Let $e x=x\eta_n$, $Jx=\eta_3Ex$, $D=e-J$ and $R=qH$. The repo proves
+Notation follows [`bounds_20261220/proofs/identities`](https://github.com/3spm/pi200-s3/tree/archive/pre-simplify/bounds_20261220/proofs/identities/). Write $A_n=\pi_n(S^3)_{(2)}$ for $n\ge 12$ and $K_n=A_n[2]$, $B_n=2A_n$. Let $e x=x\eta_n$, $Jx=\eta_3Ex$, $D=e-J$ and $R=qH$. The repo proves
 $$
 eR=Re=JR=RD=2,\qquad RJ=DR=JD=DJ=0,\qquad 2e=2J=2R=0 .
 $$
@@ -34,7 +34,7 @@ The literature search found no published statement of (F2). Algebraically $H$ ca
 
 ## Theorem W. Filtered adjacent matching
 
-Fix a filtered splitting of each $A_n$ as in [structure.md §1](../bounds_20261220/proofs/identities/structure.md). It has cyclic generators $x_j$ of order four, with exact filtration $s_j$ and double of exact filtration $t_j$, and split involutions $w_k$ of exact filtration $f_k$. The multiplicities $m_{s,t}=\#\{j:(s_j,t_j)=(s,t)\}$ and $a_f=\#\{k:f_k=f\}$ are invariants. For $\alpha<\beta$ put
+Fix a filtered splitting of each $A_n$ as in [structure.md §1](prime2-dec20/identities/structure.md). It has cyclic generators $x_j$ of order four, with exact filtration $s_j$ and double of exact filtration $t_j$, and split involutions $w_k$ of exact filtration $f_k$. The multiplicities $m_{s,t}=\#\{j:(s_j,t_j)=(s,t)\}$ and $a_f=\#\{k:f_k=f\}$ are invariants. For $\alpha<\beta$ put
 $$
 N_n(\alpha,\beta)=\#\{j:\ \alpha\le s_j,\ t_j<\beta\},\qquad
 a_n[\alpha,\gamma)=\#\{k:\ \alpha\le f_k<\gamma\}.
@@ -51,17 +51,17 @@ Equivalently, by Hall's theorem for intervals against points, there are injectio
 $$
 \{\text{$C_4$ summands of }A_n\}\hookrightarrow\{\text{split $C_2$ summands of }A_{n\pm1}\}
 $$
-sending a summand with filtration interval $(s,t)$ to a split summand of filtration in $[s,t-1]$ (for $A_{n-1}$) or in $[s+1,t-1]$ (for $A_{n+1}$). Each injection can be taken jointly with the corresponding summands of $A_{n\mp2}$. Ignoring filtrations recovers $a_{n\pm1}\ge b_n+b_{n\pm2}$. This is the repository's [adjacent count](../bounds_20261220/proofs/identities/adjacent-identity.md) read at $n\pm1$.
+sending a summand with filtration interval $(s,t)$ to a split summand of filtration in $[s,t-1]$ (for $A_{n-1}$) or in $[s+1,t-1]$ (for $A_{n+1}$). Each injection can be taken jointly with the corresponding summands of $A_{n\mp2}$. Ignoring filtrations recovers $a_{n\pm1}\ge b_n+b_{n\pm2}$. This is the repository's [adjacent count](prime2-dec20/identities/adjacent-identity.md) read at $n\pm1$.
 
 *Two facts about a filtered direct sum.*
 
 (P) If $\sum_{t_j<\beta}\varepsilon_j\,2x_j\in F^\beta$, then all $\varepsilon_j=0$. This holds because the filtration of a sum of components in distinct summands is the minimum of their filtrations.
 
-(Q) The image of $K\cap F^\alpha$ in $A/(F^\gamma+2A)$ has dimension $a[\alpha,\gamma)$. Indeed $K\cap F^\alpha$ is spanned by the $w_k$ with $f_k\ge\alpha$ and the doubles $2x_j$ with $t_j\ge\alpha$. Comparing $w$-coordinates shows that the $w_k$ with $\alpha\le f_k<\gamma$ stay independent modulo $F^\gamma+2A$.
+(Q) The image of $K\cap F^\alpha$ in $A/(F^\gamma+2A)$ has dimension $a`\alpha,\gamma)$. Indeed $K\cap F^\alpha$ is spanned by the $w_k$ with $f_k\ge\alpha$ and the doubles $2x_j$ with $t_j\ge\alpha$. Comparing $w$-coordinates shows that the $w_k$ with $\alpha\le f_k<\gamma$ stay independent modulo $F^\gamma+2A$.
 
 *Proof of the first inequality.* Take $Rx_j$ for $j$ counted by $N_n(\alpha,\beta)$. By (F2) these lie in $F^{s_j}\subseteq F^\alpha$. Take also $Dy_i$ for the generators $y_i$ of $A_{n-2}$ counted by $N_{n-2}(\alpha-1,\beta-1)$. By (F3) these lie in $F^{s_i'+1}\subseteq F^\alpha$. All of them are involutions in $A_{n-1}$. Suppose
 $$
-\textstyle\sum\varepsilon_jRx_j+\sum\delta_iDy_i=f+2w,\qquad f\in F^{\beta-1}.
+\sum\varepsilon_jRx_j+\sum\delta_iDy_i=f+2w,\qquad f\in F^{\beta-1}.
 $$
 Apply $J$. Since $JR=2$, $JD=0$ and $J(2w)=0$, we get $\sum\varepsilon_j2x_j=Jf\in F^\beta$. Then (P) gives $\varepsilon=0$. Next apply $R$. Since $RD=2$ and $R(2w)=0$, we get $\sum\delta_i2y_i=Rf\in F^{\beta-1}$. Because $t'_i<\beta-1$, (P) gives $\delta=0$. So the family is independent modulo $F^{\beta-1}+2A_{n-1}$, and (Q) bounds its size by $a_{n-1}[\alpha,\beta-1)$.
 
@@ -74,19 +74,19 @@ N_n(\alpha,\beta)+N_{n+2}(\alpha+2,\beta+2)\le a_{n+1}[\alpha+1,\beta+1).
 $$
 For the first, test modulo $F^{\beta-1}+2A$ as before; the $R$-step then only certifies doubles below $\beta-2$. For the second, test modulo $F^{\beta+1}+2A$: applying $J$ kills the $D$-terms and certifies $t''_k<\beta+2$, then applying $R$ certifies $t_j<\beta$. Without filtrations both versions reduce to the repository's adjacent count, which needs no filtration hypothesis.
 
-For the Hall step: a union of windows is a disjoint union of windows, and each $C_4$ summand's admissible set is an interval. Hall's condition for such convex bipartite graphs therefore reduces to the windows themselves. [`check_hall.py`](check_hall.py) tests this equivalence exhaustively on small random interval systems.
+For the Hall step: a union of windows is a disjoint union of windows, and each $C_4$ summand's admissible set is an interval. Hall's condition for such convex bipartite graphs therefore reduces to the windows themselves. [`check_hall.py`` *(local `analysis_20261221/`)* tests this equivalence exhaustively on small random interval systems.
 
 ### What Theorem W does in degree 200
 
-Feeding Theorem W into the certified system needs upper bounds on split-$C_2$ counts of $\pi_{199}$ and $\pi_{201}$ by filtration window. [`window_probe.py`](window_probe.py) uses the crude bound "split classes ≤ page-4 dimension" from the saved partial chart, which is not certified. With that bound, **no window cuts the current system**. The same holds with the certified neighbour bounds in [`neighbors.csv`](neighbors.csv), built from E₃ minus proved d₃ and d₄ ranks ([method](neighbors.md)). Over 12–37 those bounds total 74 for stem 199 and 64 for stem 201, against 63 for stem 200. The stem-200 capacities are already tighter than the neighbouring page-4 dimensions in every window $12\le\alpha<\beta\le38$. To cut, Theorem W needs genuine split-class counts in a neighbouring stem, for example from a filtered splitting of part of $\pi_{199}$. Its value is that a single structural fact about $\pi_{199}$ or $\pi_{201}$ in a window now transfers mechanically to $\pi_{200}$.
+Feeding Theorem W into the certified system needs upper bounds on split-$C_2$ counts of $\pi_{199}$ and $\pi_{201}$ by filtration window. ``window_probe.py`` *(local `analysis_20261221/`)* uses the crude bound "split classes ≤ page-4 dimension" from the saved partial chart, which is not certified. With that bound, **no window cuts the current system**. The same holds with the certified neighbour bounds in ``neighbors.csv`` *(local `analysis_20261221/`)*, built from E₃ minus proved d₃ and d₄ ranks (`method` *(local `analysis_20261221/`)*). Over 12–37 those bounds total 74 for stem 199 and 64 for stem 201, against 63 for stem 200. The stem-200 capacities are already tighter than the neighbouring page-4 dimensions in every window $12\le\alpha<\beta\le38$. To cut, Theorem W needs genuine split-class counts in a neighbouring stem, for example from a filtered splitting of part of $\pi_{199}$. Its value is that a single structural fact about $\pi_{199}$ or $\pi_{201}$ in a window now transfers mechanically to $\pi_{200}$.
 
 ## Exact audit of the current region (no new hypotheses)
 
-1. **The six published bounds are the exact shadow.** [`shadow.py`](shadow.py) solves the full certified system (371 rows, 320 variables) with $b$ fixed row by row and minimises and maximises $a$. The resulting $(a,b)$ shadow equals the 787 pairs exactly. No pair is hidden in a corner that the seven fixed directions missed.
-2. **Integrality adds nothing.** Every variable is a rank and hence an integer. [`integer.py`](integer.py) runs branch and bound on all 75 boundary pairs, and each has an integer witness. Gomory-type rounding cannot remove pairs.
-3. **Forced losses are exactly the five certified ones.** The minimum of each loss variable is zero except $z_{21},z_{24},z_{33},i_{26},i_{29}\ge1$ ([`minloss.py`](minloss.py)). Since $L=a+2b=64-\sum(z+i)$, the whole lower side of the region, from $L=3$ upwards, is held open by the possibility that up to 61 further classes die.
+1. **The six published bounds are the exact shadow.** ``shadow.py`` *(local `analysis_20261221/`)* solves the full certified system (371 rows, 320 variables) with $b$ fixed row by row and minimises and maximises $a$. The resulting $(a,b)$ shadow equals the 787 pairs exactly. No pair is hidden in a corner that the seven fixed directions missed.
+2. **Integrality adds nothing.** Every variable is a rank and hence an integer. ``integer.py`` *(local `analysis_20261221/`)* runs branch and bound on all 75 boundary pairs, and each has an integer witness. Gomory-type rounding cannot remove pairs.
+3. **Forced losses are exactly the five certified ones.** The minimum of each loss variable is zero except $z_{21},z_{24},z_{33},i_{26},i_{29}\ge1$ (``minloss.py`` *(local `analysis_20261221/`)*). Since $L=a+2b=64-\sum(z+i)$, the whole lower side of the region, from $L=3$ upwards, is held open by the possibility that up to 61 further classes die.
 
-4. **Leibniz closure of the saved chart is already complete.** [`leibniz.py`](leibniz.py) imposes $d_r(xh)=d_r(x)h$ for $h=h_0,h_1,h_2$ and $r=2,3,4$ on every instance in the saved partial chart whose boundaries are unambiguous. The chart's product columns were checked against the minimal resolution in [`prim.py`](prim.py), and all 498 rows agree. There are no inconsistencies. The only parameters determined are $p_{54299}=p_{54306}=0$, both in stem 160. This chart is exploratory and uncertified, but the result shows that systematic h₀/h₁/h₂ propagation inside this window will not force new differentials into or out of stem 200.
+4. **Leibniz closure of the saved chart is already complete.** ``leibniz.py`` *(local `analysis_20261221/`)* imposes $d_r(xh)=d_r(x)h$ for $h=h_0,h_1,h_2$ and $r=2,3,4$ on every instance in the saved partial chart whose boundaries are unambiguous. The chart's product columns were checked against the minimal resolution in ``prim.py`` *(local `analysis_20261221/`)*, and all 498 rows agree. There are no inconsistencies. The only parameters determined are $p_{54299}=p_{54306}=0$, both in stem 160. This chart is exploratory and uncertified, but the result shows that systematic h₀/h₁/h₂ propagation inside this window will not force new differentials into or out of stem 200.
 
 ## References
 

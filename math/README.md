@@ -1,18 +1,76 @@
-# `math/` — Active Proofs & Structural Notes
+# `math/` — Active Proofs & Reading Map
 
-Reading order for the mathematics behind the one-page summary in [`../README.md`](../README.md):
+## Start here (6 files)
 
-1. **[`01-prime2-dec23-f37.md`](01-prime2-dec23-f37.md)** — Latest cutting proof (Dec 23): filtration-37 class survives and gives a split order-2 factor ($a_{37} \ge 1$, $a \ge 4$), reducing **787 → 754** candidate pairs. Includes the scope correction on the optional sphere $d_3$.
-2. **[`02-prime2-dec20-summary.md`](02-prime2-dec20-summary.md)** — Overview of how the Dec 20 reductions took the two-primary region from **948 → 787** pairs, plus the adjacent-degree inequality $a \ge 3 + b_{199} + b_{201}$ and explicit hypotheses.
-   - Supporting individual proof notes (pure markdown) live in [`prime2-dec20/`](prime2-dec20/).
-3. **[`03-structural-adams/`](03-structural-adams/)** — Dec 21 structural Adams comparison:
-   - `01-theorem.md` — Stable Adams differential lengths vs. elementary divisors
-   - `02-audit.md` — Audit of hypotheses
-   - `03-application.md` — Why the unstable rank-3 $d_3$ into filtration 26 does *not* imply $b \ge 3$, and **Theorem 3** (exact finite-stage correction reducing the problem to $Q_{41}$ and outgoing tail loss $c_{41}$)
-   - `Adams-comparison.pdf` — Two-page visual summary
-   - `evidence/` — Supporting evidence notes (`cut37.md`, `filtration.md`, `independence.md`, `seed.md`, `tail-d4.md`)
-4. **[`04-general-lemmas.md`](04-general-lemmas.md)** — General lemmas and audits (Dec 21): James's exponent-4 theorem (unconditional), filtration-raising lemmas, **Theorem W** (filtered adjacent matching), exact shadow/integrality audit of the 787 region, Leibniz closure, primary no-go results for $p_{2330}$ and $p_{2378}$ inside stem ≤ 204, and the short-doubling audit.
-5. **[`05-prime3-c5-proof.md`](05-prime3-c5-proof.md)** — Conditional proof (Dec 19) that $\pi_{200}(S^3)_{(3)} \cong (\mathbb{Z}/3)^5$ via a finite Adams lift of a stem-186 sphere class.
-6. **[`06-prime5-and-odd-primary.md`](06-prime5-and-odd-primary.md)** — Concise summary of the prime-5 proof $\pi_{200}(S^3)_{(5)} \cong (\mathbb{Z}/5)^2$ and reference to the archived full odd-primary dossier.
+To understand where $\pi_{200}(S^3)$ stands right now, you only need these 6 entries:
 
-> Superseded drafts, older snapshots, and the full 3,129-line historical odd-primary dossier (`docs/pi200_S3_odd_primary_complete_research.md`) remain available in git tag `archive/pre-simplify`.
+| # | File | What it proves | Effect |
+|---:|---|---|---|
+| 1 | **[`01-prime2-dec23-f37.md`](01-prime2-dec23-f37.md)** | Filtration-37 class survives and splits ($a_{37} \ge 1$, $a \ge 4$) | **$787 \to 754$** (−33) |
+| 2 | **[`02-prime2-dec20-summary.md`](02-prime2-dec20-summary.md)** | All Dec 20 prime-2 cuts + adjacent bound $a \ge 3 + b_{199} + b_{201}$ | **$948 \to 787$** (−161) |
+| 3 | **[`03-structural-adams/`](03-structural-adams/)** | Stable Adams theorem, why rank-3 $d_3 \not\Rightarrow b \ge 3$, and **Theorem 3** ($Q_{41}$ & tail loss $c_{41}$) | Structural map |
+| 4 | **[`04-general-lemmas.md`](04-general-lemmas.md)** | Unconditional $4A_n = 0$ (James), Theorem W, shadow audit, $p_{2330}/p_{2378}$ no-go, short-doubling audit | Audits & lemmas |
+| 5 | **[`05-prime3-c5-proof.md`](05-prime3-c5-proof.md)** | Conditional finite Adams lift giving $\pi_{200}(S^3)_{(3)} \cong (\mathbb{Z}/3)^5$ | $c = 5$ |
+| 6 | **[`06-prime5-and-odd-primary.md`](06-prime5-and-odd-primary.md)** | Summary of $\pi_{200}(S^3)_{(5)} \cong (\mathbb{Z}/5)^2$ and superseded $c = 6$ note | $d = 2$ |
+
+---
+
+## Supporting Dec 20 proof notes (`prime2-dec20/`)
+
+Click any group below to jump straight to individual proof notes behind `02-prime2-dec20-summary.md`.
+
+<details>
+<summary><b>Core grade cuts (filtrations 12–33, 948 → 787)</b></summary>
+
+- **Filtration 21 (812 → 787):** [`twentyone.md`](prime2-dec20/twentyone.md)
+- **Late sources at 23 & 26 (822 → 812):** [`latecharges.md`](prime2-dec20/latecharges.md)
+- **Nine-cell test at 26 (846 → 822):** [`grade26.md`](prime2-dec20/grade26.md)
+- **Two ranks at 33 (872 → 846):** [`grade33.md`](prime2-dec20/grade33.md), [`pairing.md`](prime2-dec20/pairing.md)
+- **Transfer at 29 (931 → 872):** [`transfer29.md`](prime2-dec20/transfer29.md)
+- **Through 18–20 & grade 15–17:** [`proof18.md`](prime2-dec20/proof18.md), [`delta.md`](prime2-dec20/delta.md), [`protect.md`](prime2-dec20/protect.md), [`lock20.md`](prime2-dec20/lock20.md), [`lift201.md`](prime2-dec20/lift201.md), [`no16.md`](prime2-dec20/no16.md), [`sigma16.md`](prime2-dec20/sigma16.md), [`jump15.md`](prime2-dec20/jump15.md), [`transport17.md`](prime2-dec20/transport17.md), [`sigma17.md`](prime2-dec20/sigma17.md), [`five13.md`](prime2-dec20/five13.md), [`last13.md`](prime2-dec20/last13.md), [`eta20.md`](prime2-dec20/eta20.md), [`late24.md`](prime2-dec20/late24.md)
+- **Open identity:** [`joint24.md`](prime2-dec20/joint24.md) ($p_{2099} = p_{2315}$) · [`hidden201.md`](prime2-dec20/hidden201.md)
+
+</details>
+
+<details>
+<summary><b>Algebraic identities & adjacent degrees</b></summary>
+
+- [`power.md`](prime2-dec20/identities/power.md), [`commute.md`](prime2-dec20/identities/commute.md), [`operations.md`](prime2-dec20/identities/operations.md)
+- [`adjacent-identity.md`](prime2-dec20/identities/adjacent-identity.md), [`adjacent.md`](prime2-dec20/identities/adjacent.md), [`matching.md`](prime2-dec20/identities/matching.md), [`structure.md`](prime2-dec20/identities/structure.md)
+
+</details>
+
+<details>
+<summary><b>Low-degree order-2 lift (<code>low/</code>)</b></summary>
+
+- [`README.md`](prime2-dec20/low/README.md), [`corrected201.md`](prime2-dec20/low/corrected201.md), [`h4.md`](prime2-dec20/low/h4.md), [`incoming.md`](prime2-dec20/low/incoming.md), [`suspend5.md`](prime2-dec20/low/suspend5.md)
+
+</details>
+
+<details>
+<summary><b>Auxiliary degree-76 / 170 constructions (<code>degrees/</code>)</b></summary>
+
+- [`README.md`](prime2-dec20/degrees/README.md), [`s76.md`](prime2-dec20/degrees/s76.md), [`ord76.md`](prime2-dec20/degrees/ord76.md), [`reduce77.md`](prime2-dec20/degrees/reduce77.md), [`nubit.md`](prime2-dec20/degrees/nubit.md), [`moore170.md`](prime2-dec20/degrees/moore170.md), [`y170.md`](prime2-dec20/degrees/y170.md), [`four.md`](prime2-dec20/degrees/four.md), [`rp31.md`](prime2-dec20/degrees/rp31.md)
+- Subfolders: [`corr15/README.md`](prime2-dec20/degrees/corr15/README.md), [`hopf/hopf.md`](prime2-dec20/degrees/hopf/hopf.md), [`hopf/h473.md`](prime2-dec20/degrees/hopf/h473.md)
+
+</details>
+
+<details>
+<summary><b>Degree-198 powerlift & projective tests (<code>powerlift/</code>, <code>projective/</code>)</b></summary>
+
+- `powerlift/`: [`README.md`](prime2-dec20/powerlift/README.md), [`carry.md`](prime2-dec20/powerlift/carry.md), [`mixed.md`](prime2-dec20/powerlift/mixed.md), [`calibration.md`](prime2-dec20/powerlift/calibration.md) *(draft)*
+- `projective/`: [`README.md`](prime2-dec20/projective/README.md), [`Projective.md`](prime2-dec20/projective/Projective.md), [`Hopf198.md`](prime2-dec20/projective/Hopf198.md), [`coextension.md`](prime2-dec20/projective/coextension.md), [`half.md`](prime2-dec20/projective/half.md), [`p2178.md`](prime2-dec20/projective/p2178.md)
+
+</details>
+
+<details>
+<summary><b>Late transfer & stage audits (<code>late/</code>, <code>audit/</code>)</b></summary>
+
+- `audit/`: [`algebraic.md`](prime2-dec20/audit/algebraic.md), [`binary.md`](prime2-dec20/audit/binary.md), [`fourth.md`](prime2-dec20/audit/fourth.md), [`stages.md`](prime2-dec20/audit/stages.md)
+- `late/`: [`beta/beta.md`](prime2-dec20/late/beta/beta.md), [`beta/gray199.md`](prime2-dec20/late/beta/gray199.md), [`moore_layers.md`](prime2-dec20/late/moore_layers.md), [`hopf_lift.md`](prime2-dec20/late/hopf_lift.md), [`hopf_split.md`](prime2-dec20/late/hopf_split.md), [`rel/transfer.md`](prime2-dec20/late/rel/transfer.md), [`rel/method.md`](prime2-dec20/late/rel/method.md), [`rel/minimal.md`](prime2-dec20/late/rel/minimal.md), [`dtest/README.md`](prime2-dec20/late/dtest/README.md), [`dtest/rows.md`](prime2-dec20/late/dtest/rows.md)
+
+</details>
+
+---
+
+> Older snapshots, raw logs, notebooks, and the full 3,129-line historical odd-primary dossier are preserved in tag [`archive/pre-simplify`](https://github.com/3spm/pi200-s3/tree/archive/pre-simplify).

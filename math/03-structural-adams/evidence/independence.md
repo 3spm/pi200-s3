@@ -10,9 +10,9 @@ No new high-stem differential or chart entry is used.
 
 One may choose the established split element
 
-\[
+$$
 z\in\pi_{200}(S^3),\qquad 2z=0,
-\]
+$$
 
 with **ordinary unstable Adams filtration at least 93**. In particular,
 if the filtration-34 candidate is nonzero on the limiting unstable Adams
@@ -20,11 +20,11 @@ page, its resulting element cannot be zero or the known split generator.
 Under the retained convergence and exponent-four premises this proves the
 conditional implication
 
-\[
+$$
 u\ne0\text{ in }E_\infty(U;200,34)
 \quad\Longrightarrow\quad
 a+b\ge2,\qquad a+2b\ge2.
-\]
+$$
 
 The implication does **not** require the original Moore symbol32 to survive
 on the ordinary Moore limiting page. It does not assert that u survives.
@@ -33,22 +33,22 @@ element: the multiplicity bounds remain separate.
 
 ## A realization lemma in the stable range
 
-Let \(M=S/2\), \(P_b=S^b\cup_2e^{b+1}\), and
-\(I=\operatorname{fib}(S\to H\mathbb F_2)\). Suppose a stable map
+Let $M=S/2$, $P_b=S^b\cup_2e^{b+1}$, and
+$I=\mathrm{fib}(S\to H\mathbb F_2)$. Suppose a stable map
 
-\[
+$$
 A:\Sigma^8M\longrightarrow M
-\]
+$$
 
-lifts to \(I^{\wedge r}\wedge M\). If
+lifts to $I^{\wedge r}\wedge M$. If
 
-\[
+$$
 b+9+(r-1)\le2b-2,
 \tag{1}
-\]
+$$
 
 then its unstable representative
-\(A_b:P_{b+8}\to P_b\) can be factored as r maps that induce zero on
+$A_b:P_{b+8}\to P_b$ can be factored as r maps that induce zero on
 all reduced mod-two homology, preceded by an unrestricted map.
 Consequently A_b has unstable Adams filtration at least r, in the sense
 needed for composition into any target Adams tower.
@@ -57,26 +57,26 @@ Here is a proof with the dimension bounds made explicit.
 
 Put
 
-\[
+$$
 E_j=\Sigma^b(I^{\wedge j}\wedge M),
 \qquad X_j=\Omega^\infty E_j,
 \qquad 0\le j\le r.
-\]
+$$
 
 All E_j have homotopy concentrated in degrees at least b, since I and M
 are connective. Thus all X_j are (b−1)-connected.
-The stable maps \(E_j\to E_{j-1}\) are null after smashing with
-\(H\mathbb F_2\). For example,
-\(H\mathbb F_2\to H\mathbb F_2\wedge H\mathbb F_2\) has the
+The stable maps $E_j\to E_{j-1}$ are null after smashing with
+$H\mathbb F_2$. For example,
+$H\mathbb F_2\to H\mathbb F_2\wedge H\mathbb F_2$ has the
 multiplication retraction; the preceding map in its fiber triangle is
 therefore zero. Smashing that identity with the remaining factors proves
 the assertion at every j.
 
 The counit
 
-\[
+$$
 \Sigma^\infty X_j\longrightarrow E_j
-\]
+$$
 
 induces an isomorphism on mod-two homology in degrees at most 2b−2.
 To verify the range, Freudenthal makes the unit on the (b−1)-connected
@@ -84,7 +84,7 @@ space X_j an isomorphism on homotopy through degree 2b−2. The triangle
 identity makes the infinite-loop counit a retraction of that unit, so the
 counit is an isomorphism in those degrees and a surjection in the next
 degree. The corresponding homology assertion follows. Naturality now
-shows that \(X_j\to X_{j-1}\) is zero on reduced mod-two homology in
+shows that $X_j\to X_{j-1}$ is zero on reduced mod-two homology in
 degrees at most 2b−2. This assertion is deliberately restricted to that
 range, not to all homology of these infinite-loop spaces.
 
@@ -93,11 +93,11 @@ a map P_{b+8}→X_r, which by cellular approximation factors through the
 N-skeleton of X_r. Make the transition maps cellular and use the sequence
 of skeleta
 
-\[
+$$
 X_r^{(N)}\longrightarrow X_{r-1}^{(N+1)}
  \longrightarrow\cdots\longrightarrow X_1^{(N+r-1)}.
 \tag{2}
-\]
+$$
 
 Every arrow of (2) is zero on **all** reduced mod-two homology. Indeed its
 source has dimension m≤N+r−2, and the inclusion of the (m+1)-skeleton of
@@ -108,9 +108,9 @@ essential: using only m-skeleta would not justify the top homology degree.
 
 The last full transition is a map
 
-\[
+$$
 X_1^{(N+r-1)}\longrightarrow X_0=QP_b.
-\]
+$$
 
 By (1) and Freudenthal, it has a lift to P_b: the stabilization unit
 P_b→QP_b is (2b−1)-connected, while this source has dimension at most
@@ -154,18 +154,18 @@ For r=4, condition (1) reads b+12≤2b−2, or b≥14. All the suspended
 Moore maps used in the degree-200 construction satisfy this range: with
 the seed extension F:P_{16}→S^3, the generator is
 
-\[
+$$
 z=F\,A_{16}A_{24}\cdots A_{192}\,i_{200}.
-\]
+$$
 
 There are 23 self-maps. Each factors through four homology-null maps,
 giving 92 such factors. The seed F is homology-null too, since the
 positive reduced homology degrees of P_{16} and S^3 are disjoint.
 Therefore z has ordinary unstable Adams filtration at least
 
-\[
+$$
 1+23\cdot4=93.
-\]
+$$
 
 The ordinary Hopf/K-theory detector in `seed.md` proves that this allowed
 choice still generates a split C2. No identification of two arbitrary

@@ -3,7 +3,7 @@
 Conditional on the project's convergent principal Adams tower, exponent-four
 premise, Baer comparison, stable chart and filtered lower-bound inputs.
 The inherited tail bound is length(F^37 X) ≤ 2 and there is a split
-involution w in F^93 X. See the [raw outgoing cycle](../work/exponent/lower37.md), the [tail bound](../structural_20261221/evidence/cut37.md) through the gap-two argument, and the [protected early involutions](../bounds_20261220/proofs/identities/adjacent.md).
+involution w in F^93 X. See the [raw outgoing cycle](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/exponent/lower37.md), the [tail bound](03-structural-adams/evidence/cut37.md) through the gap-two argument, and the [protected early involutions](prime2-dec20/identities/adjacent.md).
 
 ## The incoming-boundary test
 
@@ -53,7 +53,7 @@ establish geometric realizability of any remaining pair.
 
 Add only a₃₇≥1 to the original ledger. The exact nonnegative duals
 give b≤21, a+3b≤77 and 3b−a≤54, removing 13 pairs. The independent
-bound a≥4 removes 20 more. See the [754 remaining pairs](allowed.csv) and [33 new exclusions](excluded.csv).
+bound a≥4 removes 20 more. See the [754 remaining pairs](../data/allowed.csv) and [33 new exclusions](../data/excluded.csv).
 From the repository root, run:
 
     python3 -B bounds_20261223/replay.py

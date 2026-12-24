@@ -8,7 +8,7 @@ For any prime, put $q=2p-2$. For integers $k,e\ge1$, let
 
 $$
 Z=BP\langle1\rangle,\quad m=qk,\quad
- X=\operatorname{cofib}(\Sigma^m S\xrightarrow{\alpha} Z),\quad
+ X=\mathrm{cofib}(\Sigma^m S\xrightarrow{\alpha} Z),\quad
  \alpha=p^e v_1^k.
 $$
 
@@ -39,7 +39,7 @@ Finite examples result from choosing an $(m+1)$-skeleton of a connective finite-
 At two take $Y=\Sigma S\vee S$ and
 
 $$
-X=\operatorname{cofib}\big(\Sigma S\xrightarrow{(2^e,\eta)}Y\big),
+X=\mathrm{cofib}\big(\Sigma S\xrightarrow{(2^e,\eta)}Y\big),
  \qquad e\ge2,\quad m=1.
 $$
 
@@ -71,4 +71,4 @@ For $s=0$, an odd multiple of $b_0$ cannot lift two steps because its second coo
 | Counting a relation twice | The column comparison (1) is for one source filtration. The separate diagonal identity (11) counts a fixed target and subtracts torsion ranks of successive quotients. |
 | Applying the theorem to an unstable page | Both the factorization (6) and the identification of the high stages with $H_m$ require proof. Neither follows from having the same degree labels. The algebraic obstruction is detailed in [the application](03-application.md). |
 
-The finite checks in [the verifier](../certificates/verify.py) test subgroup calculations, diagonal length differences and examples of exact couples. These checks cannot establish the stable homotopy inputs, the geometric hypotheses of the unstable calculation, or novelty. The proof is mathematical and has not been formalized in a proof assistant.
+The finite checks in [the verifier](../../data/structural/scripts/verify.py) test subgroup calculations, diagonal length differences and examples of exact couples. These checks cannot establish the stable homotopy inputs, the geometric hypotheses of the unstable calculation, or novelty. The proof is mathematical and has not been formalized in a proof assistant.

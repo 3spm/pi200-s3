@@ -10,7 +10,7 @@ A finite Adams lift of the stem-186 sphere class suffices. No value is assigned 
 
 ## Precise inputs
 
-The historical reference is the project's 24 November master audit as extended through §221, §§1–4.2 and 181.2–181.5. The [verification package](Pi200-c5-verification.zip) contains extracts, finite input matrices and code. The argument is a deduction from the following inputs, which are not all proved in this note.
+The historical reference is the project's 24 November master audit as extended through §221, §§1–4.2 and 181.2–181.5. The [verification package](../data/certificates/Pi200-c5-verification.zip) contains extracts, finite input matrices and code. The argument is a deduction from the following inputs, which are not all proved in this note.
 
 1. Use [Nervo's layer comparison](https://arxiv.org/abs/2609.31269) with the archived third-layer vanishings, convergence and [Selick's odd-primary exponent theorem](https://doi.org/10.1016/0040-9383(78)90007-1). Put $M=S/3$ and $F=W^1(2)$. The exact sequence controlling the length in relative degree 197 is
 
@@ -20,12 +20,12 @@ $$
    \xrightarrow{\partial_G}\pi_{196}F.
 $$
 
-   Use the audited log-orders $m=\ell_3(\pi_{194}M)=3$, $r=\ell_3(\pi_{197}F)=4$ and $u=\ell_3(\operatorname{im}U)=1$, including their underlying stable differential, integral product and comparison hypotheses.
+   Use the audited log-orders $m=\ell_3(\pi_{194}M)=3$, $r=\ell_3(\pi_{197}F)=4$ and $u=\ell_3(\mathrm{im}U)=1$, including their underlying stable differential, integral product and comparison hypotheses.
 2. Use the audited two-dimensional subgroup $K\subseteq\ker\partial_G$ and the one-step Moore lift $x\in\pi_{190}M$ of exact ordinary Adams filtration eight with $w=v_1x$ representing a generator of $\pi_{194}M/K$. All lengths here are base-three log-orders. Here $v_1$ is the degree-four self-map of $M$.
 3. Use the audited factorization of the boundary on this input through the cubic James–Hopf projection and the realized comparison into $F$. In particular, with $k=\Sigma^6(v_1 i)$ and $i$ the Moore bottom cell, use the filtration-one actions of $D_3k$ and the comparison $h$, and the permanence with no incoming boundaries of the resulting filtration-nine target. The relevant action in the chosen coordinates sends $(r_1,r_2,r_3)$ to $(0,2r_2)$, up to units.
 4. Use the standard ordinary and motivic Adams comparisons, the indicated finite primary and special-fiber calculations, and the sphere $d_2$ test of §181.5. In that test both source $(186,7)$ and target $(185,9)$ have a single top-weight-96 generator, unpaired in the sphere algebraic Novikov chart. The zero special-fiber differential gives the zero ordinary differential because the target at that weight injects under reduction. The assembly and product restrictions of §4.2 are used below. The replay checks finite matrices. The identifications of actual geometric maps and stable classes remain mathematical inputs.
 
-Exactness gives $c=m+r-u-v=6-v$ with $v=\ell_3(\operatorname{im}\partial_G)\le1$. The task is therefore to prove $\partial_G(w)\ne0$. The decisive steps are to identify the symbol of the **actual** Moore class, control one more filtration of its representative, and transport that representative through a cubic operation defined on the truncated tower.
+Exactness gives $c=m+r-u-v=6-v$ with $v=\ell_3(\mathrm{im}\partial_G)\le1$. The task is therefore to prove $\partial_G(w)\ne0$. The decisive steps are to identify the symbol of the **actual** Moore class, control one more filtration of its representative, and transport that representative through a cubic operation defined on the truncated tower.
 
 The indices in this note are stem and ordinary mod-three Adams filtration. Put $H=H\mathbb F_3$, $I=\mathrm{fib}(S\to H)$, $F_iY=I^{\wedge i}\wedge Y$ and $T_iY=\mathrm{cofib}(F_iY\to Y)$. Thus $T_i$ retains precisely the layers of filtration less than $i$. The map $F_{i+1}\to F_i$ always removes the leftmost $I$ via the augmentation $e:I\to S$. Work in the stable category of 3-local spectra with coherent diagrams, followed by completion if needed. All the towers used below are finite.
 
@@ -90,7 +90,7 @@ For a partial class use the map of spaces $\Omega^\infty T_i Y\to\Omega^\infty G
 
 ## The first suspension by polarization
 
-Only within this subsection, $F$ denotes the functor below and $h$ denotes a reduced transfer. Use the comparison for partial Adams lifts above, writing $T_iY=\operatorname{cofib}(I^{\wedge i}\wedge Y\to Y)$. Thus $T_i$ retains filtrations strictly below $i$. At two the same proof applies to $G=P_2(\Sigma^\infty\Omega^\infty)$ without taking an eigensummand. At three use the odd summand of $P_3$ as there. Put $F=\Sigma^\infty\Omega^\infty$, $D_pY=(Y^{\wedge p})_{h\Sigma_p}$, $B^+=D_p S$ and $B=\Sigma^\infty B\Sigma_p$ reduced. Write $\epsilon$ for collapse and $t:B^+\to S$ for the transfer to $\Sigma_{p-1}$ followed by collapse. Let $h=t|_B$. Assembly identifies $\sigma:D_pS\to\Sigma^{-1}D_pS^1$ with the projection $B^+\to B$. At two the unit sphere of the sign representation is free and transitive, and at three use the unit-circle argument below. Thus
+Only within this subsection, $F$ denotes the functor below and $h$ denotes a reduced transfer. Use the comparison for partial Adams lifts above, writing $T_iY=\mathrm{cofib}(I^{\wedge i}\wedge Y\to Y)$. Thus $T_i$ retains filtrations strictly below $i$. At two the same proof applies to $G=P_2(\Sigma^\infty\Omega^\infty)$ without taking an eigensummand. At three use the odd summand of $P_3$ as there. Put $F=\Sigma^\infty\Omega^\infty$, $D_pY=(Y^{\wedge p})_{h\Sigma_p}$, $B^+=D_p S$ and $B=\Sigma^\infty B\Sigma_p$ reduced. Write $\epsilon$ for collapse and $t:B^+\to S$ for the transfer to $\Sigma_{p-1}$ followed by collapse. Let $h=t|_B$. Assembly identifies $\sigma:D_pS\to\Sigma^{-1}D_pS^1$ with the projection $B^+\to B$. At two the unit sphere of the sign representation is free and transitive, and at three use the unit-circle argument below. Thus
 
 $$
 h\sigma=t-p\epsilon.
