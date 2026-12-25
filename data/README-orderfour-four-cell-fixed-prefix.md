@@ -46,7 +46,7 @@ The three remaining cases are:
 In all three cases the attachment therefore has filtration at least
 4 and cannot supply the required off-diagonal $d_2$. Here is a
 precise finite-tower justification. Let $H=H\mathbb F_2$,
-$I=\operatorname{fib}(S\to H)$ and
+$I=\mathrm{fib}(S\to H)$ and
 $T_j=C(I^{\wedge(j+1)}\to S)$. The natural map $I^{\wedge4}\wedge
 T_3\to T_3$ is null: the four layers of $T_3$ are $H$-modules
 on which the map $I\wedge X\to X$ is null. In a cofiber sequence
