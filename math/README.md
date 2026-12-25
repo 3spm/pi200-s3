@@ -1,6 +1,6 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (9 files)
+## Start here (10 files)
 
 To understand where $\pi_{200}(S^3)$ stands right now, you only need these entries:
 
@@ -15,6 +15,7 @@ To understand where $\pi_{200}(S^3)$ stands right now, you only need these entri
 | 7 | **[`07-prime2-dec24-checkpoint.md`](07-prime2-dec24-checkpoint.md)** | Dec 24 refinements on $X_{20}$, $Y_{20}[4]$, $X_{15}[256]$, and conditional exclusion table | Conditional |
 | 8 | **[`08-prime2-z15-gates.md`](08-prime2-z15-gates.md)** | Dec 24 filtration-15 gates on $Z_{15} = U(201,15)$ ($I_{15} \ge 1$ vs $I_{15}=0$) | Conditional |
 | 9 | **[`09-prime2-dec24-d3sq-and-f34.md`](09-prime2-dec24-d3sq-and-f34.md)** | All-$k$ $d_3 \circ d_3 = 0$ (432 new linear relations, `q7639..q7641=0`) and $s=34$ `pν` reduction | Conditional |
+| 10 | **[`10-prime2-dec24-b1-campaign.md`](10-prime2-dec24-b1-campaign.md)** | $b \ge 1$ campaign: `HP23/HP11` $w=22$ & $E_3 \le 22$, `RP31` global $d_2^2=0$, `shift170` & `U(200,12)` | Conditional |
 
 ---
 
