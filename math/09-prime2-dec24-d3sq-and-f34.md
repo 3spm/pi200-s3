@@ -1,29 +1,30 @@
 # All-$k$ $d_3 \circ d_3 = 0$ closure and filtration-34 reduction
 
-> **Correction, December 26.** The [degree-73 proof](31-prime2-degree73/) gives $p_{1011}+p_{1012}=1$ under the project hypotheses. The [square at degree 183](31-prime2-degree73/square.md) permits this value. The counts below refer to the December 24 snapshot.
+> **Correction, December 26.** The original December 24 `all_k_d3sq.py` script checked `d2`-cycle membership term-by-term per row `j` (`shi.contains(Tq.reps[j])`) instead of on the full XOR sum, and skipped `dec[j] is None` entries. That falsely forced `p1011 = p1012`, `p1130 = 0`, `p1323 = p1324`, and `p1614 = p1616` (for example, rejecting valid cycle sum `[4] + [8] = [12]` at `(0,191,14)` col 2). Section 1 below has been replaced with the output of the fixed full-sum obstruction-kernel closure (`all_k_d3sq_fixed.py`, matching [`31-prime2-degree73/mixed_square.py`](31-prime2-degree73/mixed_square.py)). Note that $p_{1130} = 0$ is still proved independently by signed equations in [`25-prime2-filtration24/`](25-prime2-filtration24/), and $p_{1011}+p_{1012} = 1$ in [`31-prime2-degree73/`](31-prime2-degree73/) is consistent with the fixed closure. Section 2 counts refer to the December 24 snapshot.
 
 **Historical candidate count of 754.** Neither result below proves an unconditional exclusion below 754. Both record exact, contradiction-free deductions and pin down the exact minimal blockers for the next cuts.
 
 ---
 
-## 1. Exact $d_3 \circ d_3 = 0$ closure across $k \in \{0, 1, 2, 4, 8\}$
+## 1. Exact $d_3 \circ d_3 = 0$ closure across $k \in \{0, 1, 2, 4, 8\}$ (fixed Dec 26)
 
-Composing the `jumpcones` $d_3$ matrices across all five models (ordinary, Moore, $\eta$, $\nu$, $\sigma$) on top of `d3square2_relations.json` (2,878 relations), with full linear-combination cycle checks modulo `hi + bhi` and fixed-$d_2$ middle targets, yields:
+Composing the `jumpcones` $d_3$ matrices across all five models (ordinary, Moore, $\eta$, $\nu$, $\sigma$) on top of `d3square2_relations.json` (2,878 relations), using the exact full-sum obstruction kernel over fixed middle $d_2$-cycles and $B_2$ spaces (`1,658` equations across $k = 0:15,\ 1:376,\ 2:568,\ 4:478,\ 8:221$; `1,262` unique nonempty), yields:
 
 - **0 constant contradictions** ($0 = 1$).
-- **432 new exact linear relations** (`419` directly from linear $d_3 \circ d_3 = 0$, plus `13` from fixed-point quadratic propagation).
-- **751 remaining quadratic equations** (`SAT` under fixed-point propagation; all high-VOI parameters still admit both `0` and `1` locally).
+- **456 new exact linear pivots** (`p860 = 0`, `p1055 = 1`, and 454 pivots on $k > 0$ parameters with index $\ge 6403$).
+- **656 remaining quadratic equations**.
+- **Consistent with later proofs:** adding `math/31` ($p_{1011}+p_{1012}=1,\ p_{2330}=1$), `math/25` ($p_{1130}=0,\ p_{1042}+p_{1043}=0$), and `math/12` ($p_{2487}=0$) yields **0 contradictions** and **+9 linear pivots** (including `q11930 = q11931 = q11932 = q11933 = 0` from `math/31`).
 
-### New relations on chart parameters ($p \le 6382$)
+### Status of chart parameters ($p \le 6382$)
 
-| Relation | Location in `d3_joint_solution.json` |
-|---|---|
-| $p_{860} = 0$ | `(178, 18)` |
-| Superseded by [$p_{1011}+p_{1012}=1$](31-prime2-degree73/) | `(183, 13)` |
-| $p_{1055} = 1$ | `(183, 18)` |
-| $p_{1130} = 0$ | `(184, 18)` |
-| $p_{1323} = p_{1324}$ | `(187, 17)` |
-| $p_{1614} = p_{1616}$ | `(190, 14)` |
+| Relation | Location in `d3_joint_solution.json` | Fixed closure status |
+|---|---|---|
+| $p_{860} = 0$ | `(178, 18)` | **Holds** |
+| $p_{1055} = 1$ | `(183, 18)` | **Holds** |
+| $p_{1011} = p_{1012}$ | `(183, 13)` | **Retracted** (bug in old script; [`math/31`](31-prime2-degree73/) proves $p_{1011}+p_{1012}=1$) |
+| $p_{1130} = 0$ | `(184, 18)` | **Not implied by $d_3^2$** (proved independently in [`math/25`](25-prime2-filtration24/)) |
+| $p_{1323} = p_{1324}$ | `(187, 17)` | **Retracted** (only $q_{9888} = p_{1323} + p_{1324}$) |
+| $p_{1614} = p_{1616}$ | `(190, 14)` | **Retracted** (not implied by $d_3^2$) |
 
 *(Note: $p_{2225} = 0$ is already in `d3square2_relations.json`, leaving $p_{2226} + p_{2229}$ on `M(200,20)`.)*
 
