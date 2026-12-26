@@ -53,7 +53,7 @@ establish geometric realizability of any remaining pair.
 
 Add only a₃₇≥1 to the original ledger. The exact nonnegative duals
 give b≤21, a+3b≤77 and 3b−a≤54, removing 13 pairs. The independent
-bound a≥4 removes 20 more. See the [754 remaining pairs](../data/allowed.csv) and [33 new exclusions](../data/excluded.csv).
+bound a≥4 removes 20 more. See the [754 remaining pairs](../data/baseline_754/allowed.csv) and [33 new exclusions](../data/baseline_754/excluded.csv).
 From the repository root, run:
 
     python3 -B bounds_20261223/replay.py

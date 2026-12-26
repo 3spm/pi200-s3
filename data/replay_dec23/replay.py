@@ -12,6 +12,7 @@ from zipfile import ZipFile
 here = Path(__file__).resolve().parent
 assert __debug__
 data_dir = here.parent
+snapshot = data_dir/'baseline_754'
 res = data_dir/'resolutions'
 for x in [res/'thirdpage', res/'secondary']:
     sys.path.insert(0, str(x))
@@ -77,7 +78,7 @@ R=g['restrictions']()
 g['extra'](R,'filtration 37 split rank at least one',-1,(-1,['a37']))
 forms=[(-1,3),(1,1),(1,2),(1,3),(1,0),(0,1),(0,3)]
 G={f'{u},{v}':g['objective'](u,v) for u,v in forms}
-cert=data_dir/'duals.json'
+cert=snapshot/'duals.json'
 if '--generate' in sys.argv:
     C=g['solve'](R,G)
     g['verify'](R,G,C)
@@ -96,6 +97,6 @@ dropped=[r for r in old if not ok(r)]
 assert len(old)==787 and len(keep)==754 and len(dropped)==33
 for name,rows in [('allowed.csv',keep),('excluded.csv',dropped)]:
     text=''.join(','.join(map(str,r))+'\n' for r in [header]+rows)
-    if '--generate' in sys.argv:(data_dir/name).write_text(text)
-    assert (data_dir/name).read_text()==text
+    if '--generate' in sys.argv:(snapshot/name).write_text(text)
+    assert (snapshot/name).read_text()==text
 print('PASS: seven exact dual bounds and two CSVs; 787 -> 754')

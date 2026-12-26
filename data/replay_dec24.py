@@ -39,7 +39,7 @@ def fingerprint(obj):
 rows = list(base.values())
 assert fingerprint(list(base.items())) == '64ebf8fd14d83506fc69a9cc592a0f33c7e3922e998a677b59c0c6c9e7f35033'
 
-with (data / 'allowed.csv').open(newline='') as stream:
+with (data / 'baseline_754/allowed.csv').open(newline='') as stream:
     pairs = [tuple(map(int, r[:2])) for r in list(csv.reader(stream))[1:]]
 assert len(pairs) == len(set(pairs)) == 754
 assert fingerprint(pairs) == '52b225b87656069655e03037d561ba179399cc7ec0f2970f3a0f82cc4b52f909'

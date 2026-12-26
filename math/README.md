@@ -1,8 +1,8 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (12 files)
+## Start here (22 entries)
 
-To understand where $\pi_{200}(S^3)$ stands right now, you only need these entries:
+Under the project hypotheses, **611 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [integer checker](../data/bounds_current.py) covers all six steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -18,6 +18,17 @@ To understand where $\pi_{200}(S^3)$ stands right now, you only need these entri
 | 10 | **[`10-prime2-dec24-b1-campaign.md`](10-prime2-dec24-b1-campaign.md)** | $b \ge 1$ campaign: `HP23/HP11` $w=22$ & $E_3 \le 22$, `RP31` global $d_2^2=0$, `shift170` & `U(200,12)` | Conditional |
 | 11 | **[`11-prime2-dec24-z15-and-detectors.md`](11-prime2-dec24-z15-and-detectors.md)** | Stem-199 `pν` hits, `Z15` $d_5$-gate forced by $h_3$, `p6`/`p2409` audit, aligned detector sweep | Audit / no-go |
 | 12 | **[`12-prime2-dec25-p2487.md`](12-prime2-dec25-p2487.md)** | Six-cell spectrum $W$ + `w24`/`v18` proof (and `w18`/`k24` check) forcing $p_{2487} = p_{2488} = 0$ | **New exact $0$** (5 chart entries killed) |
+| 13 | **[`13-prime2-filtration17.md`](13-prime2-filtration17.md)** | $c_{17}\le y_{17}$ and the joint bound at 18 and 20 give $3b-a\le 53$ and $a+3b\le 76$ | **$754 \to 748$** (−6) |
+| 14 | **[Mixed third differential tests](14-prime2-mixed-tests/)** | $p_{2332}=q_{420}=0$ and $p_{2226}+p_{2229}=p_{1316}+p_{1322}$ | Exact relations |
+| 15 | **[Three losses in the 200-stem](15-prime2-comparison/)** | $p_{2099}=p_{2315}=p_{2424}=1$, three rank losses and two preserved tests | **$748 \to 674$** (−74) |
+| 16 | **[Eleven-cell calculation](16-prime2-eleven-cells/detector.md)** | $p_{5518}=1$ in the stable Moore chart and a [second proof of the comparison](16-prime2-eleven-cells/swap.md) | Stable input to 15 |
+| 17 | **[Filtration 20](17-prime2-filtration20.md)** | A second missing direction gives $a+3b\le72$ | **$674 \to 670$** (−4) |
+| 18 | **[Five-cell comparison](18-prime2-five-cells/)** | $p_{1322}=p_{11222}=p_{727}$, giving $p_{2226}+p_{2229}=p_{1316}+p_{727}$ | Exact relations |
+| 19 | **[Degree 116](19-prime2-degree116/)** | $p_{727}=1$ via four quotient branches and the Moore class $i_M h_6$ | Exact value |
+| 20 | **[Degree 177](20-prime2-degree177/)** | $p_{1316}=0$, forcing $z_{17}, i_{20}\ge1$ | **$670 \to 632$** (−38) |
+| 21 | **[The line at 20](21-prime2-line20.md)** | $a+3b\le70$ and $b\le19$ | **$632 \to 628$** (−4) |
+| 22 | **[Filtration 30](22-prime2-filtration30/)** | $p_{2378}=p_{7036}=0$, fixing the third rank at 30 | Exact value |
+| 23 | **[Compression of sparse intervals](23-prime2-compression/)** | $p_{2337}=1$, forcing $z_{18}\ge1$ | **$628 \to 611$** (−17) |
 
 ---
 
@@ -34,7 +45,7 @@ Click any group below to jump straight to individual proof notes behind `02-prim
 - **Two ranks at 33 (872 → 846):** [`grade33.md`](prime2-dec20/grade33.md), [`pairing.md`](prime2-dec20/pairing.md)
 - **Transfer at 29 (931 → 872):** [`transfer29.md`](prime2-dec20/transfer29.md)
 - **Through 18–20 & grade 15–17:** [`proof18.md`](prime2-dec20/proof18.md), [`delta.md`](prime2-dec20/delta.md), [`protect.md`](prime2-dec20/protect.md), [`lock20.md`](prime2-dec20/lock20.md), [`lift201.md`](prime2-dec20/lift201.md), [`no16.md`](prime2-dec20/no16.md), [`sigma16.md`](prime2-dec20/sigma16.md), [`jump15.md`](prime2-dec20/jump15.md), [`transport17.md`](prime2-dec20/transport17.md), [`sigma17.md`](prime2-dec20/sigma17.md), [`five13.md`](prime2-dec20/five13.md), [`last13.md`](prime2-dec20/last13.md), [`eta20.md`](prime2-dec20/eta20.md), [`late24.md`](prime2-dec20/late24.md)
-- **Open identity:** [`joint24.md`](prime2-dec20/joint24.md) ($p_{2099} = p_{2315}$) · [`hidden201.md`](prime2-dec20/hidden201.md)
+- **Joint identity, evaluated in [15](15-prime2-comparison/)** · [`joint24.md`](prime2-dec20/joint24.md) ($p_{2099} = p_{2315}$) · [`hidden201.md`](prime2-dec20/hidden201.md)
 
 </details>
 

@@ -2,18 +2,29 @@
 
 All live numerical outputs, certificates, minimal resolution slices, and offline replay scripts needed to reproduce the current state of $\pi_{200}(S^3)$.
 
-## Current results (23 December 2026)
+## Current results (26 December 2026 UTC)
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **754** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
-| `excluded.csv` | **33** pairs removed by the Dec 23 filtration-37 proof ($787 \to 754$) |
-| `duals.json` | 7 exact nonnegative integer dual certificates proving the 754-pair bounds |
+| `allowed.csv` | Current **611** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
+| `excluded.csv` | **143** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md) and 17 by [compression](../math/23-prime2-compression/) |
+| `duals.json` | Four exact dual certificates for $a+b\le52$, $a+2b\le53$, $a+3b\le70$ and $3b-a\le49$ |
+| `duals_comparison.json` | Four intermediate certificates at 674 pairs |
+| `duals_filtration20.json` | Four intermediate certificates at 670 pairs |
+| `duals_degree177.json` | Four intermediate certificates at 632 pairs |
+| `duals_line20.json` | Four intermediate certificates at 628 pairs |
+| `duals_filtration17.json` | Two intermediate certificates for $3b-a\le53$ and $a+3b\le76$ at 748 pairs |
+| `bounds_current.py` | Checks the new row combinations and the two current CSV files against the December 23 list |
 | `sensitivity.csv` | One-at-a-time threshold payoff matrix (computed against the 787 baseline) |
+
+The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $51,52,69,50$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le119$, so $b\le19$. At $b=19$ the remaining values of $a$ are $8,9,10,11,12,13$.
+
+Run `python3 -B data/bounds_current.py` to check the new arithmetic in standard Python. Use `--generate` with SciPy to find weights and write the two CSV files and `duals.json` after the integer check passes.
 
 ## Subdirectories
 
-- **`replay_dec23/`** — Self-contained replay script (`replay.py`) and `SHA256SUMS-20261223`.
+- **`baseline_754/`** — The December 23 list, 33 exclusions and seven duals. Both historical December 23 and 24 scripts use this snapshot.
+- **`replay_dec23/`** — December 23 script (`replay.py`) and `SHA256SUMS-20261223`.
 - **`replay_dec24.py`** — Exact replay for the Dec 24 conditional bounds (`07-prime2-dec24-checkpoint.md`, `08-prime2-z15-gates.md`).
 - **`baseline_787/`** — Dec 20 baseline: `allowed.csv` (787 pairs), `excluded.csv` (161 pairs), `newly-excluded.csv` (25 pairs), `previous812.csv`, `previous846.csv`, `plane16-allowed.csv` (948 pairs), `jumps.csv`, `certificates.json`, `bounds.py`, `sensitivity.py`, and the minimal `transfer/` Python LP/dual checker chain.
 - **`resolutions/`** — Minimal deduplicated resolution and chart inputs required by `replay_dec23/replay.py`: `lin45.{ids,res}`, `lin38.{ids,res}`, `q198.ids`, `cmp44w14.txt`, `PI200_section217_certificate.zip`, `thirdpage/kappa.py`, and `secondary/milnor.py`.
@@ -25,7 +36,7 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
   - `Pi200-Targets-partial-checks.zip` — Partial Hugging Face target audit
   - `Pi200-primitive-ranks.zip` — Connected-cover rank pilot
 
-## Replay commands (run from repository root)
+## Historical replay commands (run from repository root)
 
 ```bash
 python3 -B data/replay_dec23/replay.py    # Exact check of chart, eta product, 7 duals, and 787 -> 754 CSVs

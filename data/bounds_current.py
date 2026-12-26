@@ -1,0 +1,179 @@
+"""New bounds relative to baseline_754. See the arguments in math/13 through math/23.
+
+Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
+integer arithmetic on the new row combinations and the inherited list of pairs.
+"""
+import argparse
+import csv
+from fractions import Fraction
+import json
+from math import lcm
+from pathlib import Path
+import runpy
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
+
+DATA = Path(__file__).resolve().parent
+model = runpy.run_path(str(DATA / 'baseline_787/bounds.py'))
+F20 = {(1, 1): 55, (1, 2): 56, (1, 3): 72, (-1, 3): 49}
+F177 = {(1, 1): 53, (1, 2): 54, (1, 3): 71, (-1, 3): 49}
+LINE20 = {**F177, (1, 3): 70}
+BOUNDS = {**LINE20, (1, 1): 52, (1, 2): 53}
+
+
+def first_restrictions():
+    rows = model['restrictions']()
+    extra, ends, acc = model['extra'], model['ends'], model['acc']
+    extra(rows, 'filtration 37 split rank at least one', -1, (-1, ['a37']))
+    extra(rows, 'remaining direction at 17', 0, ends(17), (-1, ['y17']))
+    extra(rows, 'coextension at 18 and 20', 5, ends(18) + ends(20),
+          (-1, ['y20', 'z12', 'I13', 'I17'] + acc('i', 15, 20)))
+    return rows
+
+
+def comparison_restrictions():
+    rows = first_restrictions()
+    extra, acc = model['extra'], model['acc']
+    # Three separate rank losses from the same coefficient.
+    for key in ('z14', 'z15', 'i19'):
+        extra(rows, 'p2099 forces ' + key, -1, (-1, [key]))
+    # The two new Y boundaries do not erase any retained test. The
+    # earlier payments at 21 and 24 remain separate. Omit the auxiliary
+    # Moore allowance q17a from this count of ordinary losses.
+    tests = [f'y{s}' for s in (16, 17, 19, 20, 21, 22, 24, 25, 26, 29, 30)]
+    extra(rows, 'four separate Y boundaries through 30', -4,
+          tests, (-1, acc('z', 12, 28)))
+    # The known noncycle at Z16[16] is in the kernel of the split tests.
+    extra(rows, 'split tests through 17 with Z16 kernel', -5,
+          (-1, acc('a', 15, 17) + acc('I', 15, 17)))
+    return rows
+
+
+def filtration20_restrictions():
+    rows = comparison_restrictions()
+    model['extra'](rows, 'coextension through 20', 1, model['ends'](20),
+                   (-1, ['y20', 'i18', 'i19']))
+    return rows
+
+
+def degree177_restrictions():
+    rows = filtration20_restrictions()
+    for key in ('z17', 'i20'):
+        model['extra'](rows, 'degree 177 forces ' + key, -1, (-1, [key]))
+    return rows
+
+
+def line20_restrictions():
+    rows = degree177_restrictions()
+    model['extra'](rows, 'coextension with the line at 20', 0, model['ends'](20),
+                   (-1, ['y20', 'i18', 'i19']))
+    return rows
+
+
+def restrictions():
+    rows = line20_restrictions()
+    model['extra'](rows, 'compressed third differential at 18', -1, (-1, ['z18']))
+    return rows
+
+
+def generate_duals(rows, goals):
+    """Find candidate weights. The exact check below decides their validity."""
+    from scipy.optimize import linprog
+
+    names = sorted({k for _, terms in rows.values() for k in terms})
+    matrix = [[terms.get(k, 0) for k in names] for _, terms in rows.values()]
+    rhs = [c for c, _ in rows.values()]
+    duals = {}
+    for key, target in goals.items():
+        result = linprog([-target.get(k, 0) for k in names], matrix, rhs, method='highs')
+        if not result.success:
+            raise RuntimeError(result.message)
+        weights = [Fraction(-float(x)).limit_denominator(100000)
+                   for x in result.ineqlin.marginals]
+        den = lcm(*(x.denominator for x in weights))
+        coeff = {k: int(x * den) for k, x in zip(rows, weights, strict=True) if x}
+        numerator = sum(rows[k][0] * w for k, w in coeff.items())
+        duals[key] = dict(den=den, numerator=numerator, rows=coeff)
+    return duals
+
+
+def check(generate=False):
+    first = json.loads((DATA / 'duals_filtration17.json').read_text())
+    directions = {f'{u},3': model['objective'](u, 3) for u in (-1, 1)}
+    assert model['verify'](first_restrictions(), directions, first) == {'-1,3': 54, '1,3': 75}
+
+    rows = restrictions()
+    goals = {f'{u},{v}': model['objective'](u, v) for u, v in BOUNDS}
+    before = json.loads((DATA / 'duals_comparison.json').read_text())
+    assert model['verify'](comparison_restrictions(), goals, before) == {
+        '1,1': 54, '1,2': 55, '1,3': 72, '-1,3': 50,
+    }
+    def verify_caps(rows, duals, expected):
+        v = model['verify'](rows, goals, duals)
+        caps = {(u, w): v[f'{u},{w}'] + u for (u, w) in expected}
+        assert caps == expected, caps
+
+    verify_caps(filtration20_restrictions(),
+                json.loads((DATA / 'duals_filtration20.json').read_text()), F20)
+    middle = DATA / 'duals_degree177.json'
+    if generate:
+        m = generate_duals(degree177_restrictions(), goals)
+        middle.write_text(json.dumps(m, indent=1) + '\n')
+    verify_caps(degree177_restrictions(), json.loads(middle.read_text()), F177)
+    verify_caps(line20_restrictions(), json.loads((DATA / 'duals_line20.json').read_text()),
+                LINE20)
+
+    path = DATA / 'duals.json'
+    duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
+    values = model['verify'](rows, goals, duals)
+    # The model counts a-1. Add the split high summand after flooring.
+    caps = {(u, v): values[f'{u},{v}'] + u for u, v in BOUNDS}
+    assert caps == BOUNDS, caps
+
+    with (DATA / 'baseline_754/allowed.csv').open(newline='') as f:
+        header, *previous = csv.reader(f)
+    def fits(a, b, limits):
+        return all(u*a + v*b <= cap for (u, v), cap in limits.items())
+
+    kept, dropped, early = [], [], []
+    for row in previous:
+        a, b = map(int, row[:2])
+        assert list(map(int, row[2:])) == [a+b, a+2*b, a+3*b]
+        if 3*b-a > 53 or a+3*b > 76:
+            early.append((a, b))
+        (kept if fits(a, b, caps) else dropped).append(row)
+    assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
+    assert (len(previous), len(kept), len(dropped)) == (754, 611, 143)
+    # Independently describe the complete projection, including its edges.
+    expected = [(a, b) for b in range(20) for a in range(4, 53)
+                if a + b <= 52 and a + 2*b <= 53 and a + 3*b <= 70 and 3*b - a <= 49]
+    assert [tuple(map(int, row[:2])) for row in kept] == expected
+
+    points = [tuple(map(int, row[:2])) for row in previous]
+    steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, BOUNDS]
+    sets = [{p for p in points if fits(*p, limits)} for limits in steps]
+    assert all(right < left for left, right in zip(sets, sets[1:]))
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611]
+    assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
+    assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
+    assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
+
+    if generate:
+        path.write_text(json.dumps(duals, indent=1) + '\n')
+    for name, pairs in [('allowed.csv', kept), ('excluded.csv', dropped)]:
+        output = ''.join(','.join(row) + '\n' for row in [header] + pairs)
+        if generate:
+            (DATA / name).write_text(output)
+        assert (DATA / name).read_text() == output, name
+    print('Exact bounds for u*a + v*b by (u,v)', caps)
+    print('Candidate pairs', len(previous), '->', len(previous)-len(early),
+          '->', ' -> '.join(str(len(s)) for s in sets))
+    print('Excluded', len(dropped))
+    print('At b = 19 the remaining a values are', [a for a, b in expected if b == 19])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--generate', action='store_true', help='write new duals and pair lists')
+    check(parser.parse_args().generate)

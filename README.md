@@ -1,12 +1,12 @@
 # $\pi_{200}(S^3)$ — Project Status
 
-**Updated 24 December 2026.** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
+**Updated 26 December 2026 (UTC).** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
 
 $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-The odd-primary parts are settled conditionally ($c=5$ at $p=3$, $d=2$ at $p=5$). The exact two-primary pair $(a,b)$ remains **open**, with **754 candidate pairs** left out of the original 948.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **611 candidate pairs**, down from 754 on December 23 and 948 at the start. The [filtration-17 comparison](math/13-prime2-filtration17.md) removes six. An [eleven-cell calculation](math/16-prime2-eleven-cells/detector.md) gives $p_{2099}=p_{2315}=p_{2424}=1$ via [two comparisons](math/15-prime2-comparison/), removing another 74. A [filtration-20 argument](math/17-prime2-filtration20.md) rules out four more. A [degree-177 calculation](math/20-prime2-degree177/) forces two more losses, removing 38 pairs. [Using the known incoming line](math/21-prime2-line20.md) removes another four. [Compressing sparse intervals](math/23-prime2-compression/) gives a third differential at filtration 18 and removes 17 more. See [all 143 exclusions](data/excluded.csv).
 
 ---
 
@@ -14,10 +14,16 @@ The odd-primary parts are settled conditionally ($c=5$ at $p=3$, $d=2$ at $p=5$)
 
 | Want to… | Open |
 |---|---|
-| See the **754** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **611** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
-| Jump to the latest cut ($787 \to 754$, Dec 23) | [`math/01-prime2-dec23-f37.md`](math/01-prime2-dec23-f37.md) |
+| See the latest 17 exclusions ($628 \to 611$) | [Compression theorem](math/23-prime2-compression/compression.md) · [Rank argument](math/23-prime2-compression/) · [Current certificates](data/duals.json) |
+| See the four exclusions ($632 \to 628$) | [Incoming line at 20](math/21-prime2-line20.md) · [Intermediate certificates](data/duals_line20.json) |
+| See the two new losses ($670 \to 632$) | [Five cells](math/18-prime2-five-cells/) · [Degree 116](math/19-prime2-degree116/) · [Degree 177](math/20-prime2-degree177/) |
+| See the earlier grade-20 exclusions ($674 \to 670$) | [Filtration 20](math/17-prime2-filtration20.md) · [Intermediate certificates](data/duals_filtration20.json) |
+| See how three losses reduce the list ($748 \to 674$) | [Comparison and bounds](math/15-prime2-comparison/) · [Stable detector](math/16-prime2-eleven-cells/detector.md) · [Integer checker](data/bounds_current.py) |
+| Read the filtration-17 argument ($754 \to 748$) | [Filtration 17](math/13-prime2-filtration17.md) · [Intermediate certificates](data/duals_filtration17.json) |
+| See the filtration-37 split ($787 \to 754$, Dec 23) | [`math/01-prime2-dec23-f37.md`](math/01-prime2-dec23-f37.md) · [December 23 tables](data/baseline_754/) |
 | See what was removed Dec 20 ($948 \to 787$) | [`math/02-prime2-dec20-summary.md`](math/02-prime2-dec20-summary.md) |
 | See the structural reduction ($B$, $Q_{41}$, $c_{41}$) | [`math/03-structural-adams/03-application.md`](math/03-structural-adams/03-application.md) |
 | See the prime-3 ($c=5$) and prime-5 ($d=2$) proofs | [`math/05-prime3-c5-proof.md`](math/05-prime3-c5-proof.md) · [`math/06-prime5-and-odd-primary.md`](math/06-prime5-and-odd-primary.md) |
@@ -28,17 +34,17 @@ The odd-primary parts are settled conditionally ($c=5$ at $p=3$, $d=2$ at $p=5$)
 
 Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$, $G = a+b$, and $L = a+2b$. (James's exponent theorem gives $4X=0$ unconditionally; see [`math/04-general-lemmas.md`](math/04-general-lemmas.md).)
 
-| Quantity | Dec 15 | Dec 20 | **Current (Dec 23)** |
-|---|---:|---:|---:|
-| $a$ | 3–61 | 3–57 | **4–57** |
-| $b$ | 0–25 | 0–22 | **0–21** |
-| $G = a+b$ | 3–61 | 3–57 | **4–57** |
-| $L = a+2b$ | 3–64 | 3–59 | **4–59** |
-| $a+3b$ | ≤ 87 | ≤ 78 | **≤ 77** |
-| $3b-a$ | ≤ 68 | ≤ 57 | **≤ 54** |
-| Candidate pairs | 948 | 787 | **754** |
+| Quantity | Dec 15 | Dec 20 | Dec 23 | **Current (Dec 26)** |
+|---|---:|---:|---:|---:|
+| $a$ | 3–61 | 3–57 | 4–57 | **4–52** |
+| $b$ | 0–25 | 0–22 | 0–21 | **0–19** |
+| $G = a+b$ | 3–61 | 3–57 | 4–57 | **4–52** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **4–53** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 70** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 49** |
+| Candidate pairs | 948 | 787 | 754 | **611** |
 
-- At $b = 21$, only $a \in \{9,10,11,12,13,14\}$ remain.
+- At $b = 19$, the remaining $a$ values are $8,9,10,11,12,13$.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -47,17 +53,22 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute $Q_{41} = \mathrm{im}(\pi_{200} P_{<41} \to \pi_{200} P_{<38})$** and bound the outgoing tail loss $c_{41}$ (differentials out of stem 200, source ≤ 37, target ≥ 41 in stem 199) via Theorem 3 ([`math/03-structural-adams/03-application.md`](math/03-structural-adams/03-application.md)).
-3. **Top single-step levers** (see [`data/sensitivity.csv`](data/sensitivity.csv), 787 baseline):
-   - Proving **$b \ge 1$** cuts ~54 pairs.
-   - Bounding **short doubling** (hidden 2-extensions, jump ≤ 3) cuts up to ~99 pairs.
-   - At **`s = 34`**, `pν(U(200,34)[mask 6])` lands on `#14824 (195,33)` (`l = 9979`, not `9000`); proving incoming `d_2..d_21` into `#14824` vanish immediately cuts **`754 → 745`** (−9), or **`723`** (−31) with outgoing differentials decided.
-   - Deciding `p2330`, `p2378`, or `p2099` requires extending the resolution past stem 204 or a geometric argument ([`math/04-general-lemmas.md`](math/04-general-lemmas.md)).
+3. **Investigate further reductions.**
+   - Proving **$b \ge 1$** would exclude all 49 pairs with $b=0$, leaving **562**.
+   - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
+   - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The incoming differentials and the outgoing differential on mask 6 remain open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
+   - [Filtration 30](math/22-prime2-filtration30/) gives $p_{2378}=0$. Deciding $p_{2330}$ may require extending the resolution past stem 204 or a geometric argument ([`math/04-general-lemmas.md`](math/04-general-lemmas.md)).
 
 ---
 
 ## Verify locally
 
+The [current checker](data/bounds_current.py) uses integer arithmetic to verify the 18 intermediate certificates, four current certificates and both CSV files against the [754-pair snapshot](data/baseline_754/).
+
 ```bash
+python3 -B data/bounds_current.py         # 754 -> 748 -> 674 -> 670 -> 632 -> 628 -> 611
+
+# Historical checks
 python3 -B data/replay_dec23/replay.py    # Exact check: chart, eta product, 7 duals, 787 -> 754
 python3 -B data/baseline_787/bounds.py   # Exact check: 161 Dec 20 integer certificates
 ```
