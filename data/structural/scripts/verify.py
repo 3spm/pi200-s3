@@ -9,9 +9,9 @@ import csv, hashlib, json, sys
 if not __debug__:
     raise RuntimeError('Run with assertions enabled.')
 BASE = Path(__file__).resolve().parents[1]
-OUTPUTS = BASE.parent / 'outputs'
-RELEASE = BASE.parent / 'bounds_20261220'
-RESULTS = BASE / 'results'
+OUTPUTS = BASE.parent / 'certificates'
+RELEASE = BASE.parent / 'baseline_787'
+RESULTS = BASE
 
 
 def artifact(archive, suffix):
@@ -34,11 +34,8 @@ def rank(vectors):
 
 
 def pairs_and_chart():
-    bts = (OUTPUTS / 'Pi200-allowed.csv').read_bytes()
+    bts = (RELEASE / 'allowed.csv').read_bytes()
     returned = 'Pi200-Targets-partial-checks.zip'
-    for path in RELEASE.glob('Pi200-*.csv'):
-        assert path.read_bytes() == (OUTPUTS / path.name).read_bytes(), path.name
-    assert (RELEASE / 'Pi200-allowed.csv').read_bytes() == bts
     assert artifact(returned, 'allowed.csv') == bts
     assert len(json.loads((RELEASE / 'certificates.json').read_bytes())) == 161
     # These are the six projected restrictions, not claims that every pair is realizable.

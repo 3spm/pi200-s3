@@ -11,7 +11,7 @@ Here and below we use the project's BK tower identification, primary basis and s
 Use the cover $C$ killing homotopy below degree 120 and the fibers $P^s$ from the limit to the stage preceding filtration $s$, as in *pairing.md*. Set
 $$
  F^s=\tau_{\le236}\Sigma^\infty C P^s,\qquad
- K_s=\operatorname{cofib}(F^{s+1}\longrightarrow F^s).
+ K_s=\mathrm{cofib}(F^{s+1}\longrightarrow F^s).
 $$
 Through degree 236 the comparison to the covered GEM layer is an isomorphism above 120 and an injection at 120. Indeed Freudenthal gives the comparison with spaces through 237, and the natural nullhomotopies of the composites into the relative stages give the maps on cofibers. Apply the long exact sequences. This applies also to relative intervals. Projecting at degree 120 onto the image identifies $\tau_{\le236} K_s$ with a product of shifted copies of $H$. In the interior the comparisons preserve the connecting maps of successive intervals.
 
@@ -80,9 +80,9 @@ On the right sum over all three-arrow paths spanning the four grades. Exactly on
 
 ## Spherical evaluation
 
-For an ordinary second cycle $x$ in $U(n,s)$ put $V_0$ for the scalar part of $V$ and $h_0$ for the $Sq^1$ coefficient of $\delta$. Take the integer sums of binary entries in each component of $V_0 x$, and write $\operatorname{carry}(V_0 x)$ for the bits of weight two of those sums. Then in the target modulo second boundaries,
+For an ordinary second cycle $x$ in $U(n,s)$ put $V_0$ for the scalar part of $V$ and $h_0$ for the $Sq^1$ coefficient of $\delta$. Take the integer sums of binary entries in each component of $V_0 x$, and write $\mathrm{carry}(V_0 x)$ for the bits of weight two of those sums. Then in the target modulo second boundaries,
 $$
-                   d_3 x=W_0 x+h_0\operatorname{carry}(V_0 x).               \tag{2}
+                   d_3 x=W_0 x+h_0\mathrm{carry}(V_0 x).               \tag{2}
 $$
 The coefficients at $W_0$ are the entries into stem $n-1$. Primary paths never lower the stem, so they are defined.
 
@@ -93,7 +93,7 @@ $$
     \begin{pmatrix} h_0 Sq^1\\ V_0\end{pmatrix},\qquad
     \begin{pmatrix} V'_0 & h_0 Sq^1\end{pmatrix},
 $$
-with indices determined by the factors. Use any output test $\lambda$ killing the scalar second boundaries. The two-null formula compares the null from the pair track with the null obtained by applying the second arrow to a first lift. Apply the signed comparison rules for a cochain in *corrections.md*, §§1–2, with the sphere as the finite source. The loop term is $\lambda W_0 x$. For clarity the section term can be evaluated directly. Insert the binary column $x$ before the pair, using right-linearity of $u$, and fold outputs by the binary row $\lambda$ using additivity. The left factor through the first group now has reduction $\lambda V'_0=0$, so this part contributes zero. Indeed a left factor $z$ of reduction zero contributes nothing, by pasting $u(z)$ along the first null and using $u(z)a=u(za)$. The right factor through the second group is the even integer column $V_0 x$ modulo four. For a right factor $z$ of reduction zero one may use $u(z)$ as its null, giving exactly the correction $\mathcal A(b,z)$ for the left factor $b$. Here $\mathcal A(\sigma(Sq^1),2)=1$ by the signed action on the lift of 2. The result is $\lambda h_0\operatorname{carry}(V_0 x)$, proving (2). These computations use the stable matrix model before evaluating on the sphere. No model of tracks out of the sphere is presupposed.
+with indices determined by the factors. Use any output test $\lambda$ killing the scalar second boundaries. The two-null formula compares the null from the pair track with the null obtained by applying the second arrow to a first lift. Apply the signed comparison rules for a cochain in *corrections.md*, §§1–2, with the sphere as the finite source. The loop term is $\lambda W_0 x$. For clarity the section term can be evaluated directly. Insert the binary column $x$ before the pair, using right-linearity of $u$, and fold outputs by the binary row $\lambda$ using additivity. The left factor through the first group now has reduction $\lambda V'_0=0$, so this part contributes zero. Indeed a left factor $z$ of reduction zero contributes nothing, by pasting $u(z)$ along the first null and using $u(z)a=u(za)$. The right factor through the second group is the even integer column $V_0 x$ modulo four. For a right factor $z$ of reduction zero one may use $u(z)$ as its null, giving exactly the correction $\mathcal A(b,z)$ for the left factor $b$. Here $\mathcal A(\sigma(Sq^1),2)=1$ by the signed action on the lift of 2. The result is $\lambda h_0\mathrm{carry}(V_0 x)$, proving (2). These computations use the stable matrix model before evaluating on the sphere. No model of tracks out of the sphere is presupposed.
 
 ## Certificate for the larger degree range
 

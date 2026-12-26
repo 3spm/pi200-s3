@@ -8,7 +8,7 @@ Use the [degree-73 EHP comparison](ehp.md) and the finite-source signed secondar
 
 The desired endpoint is
 $$
- d_3 U(136,12)[5]=U(135,15)[8]\pmod{\operatorname{im}d_2}.
+ d_3 U(136,12)[5]=U(135,15)[8]\pmod{\mathrm{im}d_2}.
 $$
 
 ## Two-cell extension

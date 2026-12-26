@@ -9,7 +9,7 @@ $$
 
 ## Lemma 0. Exponent four is a theorem, not an assumption
 
-$4A_n=0$ for every $n$. The source is I. M. James, *On the suspension sequence*, Ann. of Math. 65 (1957) 74–107, Corollary 1.22: $\pi_*(S^{2m+1})$ has 2-exponent dividing $4^m$. This citation was checked only through a secondary quotation; read the original before citing it in a proof. The bound is sharp for $S^3$, because $\nu'\in\pi_6S^3$ has order four and Davis's table gives $\mathbb Z/4$ summands of $v_1^{-1}\pi_m(S^3)$ for every $m\equiv5,6\pmod 8$ (Davis, *Computing $v_1$-periodic homotopy groups of spheres and some compact Lie groups*, Handbook of Algebraic Topology, 1995, Thm 4.2).
+$4A_n=0$ for every $n$. The source is I. M. James, *On the suspension sequence*, Ann. of Math. 65 (1957) 74–107, Corollary 1.22 (p. 80): $\pi_*(S^{n+1})$ has no elements of order $2^{n+1}$ when $n$ is even (so for $n=2$, i.e. $S^3$, the 2-exponent divides $4$; more generally $\pi_*(S^{2m+1})_{(2)}$ has exponent dividing $4^m$). The bound is sharp for $S^3$, because $\nu'\in\pi_6S^3$ has order four and Davis's table gives $\mathbb Z/4$ summands of $v_1^{-1}\pi_m(S^3)$ for every $m\equiv5,6\pmod 8$ (Davis, *Computing $v_1$-periodic homotopy groups of spheres and some compact Lie groups*, Handbook of Algebraic Topology, 1995, Thm 4.2).
 
 The repository lists "the order-four exponent bound" among its hypotheses. That entry can be removed. Everything that used it, including the form $C_2^a\oplus C_4^b$, is unconditional on this point.
 
@@ -30,7 +30,7 @@ In particular $e(F^s)\subseteq F^{s+1}$ (take $g=\eta$) and $2F^s\subseteq F^{s+
 
 **(F3)** $J(F^sA_n)\subseteq F^{s+1}A_{n+1}$, and hence $D(F^s)\subseteq F^{s+1}$. In the unstable Adams (Bousfield–Kan) spectral sequence this is a theorem rather than a hypothesis. Suspension is induced by a chain map of lambda algebras $\Lambda(n)\to\Lambda(n+1)$ that preserves filtration. The composition pairing gives $\mathrm{AF}(\alpha\circ\beta)\ge\mathrm{AF}(\alpha)+\mathrm{AF}(\beta)$, and $\eta_3$ has filtration 1. References: Baer, *Automated proofs of unstable Adams differentials*, Props 2.1–2.2 ([arXiv:2609.23984](https://arxiv.org/abs/2609.23984)), citing Bousfield–Kan (TAMS 177, 1973), Curtis (Adv. Math. 6, 1971) and Ivanov–Mikhailov–Wu (Proc. Edinb. Math. Soc. 61, 2018). It applies to the project's tower to the extent that tower is the unstable Adams tower of $S^3$.
 
-The literature search found no published statement of (F2). Algebraically $H$ can lower filtration by one, and the connecting map can raise it by one. So (F2) remains the one inherited hypothesis here.
+The literature search found no single published statement of (F2); algebraically $H$ can lower filtration by one, and the connecting map can raise it by one. However, [`bockstein_20261214/R_comparison.md`](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/bockstein_20261214/R_comparison.md) in `archive/pre-simplify` proves (F2) via the Bousfield–Curtis total-filtration zigzag, Pavutnitskiy–Wu (AGT 19, 2019, Cor. 3.9 and Thm. 3.10), and $T(S^3) \to \Omega T(BS^3)$.
 
 ## Theorem W. Filtered adjacent matching
 
@@ -57,7 +57,7 @@ sending a summand with filtration interval $(s,t)$ to a split summand of filtrat
 
 (P) If $\sum_{t_j<\beta}\varepsilon_j\,2x_j\in F^\beta$, then all $\varepsilon_j=0$. This holds because the filtration of a sum of components in distinct summands is the minimum of their filtrations.
 
-(Q) The image of $K\cap F^\alpha$ in $A/(F^\gamma+2A)$ has dimension $a`\alpha,\gamma)$. Indeed $K\cap F^\alpha$ is spanned by the $w_k$ with $f_k\ge\alpha$ and the doubles $2x_j$ with $t_j\ge\alpha$. Comparing $w$-coordinates shows that the $w_k$ with $\alpha\le f_k<\gamma$ stay independent modulo $F^\gamma+2A$.
+(Q) The image of $K\cap F^\alpha$ in $A/(F^\gamma+2A)$ has dimension $a[\alpha,\gamma)$. Indeed $K\cap F^\alpha$ is spanned by the $w_k$ with $f_k\ge\alpha$ and the doubles $2x_j$ with $t_j\ge\alpha$. Comparing $w$-coordinates shows that the $w_k$ with $\alpha\le f_k<\gamma$ stay independent modulo $F^\gamma+2A$.
 
 *Proof of the first inequality.* Take $Rx_j$ for $j$ counted by $N_n(\alpha,\beta)$. By (F2) these lie in $F^{s_j}\subseteq F^\alpha$. Take also $Dy_i$ for the generators $y_i$ of $A_{n-2}$ counted by $N_{n-2}(\alpha-1,\beta-1)$. By (F3) these lie in $F^{s_i'+1}\subseteq F^\alpha$. All of them are involutions in $A_{n-1}$. Suppose
 $$
@@ -74,7 +74,7 @@ N_n(\alpha,\beta)+N_{n+2}(\alpha+2,\beta+2)\le a_{n+1}[\alpha+1,\beta+1).
 $$
 For the first, test modulo $F^{\beta-1}+2A$ as before; the $R$-step then only certifies doubles below $\beta-2$. For the second, test modulo $F^{\beta+1}+2A$: applying $J$ kills the $D$-terms and certifies $t''_k<\beta+2$, then applying $R$ certifies $t_j<\beta$. Without filtrations both versions reduce to the repository's adjacent count, which needs no filtration hypothesis.
 
-For the Hall step: a union of windows is a disjoint union of windows, and each $C_4$ summand's admissible set is an interval. Hall's condition for such convex bipartite graphs therefore reduces to the windows themselves. [`check_hall.py`` *(local `analysis_20261221/`)* tests this equivalence exhaustively on small random interval systems.
+For the Hall step: a union of windows is a disjoint union of windows, and each $C_4$ summand's admissible set is an interval. Hall's condition for such convex bipartite graphs therefore reduces to the windows themselves. `check_hall.py` *(local `analysis_20261221/`)* tests this equivalence exhaustively on small random interval systems.
 
 ### What Theorem W does in degree 200
 

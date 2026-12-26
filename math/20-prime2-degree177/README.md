@@ -10,7 +10,7 @@ In particular $z_{17}\ge1$ and $i_{20}\ge1$. The resulting bounds remove 38 of t
 
 Suppose $Z\to W\to V$ is a cofibration split on graded mod-two cohomology, with primary connecting map $\delta$. If $x\in Z(n,s)$ is a second cycle and $\delta x=0$, then
 $$
-             \delta d_3 x\in\operatorname{im} D_V.
+             \delta d_3 x\in\mathrm{im} D_V.
 $$
 To see this directly, use the filtered connecting map on a representative through layer $s+2$. It is zero on single layers. On two layers it acts by the primary connecting map, modulo primary boundaries. The resulting class on $V$ starts at $s+1$. Since $\delta x=0$, remove the first symbol using a primary boundary from layer $s$ and lift off $s+1$. The remaining symbol at $s+2$ has first differential zero, because the obstruction to continuing is the connecting image of the obstruction of $x$ on layers $s+3,s+4$. That image starts at $s+4$ with symbol $\delta d_3x$ modulo first boundaries. Hence the second differential of the remaining symbol gives the claimed image. This is the interval argument of [the relative test](../prime2-dec20/grade26.md#1-a-general-test-on-three-consecutive-pages). No vanishing of the first differential on all of $Z$ is needed. In particular if $H D_V=0$, then $H\delta d_3x=0$ for every choice of representative, since $D\delta=\delta D$.
 
