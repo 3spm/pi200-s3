@@ -1,4 +1,4 @@
-"""New bounds relative to baseline_754. See the arguments in math/13 through math/27.
+"""New bounds relative to baseline_754. See the arguments in math/13 through math/29.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -23,7 +23,9 @@ COMPRESSED = {**LINE20, (1, 1): 52, (1, 2): 53}
 JUMP15 = {**COMPRESSED, (1, 1): 51}
 F24 = {(1, 1): 50, (1, 2): 52, (1, 3): 68, (-1, 3): 49}
 JUMP21 = {**F24, (1, 1): 49}
-BOUNDS = {**JUMP21, (1, 1): 48, (1, 2): 50}
+FIFTH = {**JUMP21, (1, 1): 48, (1, 2): 50}
+MASK9 = {(1, 1): 47, (1, 2): 49, (1, 3): 68, (-1, 3): 48}
+BOUNDS = {(1, 1): 46, (1, 2): 48, (1, 3): 66, (-1, 3): 48}
 
 
 def first_restrictions():
@@ -100,11 +102,23 @@ def jump21_restrictions():
     return rows
 
 
-def restrictions():
+def fifth_restrictions():
     rows = jump21_restrictions()
     for key, loss in [('z17', 2), ('z20', 1)]:
         model['extra'](rows, 'obstruction through five grades at ' + key[1:],
                        -loss, (-1, [key]))
+    return rows
+
+
+def mask9_restrictions():
+    rows = fifth_restrictions()
+    model['extra'](rows, 'two outgoing ranks at 20', -2, (-1, ['z20']))
+    return rows
+
+
+def restrictions():
+    rows = mask9_restrictions()
+    model['extra'](rows, 'fifth differential to 25', -1, (-1, ['i25']))
     return rows
 
 
@@ -163,6 +177,13 @@ def check(generate=False):
                 json.loads((DATA / 'duals_filtration24.json').read_text()), F24)
     verify_caps(jump21_restrictions(),
                 json.loads((DATA / 'duals_jump21.json').read_text()), JUMP21)
+    verify_caps(fifth_restrictions(),
+                json.loads((DATA / 'duals_fifth.json').read_text()), FIFTH)
+    path9 = DATA / 'duals_mask9.json'
+    if generate:
+        m = generate_duals(mask9_restrictions(), goals)
+        path9.write_text(json.dumps(m, indent=1) + '\n')
+    verify_caps(mask9_restrictions(), json.loads(path9.read_text()), MASK9)
     path = DATA / 'duals.json'
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
@@ -183,17 +204,18 @@ def check(generate=False):
             early.append((a, b))
         (kept if fits(a, b, caps) else dropped).append(row)
     assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
-    assert (len(previous), len(kept), len(dropped)) == (754, 551, 203)
+    assert (len(previous), len(kept), len(dropped)) == (754, 509, 245)
     # Independently describe the complete projection, including its edges.
-    expected = [(a, b) for b in range(20) for a in range(4, 49)
-                if a + b <= 48 and a + 2*b <= 50 and a + 3*b <= 68 and 3*b - a <= 49]
+    expected = [(a, b) for b in range(20) for a in range(4, 47)
+                if a + b <= 46 and a + 2*b <= 48 and a + 3*b <= 66 and 3*b - a <= 48]
     assert [tuple(map(int, row[:2])) for row in kept] == expected
 
     points = [tuple(map(int, row[:2])) for row in previous]
-    steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, JUMP21, BOUNDS]
+    steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, JUMP21,
+             FIFTH, MASK9, BOUNDS]
     sets = [{p for p in points if fits(*p, limits)} for limits in steps]
     assert all(right < left for left, right in zip(sets, sets[1:]))
-    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551]
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509]
     assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
     assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
     assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
@@ -207,6 +229,13 @@ def check(generate=False):
     fifth = {(49 - b, b) for b in range(3)} | {(17, 17)}
     fifth |= {(r - 2*b, b) for r in (51, 52) for b in range(3, 17)}
     assert sets[7] - sets[8] == fifth
+
+    mask9 = {(48 - b, b) for b in range(3)} | {(5, 18), (8, 19)}
+    mask9 |= {(50 - 2*b, b) for b in range(3, 19)}
+    assert sets[8] - sets[9] == mask9
+    into25 = {(47 - b, b) for b in range(3)} | {(10, 19), (11, 19)}
+    into25 |= {(49 - 2*b, b) for b in range(3, 19)}
+    assert sets[9] - sets[10] == into25
 
     if generate:
         path.write_text(json.dumps(duals, indent=1) + '\n')

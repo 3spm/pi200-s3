@@ -1,8 +1,8 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (27 entries)
+## Start here (29 entries)
 
-Under the project hypotheses, **551 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The new [obstructions through five grades](27-prime2-fifth/) remove 32. The [integer checker](../data/bounds_current.py) covers all ten steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
+Under the project hypotheses, **509 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. The [integer checker](../data/bounds_current.py) covers all twelve steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -33,6 +33,8 @@ Under the project hypotheses, **551 candidate pairs** remain. The [filtration-17
 | 25 | **[A fourth differential into filtration 24](25-prime2-filtration24/)** | $[33]d_4 U(201,20)[2]=1$, forcing $i_{24}\ge1$ | **$609 \to 586$** (−23) |
 | 26 | **[A double from 17 to 21](26-prime2-jump21/)** | $m_{17,21}+z_{17}+i_{19}+i_{20}+i_{21}\ge4$ | **$586 \to 583$** (−3) |
 | 27 | **[Obstructions through five grades](27-prime2-fifth/)** | $z_{17}\ge2$ and $z_{20}\ge1$ | **$583 \to 551$** (−32) |
+| 28 | **[Two independent losses from grade 20](28-prime2-mask9/)** | No nonzero vector in the plane spanned by masks 2 and 9 lifts through grade 25, forcing $z_{20}\ge2$ | **$551 \to 530$** (−21) |
+| 29 | **[A fifth differential into filtration 25](29-prime2-filtration25/)** | $U(201,20)[5]$ lifts through 24 and fails at 25, forcing $i_{25}\ge1$ | **$530 \to 509$** (−21) |
 
 ---
 

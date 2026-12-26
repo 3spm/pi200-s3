@@ -1,7 +1,7 @@
 {
  "1,1": {
   "den": 1,
-  "numerator": 47,
+  "numerator": 45,
   "rows": {
    "grade 12": 1,
    "grade 13": 1,
@@ -43,12 +43,13 @@
    "jump to 15 or outgoing at 13": 1,
    "fourth differential to 24": 1,
    "obstruction through five grades at 17": 1,
-   "obstruction through five grades at 20": 1
+   "two outgoing ranks at 20": 1,
+   "fifth differential to 25": 1
   }
  },
  "1,2": {
   "den": 1,
-  "numerator": 49,
+  "numerator": 47,
   "rows": {
    "grade 12": 1,
    "grade 13": 1,
@@ -88,12 +89,13 @@
    "compressed third differential at 18": 1,
    "fourth differential to 24": 1,
    "obstruction through five grades at 17": 1,
-   "obstruction through five grades at 20": 1
+   "two outgoing ranks at 20": 1,
+   "fifth differential to 25": 1
   }
  },
  "1,3": {
   "den": 1,
-  "numerator": 67,
+  "numerator": 65,
   "rows": {
    "grade 12": 1,
    "grade 13": 1,
@@ -101,9 +103,9 @@
    "grade 15": 1,
    "grade 16": 1,
    "grade 17": 1,
-   "grade 18": 1,
+   "grade 18": 2,
    "grade 19": 2,
-   "grade 20": 1,
+   "grade 20": 2,
    "grade 21": 2,
    "grade 22": 2,
    "grade 23": 2,
@@ -130,7 +132,6 @@
    "generator 26": 1,
    "generator 29": 1,
    "generator 30": 1,
-   "motion to 18": 1,
    "no doubles at 16": 1,
    "outgoing fourth differential at 24": 1,
    "third incoming rank at 26": 2,
@@ -138,16 +139,18 @@
    "two outgoing third differentials at 33": 2,
    "filtration 37 split rank at least one": 1,
    "remaining direction at 17": 1,
-   "p2099 forces i19": 1,
+   "p2099 forces i19": 2,
    "four separate Y boundaries through 30": 1,
-   "degree 177 forces i20": 1,
-   "coextension with the line at 20": 1,
-   "fourth differential to 24": 2
+   "degree 177 forces i20": 2,
+   "compressed third differential at 18": 1,
+   "fourth differential to 24": 2,
+   "two outgoing ranks at 20": 1,
+   "fifth differential to 25": 2
   }
  },
  "-1,3": {
   "den": 1,
-  "numerator": 50,
+  "numerator": 49,
   "rows": {
    "grade 13": 1,
    "grade 14": 1,
@@ -199,7 +202,7 @@
    "remaining direction at 17": 1,
    "four separate Y boundaries through 30": 1,
    "split tests through 17 with Z16 kernel": 2,
-   "obstruction through five grades at 20": 1
+   "two outgoing ranks at 20": 1
   }
  }
 }
