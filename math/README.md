@@ -1,8 +1,8 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (30 entries)
+## Start here (31 entries)
 
-Under the project hypotheses, **501 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [integer checker](../data/bounds_current.py) covers all thirteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
+Under the project hypotheses, **463 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [degree-73 comparison](31-prime2-degree73/) removes 38. The [integer checker](../data/bounds_current.py) covers all fourteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -36,6 +36,7 @@ Under the project hypotheses, **501 candidate pairs** remain. The [filtration-17
 | 28 | **[Two independent losses from grade 20](28-prime2-mask9/)** | No nonzero vector in the plane spanned by masks 2 and 9 lifts through grade 25, forcing $z_{20}\ge2$ | **$551 \to 530$** (−21) |
 | 29 | **[A fifth differential into filtration 25](29-prime2-filtration25/)** | $U(201,20)[5]$ lifts through 24 and fails at 25, forcing $i_{25}\ge1$ | **$530 \to 509$** (−21) |
 | 30 | **[Four incoming images](30-prime2-four-images.md)** | Four incoming dimensions are separate from all losses at sources through 17, giving $3b-a\le44$ | **$509 \to 501$** (−8) |
+| 31 | **[Two losses at filtration 16](31-prime2-degree73/)** | $p_{2330}=1$ gives $z_{16}\ge1$ and $i_{19}\ge2$ | **$501 \to 463$** (−38) |
 
 ---
 

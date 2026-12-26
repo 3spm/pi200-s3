@@ -1,6 +1,8 @@
 # All-$k$ $d_3 \circ d_3 = 0$ closure and filtration-34 reduction
 
-**Verified candidate count remains 754.** Neither result below proves an unconditional exclusion below 754. Both record exact, contradiction-free deductions and pin down the exact minimal blockers for the next cuts.
+> **Correction, December 26.** The [degree-73 proof](31-prime2-degree73/) gives $p_{1011}+p_{1012}=1$ under the project hypotheses. The [square at degree 183](31-prime2-degree73/square.md) permits this value. The counts below refer to the December 24 snapshot.
+
+**Historical candidate count of 754.** Neither result below proves an unconditional exclusion below 754. Both record exact, contradiction-free deductions and pin down the exact minimal blockers for the next cuts.
 
 ---
 
@@ -17,7 +19,7 @@ Composing the `jumpcones` $d_3$ matrices across all five models (ordinary, Moore
 | Relation | Location in `d3_joint_solution.json` |
 |---|---|
 | $p_{860} = 0$ | `(178, 18)` |
-| $p_{1011} = p_{1012}$ | `(183, 13)` |
+| Superseded by [$p_{1011}+p_{1012}=1$](31-prime2-degree73/) | `(183, 13)` |
 | $p_{1055} = 1$ | `(183, 18)` |
 | $p_{1130} = 0$ | `(184, 18)` |
 | $p_{1323} = p_{1324}$ | `(187, 17)` |

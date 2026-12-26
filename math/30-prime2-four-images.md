@@ -20,6 +20,6 @@ For any of these targets $t$, a hit from $j\le17$ occurs on page $t-j$, strictly
 
 ## Pair count
 
-The [integer combination](../data/duals.json) for $3b-(a-1)$ uses the inequality at $s=12$ with multiplier two. Four separate images in place of two improve the bound on $3b-a$ from 48 to 44. Combining it with $a+3b\le66$ gives $6b\le110$ and hence $b\le18$.
+The [integer combination](../data/duals_late.json) for $3b-(a-1)$ uses the inequality at $s=12$ with multiplier two. Four separate images in place of two improve the bound on $3b-a$ from 48 to 44. Combining it with $a+3b\le66$ gives $6b\le110$ and hence $b\le18$.
 
 Exactly eight pairs disappear from the preceding 509. They have $b=17$ and $a=4,5,6$, or $b=18$ and $6\le a\le9$, or $(a,b)=(9,19)$. This leaves 501 pairs, with $a=10,11,12$ at $b=18$.

@@ -1,4 +1,4 @@
-"""New bounds relative to baseline_754. See the arguments in math/13 through math/30.
+"""New bounds relative to baseline_754. See the arguments in math/13 through math/31.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -26,7 +26,8 @@ JUMP21 = {**F24, (1, 1): 49}
 FIFTH = {**JUMP21, (1, 1): 48, (1, 2): 50}
 MASK9 = {(1, 1): 47, (1, 2): 49, (1, 3): 68, (-1, 3): 48}
 INTO25 = {(1, 1): 46, (1, 2): 48, (1, 3): 66, (-1, 3): 48}
-BOUNDS = {**INTO25, (-1, 3): 44}
+FOUR_LATE = {**INTO25, (-1, 3): 44}
+BOUNDS = {(1, 1): 44, (1, 2): 46, (1, 3): 64, (-1, 3): 44}
 
 
 def first_restrictions():
@@ -123,12 +124,21 @@ def into25_restrictions():
     return rows
 
 
-def restrictions():
+def four_late_restrictions():
     rows = into25_restrictions()
     acc = model['acc']
     for s in range(12, 18):
         model['extra'](rows, f'four later images separate from {s} through 17', -4,
                        acc('I', s, 17), (-1, acc('i', s+2)))
+    return rows
+
+
+def restrictions():
+    rows = four_late_restrictions()
+    # z counts outgoing losses from stem 200. I and i account for the
+    # sources and targets of the same incoming differentials.
+    for key, loss in [('z16', 1), ('i19', 2), ('I16', 2)]:
+        model['extra'](rows, 'degree 73 forces ' + key, -loss, (-1, [key]))
     return rows
 
 
@@ -196,6 +206,8 @@ def check(generate=False):
     verify_caps(mask9_restrictions(), json.loads(path9.read_text()), MASK9)
     verify_caps(into25_restrictions(),
                 json.loads((DATA / 'duals_into25.json').read_text()), INTO25)
+    verify_caps(four_late_restrictions(),
+                json.loads((DATA / 'duals_late.json').read_text()), FOUR_LATE)
     path = DATA / 'duals.json'
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
@@ -216,18 +228,18 @@ def check(generate=False):
             early.append((a, b))
         (kept if fits(a, b, caps) else dropped).append(row)
     assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
-    assert (len(previous), len(kept), len(dropped)) == (754, 501, 253)
+    assert (len(previous), len(kept), len(dropped)) == (754, 463, 291)
     # Independently describe the complete projection, including its edges.
-    expected = [(a, b) for b in range(19) for a in range(4, 47)
-                if a + b <= 46 and a + 2*b <= 48 and a + 3*b <= 66 and 3*b - a <= 44]
+    expected = [(a, b) for b in range(19) for a in range(4, 45)
+                if a + b <= 44 and a + 2*b <= 46 and a + 3*b <= 64 and 3*b - a <= 44]
     assert [tuple(map(int, row[:2])) for row in kept] == expected
 
     points = [tuple(map(int, row[:2])) for row in previous]
     steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, JUMP21,
-             FIFTH, MASK9, INTO25, BOUNDS]
+             FIFTH, MASK9, INTO25, FOUR_LATE, BOUNDS]
     sets = [{p for p in points if fits(*p, limits)} for limits in steps]
     assert all(right < left for left, right in zip(sets, sets[1:]))
-    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509, 501]
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509, 501, 463]
     assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
     assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
     assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
@@ -251,6 +263,9 @@ def check(generate=False):
 
     late = {(a, 17) for a in range(4, 7)} | {(a, 18) for a in range(6, 10)} | {(9, 19)}
     assert sets[10] - sets[11] == late
+    degree73 = {(r-b, b) for r in (45, 46) for b in range(3)}
+    degree73 |= {(r-2*b, b) for r in (47, 48) for b in range(3, 19)}
+    assert sets[11] - sets[12] == degree73
 
     if generate:
         path.write_text(json.dumps(duals, indent=1) + '\n')
