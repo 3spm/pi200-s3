@@ -1,4 +1,4 @@
-"""New bounds relative to baseline_754. See the arguments in math/13 through math/29.
+"""New bounds relative to baseline_754. See the arguments in math/13 through math/30.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -25,7 +25,8 @@ F24 = {(1, 1): 50, (1, 2): 52, (1, 3): 68, (-1, 3): 49}
 JUMP21 = {**F24, (1, 1): 49}
 FIFTH = {**JUMP21, (1, 1): 48, (1, 2): 50}
 MASK9 = {(1, 1): 47, (1, 2): 49, (1, 3): 68, (-1, 3): 48}
-BOUNDS = {(1, 1): 46, (1, 2): 48, (1, 3): 66, (-1, 3): 48}
+INTO25 = {(1, 1): 46, (1, 2): 48, (1, 3): 66, (-1, 3): 48}
+BOUNDS = {**INTO25, (-1, 3): 44}
 
 
 def first_restrictions():
@@ -116,9 +117,18 @@ def mask9_restrictions():
     return rows
 
 
-def restrictions():
+def into25_restrictions():
     rows = mask9_restrictions()
     model['extra'](rows, 'fifth differential to 25', -1, (-1, ['i25']))
+    return rows
+
+
+def restrictions():
+    rows = into25_restrictions()
+    acc = model['acc']
+    for s in range(12, 18):
+        model['extra'](rows, f'four later images separate from {s} through 17', -4,
+                       acc('I', s, 17), (-1, acc('i', s+2)))
     return rows
 
 
@@ -184,6 +194,8 @@ def check(generate=False):
         m = generate_duals(mask9_restrictions(), goals)
         path9.write_text(json.dumps(m, indent=1) + '\n')
     verify_caps(mask9_restrictions(), json.loads(path9.read_text()), MASK9)
+    verify_caps(into25_restrictions(),
+                json.loads((DATA / 'duals_into25.json').read_text()), INTO25)
     path = DATA / 'duals.json'
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
@@ -204,18 +216,18 @@ def check(generate=False):
             early.append((a, b))
         (kept if fits(a, b, caps) else dropped).append(row)
     assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
-    assert (len(previous), len(kept), len(dropped)) == (754, 509, 245)
+    assert (len(previous), len(kept), len(dropped)) == (754, 501, 253)
     # Independently describe the complete projection, including its edges.
-    expected = [(a, b) for b in range(20) for a in range(4, 47)
-                if a + b <= 46 and a + 2*b <= 48 and a + 3*b <= 66 and 3*b - a <= 48]
+    expected = [(a, b) for b in range(19) for a in range(4, 47)
+                if a + b <= 46 and a + 2*b <= 48 and a + 3*b <= 66 and 3*b - a <= 44]
     assert [tuple(map(int, row[:2])) for row in kept] == expected
 
     points = [tuple(map(int, row[:2])) for row in previous]
     steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, JUMP21,
-             FIFTH, MASK9, BOUNDS]
+             FIFTH, MASK9, INTO25, BOUNDS]
     sets = [{p for p in points if fits(*p, limits)} for limits in steps]
     assert all(right < left for left, right in zip(sets, sets[1:]))
-    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509]
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509, 501]
     assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
     assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
     assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
@@ -237,6 +249,9 @@ def check(generate=False):
     into25 |= {(49 - 2*b, b) for b in range(3, 19)}
     assert sets[9] - sets[10] == into25
 
+    late = {(a, 17) for a in range(4, 7)} | {(a, 18) for a in range(6, 10)} | {(9, 19)}
+    assert sets[10] - sets[11] == late
+
     if generate:
         path.write_text(json.dumps(duals, indent=1) + '\n')
     for name, pairs in [('allowed.csv', kept), ('excluded.csv', dropped)]:
@@ -248,7 +263,7 @@ def check(generate=False):
     print('Candidate pairs', len(previous), '->', len(previous)-len(early),
           '->', ' -> '.join(str(len(s)) for s in sets))
     print('Excluded', len(dropped))
-    print('At b = 19 the remaining a values are', [a for a, b in expected if b == 19])
+    print('At b = 18 the remaining a values are', [a for a, b in expected if b == 18])
 
 
 if __name__ == '__main__':

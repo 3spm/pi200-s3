@@ -29,7 +29,7 @@ At $X_{25}$ there are three original coordinates and one outgoing third differen
 
 ## Pair count
 
-Adding $i_{25}\ge1$ to the [preceding inequalities](../28-prime2-mask9/) gives the [certified bounds](../../data/duals.json)
+Adding $i_{25}\ge1$ to the [preceding inequalities](../28-prime2-mask9/) gives the [certified bounds](../../data/duals_into25.json)
 $$
        a+b\le46,\qquad a+2b\le48,\qquad a+3b\le66,\qquad 3b-a\le48.
 $$
