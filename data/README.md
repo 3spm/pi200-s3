@@ -6,18 +6,19 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **611** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
-| `excluded.csv` | **143** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md) and 17 by [compression](../math/23-prime2-compression/) |
-| `duals.json` | Four exact dual certificates for $a+b\le52$, $a+2b\le53$, $a+3b\le70$ and $3b-a\le49$ |
+| `allowed.csv` | Current **609** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
+| `excluded.csv` | **145** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md), 17 by [compression](../math/23-prime2-compression/) and two by the [jump to 15](../math/24-prime2-jump15/) |
+| `duals.json` | Four exact dual certificates for $a+b\le51$, $a+2b\le53$, $a+3b\le70$ and $3b-a\le49$ |
 | `duals_comparison.json` | Four intermediate certificates at 674 pairs |
 | `duals_filtration20.json` | Four intermediate certificates at 670 pairs |
 | `duals_degree177.json` | Four intermediate certificates at 632 pairs |
+| `duals_compression.json` | Four intermediate certificates at 611 pairs |
 | `duals_line20.json` | Four intermediate certificates at 628 pairs |
 | `duals_filtration17.json` | Two intermediate certificates for $3b-a\le53$ and $a+3b\le76$ at 748 pairs |
 | `bounds_current.py` | Checks the new row combinations and the two current CSV files against the December 23 list |
 | `sensitivity.csv` | One-at-a-time threshold payoff matrix (computed against the 787 baseline) |
 
-The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $51,52,69,50$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le119$, so $b\le19$. At $b=19$ the remaining values of $a$ are $8,9,10,11,12,13$.
+The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $50,52,69,50$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le119$, so $b\le19$. At $b=19$ the remaining values of $a$ are $8,9,10,11,12,13$.
 
 Run `python3 -B data/bounds_current.py` to check the new arithmetic in standard Python. Use `--generate` with SciPy to find weights and write the two CSV files and `duals.json` after the integer check passes.
 

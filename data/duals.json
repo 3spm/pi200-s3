@@ -1,7 +1,7 @@
 {
  "1,1": {
   "den": 1,
-  "numerator": 51,
+  "numerator": 50,
   "rows": {
    "grade 12": 1,
    "grade 13": 1,
@@ -40,7 +40,8 @@
    "p2099 forces i19": 1,
    "degree 177 forces z17": 1,
    "degree 177 forces i20": 1,
-   "compressed third differential at 18": 1
+   "compressed third differential at 18": 1,
+   "jump to 15 or outgoing at 13": 1
   }
  },
  "1,2": {
@@ -148,7 +149,7 @@
    "grade 15": 1,
    "grade 16": 1,
    "grade 17": 1,
-   "grade 18": 2,
+   "grade 18": 1,
    "grade 19": 2,
    "grade 20": 2,
    "grade 21": 2,
@@ -169,7 +170,7 @@
    "grade 36": 2,
    "grade 37": 2,
    "split 12": 1,
-   "split 13": 2,
+   "split 13": 1,
    "split 14": 2,
    "first double": 2,
    "two step 13": 1,
@@ -182,9 +183,9 @@
    "generator 29": 1,
    "generator 30": 1,
    "zero at 12 through 14": 1,
-   "no incoming at 15": 1,
+   "protect through 16": 1,
+   "test at 18 cap 3": 1,
    "no doubles at 16": 1,
-   "no extra at 16": 1,
    "no extra at 17": 1,
    "outgoing fourth differential at 24": 1,
    "two outgoing third differentials at 33": 2,
@@ -192,8 +193,7 @@
    "filtration 37 split rank at least one": 3,
    "remaining direction at 17": 1,
    "four separate Y boundaries through 30": 1,
-   "split tests through 17 with Z16 kernel": 2,
-   "compressed third differential at 18": 1
+   "split tests through 17 with Z16 kernel": 2
   }
  }
 }
