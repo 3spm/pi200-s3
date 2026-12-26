@@ -7,7 +7,6 @@ from collections import defaultdict
 import io
 import json
 from pathlib import Path
-import subprocess
 import sys
 from zipfile import ZipFile
 
@@ -39,10 +38,7 @@ class Affine:
 
 
 def load_m24():
-    raw = subprocess.check_output(
-        ["git", "show", "archive/pre-simplify:bockstein_20261214/tail_inputs/baer/M24.json"],
-        cwd=ROOT,
-    )
+    raw = (RES / "baer" / "M24.json").read_bytes()
     sy = Affine()
     terms = {}
 

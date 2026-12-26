@@ -14,7 +14,7 @@ Run the replay script from the repository root:
 python3 -B math/32-prime2-dec26-cut37-lemmas/verify_cut37.py
 ```
 
-All inputs are read from `data/resolutions/` (`lin45.res`, `lin45.ids`, `q198.ids`, `cmp44w14.txt`, and `central/S0.js` inside `PI200_section217_certificate.zip`) plus `M24.json` via `git show archive/pre-simplify:bockstein_20261214/tail_inputs/baer/M24.json`.
+All inputs are read directly from `data/resolutions/` (`lin45.res`, `lin45.ids`, `q198.ids`, `cmp44w14.txt`, `baer/M24.json`, and `central/S0.js` inside `PI200_section217_certificate.zip`).
 
 ## Conventions and inherited inputs
 
