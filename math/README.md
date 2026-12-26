@@ -1,8 +1,8 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (22 entries)
+## Start here (27 entries)
 
-Under the project hypotheses, **583 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [integer checker](../data/bounds_current.py) covers all nine steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
+Under the project hypotheses, **551 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The new [obstructions through five grades](27-prime2-fifth/) remove 32. The [integer checker](../data/bounds_current.py) covers all ten steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -32,6 +32,7 @@ Under the project hypotheses, **583 candidate pairs** remain. The [filtration-17
 | 24 | **[A jump or loss at 13](24-prime2-jump15/)** | $p_{1155}=1$, forcing $m_{13,15}+z_{13}\ge1$ | **$611 \to 609$** (−2) |
 | 25 | **[A fourth differential into filtration 24](25-prime2-filtration24/)** | $[33]d_4 U(201,20)[2]=1$, forcing $i_{24}\ge1$ | **$609 \to 586$** (−23) |
 | 26 | **[A double from 17 to 21](26-prime2-jump21/)** | $m_{17,21}+z_{17}+i_{19}+i_{20}+i_{21}\ge4$ | **$586 \to 583$** (−3) |
+| 27 | **[Obstructions through five grades](27-prime2-fifth/)** | $z_{17}\ge2$ and $z_{20}\ge1$ | **$583 \to 551$** (−32) |
 
 ---
 
