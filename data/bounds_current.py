@@ -1,4 +1,4 @@
-"""New bounds relative to baseline_754. See the arguments in math/13 through math/24.
+"""New bounds relative to baseline_754. See the arguments in math/13 through math/26.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -20,7 +20,9 @@ F20 = {(1, 1): 55, (1, 2): 56, (1, 3): 72, (-1, 3): 49}
 F177 = {(1, 1): 53, (1, 2): 54, (1, 3): 71, (-1, 3): 49}
 LINE20 = {**F177, (1, 3): 70}
 COMPRESSED = {**LINE20, (1, 1): 52, (1, 2): 53}
-BOUNDS = {**COMPRESSED, (1, 1): 51}
+JUMP15 = {**COMPRESSED, (1, 1): 51}
+F24 = {(1, 1): 50, (1, 2): 52, (1, 3): 68, (-1, 3): 49}
+BOUNDS = {**F24, (1, 1): 49}
 
 
 def first_restrictions():
@@ -78,9 +80,22 @@ def compression_restrictions():
     return rows
 
 
-def restrictions():
+def jump15_restrictions():
     rows = compression_restrictions()
     model['extra'](rows, 'jump to 15 or outgoing at 13', -1, (-1, ['m13.15', 'z13']))
+    return rows
+
+
+def filtration24_restrictions():
+    rows = jump15_restrictions()
+    model['extra'](rows, 'fourth differential to 24', -1, (-1, ['i24']))
+    return rows
+
+
+def restrictions():
+    rows = filtration24_restrictions()
+    model['extra'](rows, 'jump to 21 or extra loss', -4,
+                   (-1, ['m17.21', 'z17', 'i19', 'i20', 'i21']))
     return rows
 
 
@@ -133,6 +148,10 @@ def check(generate=False):
 
     verify_caps(compression_restrictions(),
                 json.loads((DATA / 'duals_compression.json').read_text()), COMPRESSED)
+    verify_caps(jump15_restrictions(), json.loads((DATA / 'duals_jump15.json').read_text()),
+                JUMP15)
+    verify_caps(filtration24_restrictions(),
+                json.loads((DATA / 'duals_filtration24.json').read_text()), F24)
     path = DATA / 'duals.json'
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
@@ -153,22 +172,26 @@ def check(generate=False):
             early.append((a, b))
         (kept if fits(a, b, caps) else dropped).append(row)
     assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
-    assert (len(previous), len(kept), len(dropped)) == (754, 609, 145)
+    assert (len(previous), len(kept), len(dropped)) == (754, 583, 171)
     # Independently describe the complete projection, including its edges.
-    expected = [(a, b) for b in range(20) for a in range(4, 52)
-                if a + b <= 51 and a + 2*b <= 53 and a + 3*b <= 70 and 3*b - a <= 49]
+    expected = [(a, b) for b in range(20) for a in range(4, 50)
+                if a + b <= 49 and a + 2*b <= 52 and a + 3*b <= 68 and 3*b - a <= 49]
     assert [tuple(map(int, row[:2])) for row in kept] == expected
 
     points = [tuple(map(int, row[:2])) for row in previous]
-    steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, BOUNDS]
+    steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, BOUNDS]
     sets = [{p for p in points if fits(*p, limits)} for limits in steps]
     assert all(right < left for left, right in zip(sets, sets[1:]))
-    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609]
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583]
     assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
     assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
     assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
-
     assert sets[4] - sets[5] == {(52, 0), (51, 1)}
+
+    edge24 = {(51, 0), (50, 1)} | {(53 - 2*b, b) for b in range(2, 17)}
+    edge24 |= {(r - 3*b, b) for r in (69, 70) for b in range(17, 20)}
+    assert sets[5] - sets[6] == edge24
+    assert sets[6] - sets[7] == {(50, 0), (49, 1), (48, 2)}
 
     if generate:
         path.write_text(json.dumps(duals, indent=1) + '\n')

@@ -6,9 +6,11 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **609** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
-| `excluded.csv` | **145** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md), 17 by [compression](../math/23-prime2-compression/) and two by the [jump to 15](../math/24-prime2-jump15/) |
-| `duals.json` | Four exact dual certificates for $a+b\le51$, $a+2b\le53$, $a+3b\le70$ and $3b-a\le49$ |
+| `allowed.csv` | Current **583** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
+| `excluded.csv` | **171** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md), 17 by [compression](../math/23-prime2-compression/), two by the [jump to 15](../math/24-prime2-jump15/), 23 by the [fourth differential into 24](../math/25-prime2-filtration24/) and three by the [jump to 21](../math/26-prime2-jump21/) |
+| `duals.json` | Four exact dual certificates for $a+b\le49$, $a+2b\le52$, $a+3b\le68$ and $3b-a\le49$ |
+| `duals_filtration24.json` | Four intermediate certificates at 586 pairs |
+| `duals_jump15.json` | Four intermediate certificates at 609 pairs |
 | `duals_comparison.json` | Four intermediate certificates at 674 pairs |
 | `duals_filtration20.json` | Four intermediate certificates at 670 pairs |
 | `duals_degree177.json` | Four intermediate certificates at 632 pairs |
@@ -18,7 +20,7 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `bounds_current.py` | Checks the new row combinations and the two current CSV files against the December 23 list |
 | `sensitivity.csv` | One-at-a-time threshold payoff matrix (computed against the 787 baseline) |
 
-The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $50,52,69,50$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le119$, so $b\le19$. At $b=19$ the remaining values of $a$ are $8,9,10,11,12,13$.
+The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $48,51,67,50$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le117$, so $b\le19$. At $b=19$ the remaining values of $a$ are $8,9,10,11$.
 
 Run `python3 -B data/bounds_current.py` to check the new arithmetic in standard Python. Use `--generate` with SciPy to find weights and write the two CSV files and `duals.json` after the integer check passes.
 
