@@ -1,4 +1,4 @@
-"""New bounds relative to baseline_754. See the arguments in math/13 through math/31.
+"""Bounds from baseline_787 and the conditional baseline_754. See math/40-checkpoint.md.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -27,7 +27,14 @@ FIFTH = {**JUMP21, (1, 1): 48, (1, 2): 50}
 MASK9 = {(1, 1): 47, (1, 2): 49, (1, 3): 68, (-1, 3): 48}
 INTO25 = {(1, 1): 46, (1, 2): 48, (1, 3): 66, (-1, 3): 48}
 FOUR_LATE = {**INTO25, (-1, 3): 44}
-BOUNDS = {(1, 1): 44, (1, 2): 46, (1, 3): 64, (-1, 3): 44}
+DEGREE73 = {(1, 1): 44, (1, 2): 46, (1, 3): 64, (-1, 3): 44}
+SIX = {**DEGREE73, (1, 3): 62, (-1, 3): 42}
+SEVEN = {**DEGREE73, (1, 3): 61, (-1, 3): 41}
+GRADE13 = {(1, 1): 44, (1, 2): 45, (1, 3): 60, (-1, 3): 40}
+FIVE_LATE = {(1, 1): 43, (1, 2): 44, (1, 3): 58, (-1, 3): 38}
+CONDITIONAL = {**FIVE_LATE, (1, 3): 56}
+BOUNDS = {(1, 1): 43, (1, 2): 44, (1, 3): 57, (-1, 3): 41}
+DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
 def first_restrictions():
@@ -142,6 +149,51 @@ def restrictions():
     return rows
 
 
+def doubling_restrictions(through_21=True):
+    rows = restrictions()
+    # Keep a single definition of the joint comparison row in the chart replay.
+    replay = runpy.run_path(str(DOUBLING / 'replay.py'))
+    replay['add'](rows, model)
+    if through_21:
+        replay['add21'](rows, model)
+    return rows
+
+
+def grade13_restrictions():
+    rows = doubling_restrictions()
+    model['extra'](rows, 'fifth differential out of grade 13', -1, (-1, ['z13']))
+    # The seven tests only need the primary comparison at Y17.
+    # The new Y18 boundary cannot pay for a loss of that test (math/37).
+    cost, terms = rows['seven ranks on doubles']
+    rows['reserve the outgoing rank at 13'] = (cost - 1, terms.copy())
+    return rows
+
+
+def five_late_restrictions():
+    rows = grade13_restrictions()
+    model['extra'](rows, 'two fifth differentials to grade 25', -2, (-1, ['i25']))
+    # Five dimensions with sources above 17, including both fifth images.
+    acc = model['acc']
+    for s in range(12, 18):
+        model['extra'](rows, f'five later images separate from {s} through 17', -5,
+                       acc('I', s, 17), (-1, acc('i', s+2)))
+    return rows
+
+
+def nu_restrictions():
+    rows = five_late_restrictions()
+    # The third differential Z17[2] -> X20[8] is one of the I17 losses.
+    model['extra'](rows, 'third differential from 17', -1, (-1, ['I17']))
+    # The extension over the nu cone links the tests at 18 and 19.
+    # Earlier connecting classes are charged once across the two grades.
+    cost, old = rows['reserve the outgoing rank at 13']
+    new = {key: 1 for key in model['ends'](15) + model['ends'](18) + ['i18']}
+    new.update(I12=-1, I13=-1)
+    assert cost == -2 and old.keys().isdisjoint(new)
+    rows['extension over the nu cone'] = (cost + 2, old | new)
+    return rows
+
+
 def generate_duals(rows, goals):
     """Find candidate weights. The exact check below decides their validity."""
     from scipy.optimize import linprog
@@ -168,7 +220,7 @@ def check(generate=False):
     directions = {f'{u},3': model['objective'](u, 3) for u in (-1, 1)}
     assert model['verify'](first_restrictions(), directions, first) == {'-1,3': 54, '1,3': 75}
 
-    rows = restrictions()
+    rows = nu_restrictions()
     goals = {f'{u},{v}': model['objective'](u, v) for u, v in BOUNDS}
     before = json.loads((DATA / 'duals_comparison.json').read_text())
     assert model['verify'](comparison_restrictions(), goals, before) == {
@@ -208,12 +260,25 @@ def check(generate=False):
                 json.loads((DATA / 'duals_into25.json').read_text()), INTO25)
     verify_caps(four_late_restrictions(),
                 json.loads((DATA / 'duals_late.json').read_text()), FOUR_LATE)
-    path = DATA / 'duals.json'
+    verify_caps(restrictions(),
+                json.loads((DATA / 'duals_degree73.json').read_text()), DEGREE73)
+    def check_doubling(rowset, name, expected):
+        duals = json.loads((DOUBLING / name).read_text())
+        v = model['verify'](rowset, directions, duals)
+        assert {**DEGREE73, (1, 3): v['1,3']+1, (-1, 3): v['-1,3']-1} == expected
+
+    check_doubling(doubling_restrictions(False), 'duals.json', SIX)
+    check_doubling(doubling_restrictions(), 'duals21.json', SEVEN)
+    verify_caps(grade13_restrictions(),
+                json.loads((DATA / 'duals_grade13.json').read_text()), GRADE13)
+    verify_caps(five_late_restrictions(),
+                json.loads((DATA / 'duals_five_late.json').read_text()), FIVE_LATE)
+    path = DATA / 'duals_nu.json'
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
     # The model counts a-1. Add the split high summand after flooring.
     caps = {(u, v): values[f'{u},{v}'] + u for u, v in BOUNDS}
-    assert caps == BOUNDS, caps
+    assert caps == CONDITIONAL, caps
 
     with (DATA / 'baseline_754/allowed.csv').open(newline='') as f:
         header, *previous = csv.reader(f)
@@ -228,18 +293,18 @@ def check(generate=False):
             early.append((a, b))
         (kept if fits(a, b, caps) else dropped).append(row)
     assert sorted(early) == [(6, 20), (9, 21), (14, 21), (17, 20), (20, 19), (23, 18)]
-    assert (len(previous), len(kept), len(dropped)) == (754, 463, 291)
+    assert (len(previous), len(kept), len(dropped)) == (754, 406, 348)
     # Independently describe the complete projection, including its edges.
-    expected = [(a, b) for b in range(19) for a in range(4, 45)
-                if a + b <= 44 and a + 2*b <= 46 and a + 3*b <= 64 and 3*b - a <= 44]
+    expected = [(a, b) for b in range(16) for a in range(4, 44)
+                if a + b <= 43 and a + 2*b <= 44 and a + 3*b <= 56 and 3*b - a <= 38]
     assert [tuple(map(int, row[:2])) for row in kept] == expected
 
     points = [tuple(map(int, row[:2])) for row in previous]
     steps = [{**F20, (1, 3): 73}, F20, F177, LINE20, COMPRESSED, JUMP15, F24, JUMP21,
-             FIFTH, MASK9, INTO25, FOUR_LATE, BOUNDS]
+             FIFTH, MASK9, INTO25, FOUR_LATE, DEGREE73, SIX, SEVEN, GRADE13, FIVE_LATE, CONDITIONAL]
     sets = [{p for p in points if fits(*p, limits)} for limits in steps]
     assert all(right < left for left, right in zip(sets, sets[1:]))
-    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509, 501, 463]
+    assert list(map(len, sets)) == [674, 670, 632, 628, 611, 609, 586, 583, 551, 530, 509, 501, 463, 457, 453, 435, 412, 406]
     assert sets[0] - sets[1] == {(22, 17), (19, 18), (16, 19), (13, 20)}
     assert sets[2] - sets[3] == {(20, 17), (17, 18), (14, 19), (11, 20)}
     assert sets[3] - sets[4] == {(53, 0)} | {(54 - 2*b, b) for b in range(1, 17)}
@@ -266,19 +331,83 @@ def check(generate=False):
     degree73 = {(r-b, b) for r in (45, 46) for b in range(3)}
     degree73 |= {(r-2*b, b) for r in (47, 48) for b in range(3, 19)}
     assert sets[11] - sets[12] == degree73
+    assert sets[12] - sets[13] == {(4, 16), (5, 16), (7, 17), (8, 17), (12, 17), (10, 18)}
+
+    assert sets[13] - sets[14] == {(6, 16), (14, 16), (9, 17), (11, 17)}
+
+    edge13 = {(46-2*b, b) for b in range(2, 16)}
+    assert sets[14] - sets[15] == edge13 | {(4, 15), (7, 16), (13, 16), (10, 17)}
+
+    fifth25 = {(44, 0)} | {(45-2*b, b) for b in range(1, 15)}
+    fifth25 |= {(a, 15) for a in (5, 6, 14, 15)} | {(a, 16) for a in (8, 9, 11, 12)}
+    assert sets[15] - sets[16] == fifth25
+    assert sets[16] - sets[17] == {(18, 13), (15, 14), (16, 14), (12, 15), (13, 15), (10, 16)}
 
     if generate:
         path.write_text(json.dumps(duals, indent=1) + '\n')
-    for name, pairs in [('allowed.csv', kept), ('excluded.csv', dropped)]:
+    def check_csv(name, pairs):
         output = ''.join(','.join(row) + '\n' for row in [header] + pairs)
         if generate:
             (DATA / name).write_text(output)
         assert (DATA / name).read_text() == output, name
-    print('Exact bounds for u*a + v*b by (u,v)', caps)
-    print('Candidate pairs', len(previous), '->', len(previous)-len(early),
+
+    check_csv('conditional_406.csv', kept)
+    print('With the extra split at 37', len(previous), '->', len(previous)-len(early),
           '->', ' -> '.join(str(len(s)) for s in sets))
-    print('Excluded', len(dropped))
-    print('At b = 18 the remaining a values are', [a for a, b in expected if b == 18])
+
+    # Start again before the December 23 split. Neither the proposed
+    # survival nor the possible incoming fourth differential is imposed.
+    with (DATA / 'baseline_787/allowed.csv').open(newline='') as f:
+        old_header, *baseline = csv.reader(f)
+    assert old_header == header and len(baseline) == 787
+    original = set()
+    for row in baseline:
+        a, b = map(int, row[:2])
+        assert list(map(int, row[2:])) == [a+b, a+2*b, a+3*b]
+        original.add((a, b))
+    assert len(original) == len(baseline) and set(points) <= original
+
+    stages = [
+        ('degree73', restrictions(), (44, 46, 64, 47), 486),
+        ('six', doubling_restrictions(False), (44, 46, 63, 45), 481),
+        ('seven', doubling_restrictions(), (44, 46, 62, 44), 477),
+        ('grade13', grade13_restrictions(), (44, 45, 61, 43), 459),
+        ('five_late', five_late_restrictions(), (43, 44, 59, 41), 435),
+        ('nu', nu_restrictions(), tuple(BOUNDS.values()), 430),
+    ]
+    history = DATA / 'duals_without_split.json'
+    current = DATA / 'duals.json'
+    proofs = {} if generate else json.loads(history.read_text())
+    if not generate:
+        proofs['nu'] = json.loads(current.read_text())
+    remaining = original
+    counts = [len(original)]
+    for name, system, limits, count in stages:
+        assert system.pop('filtration 37 split rank at least one') == (-1, {'a37': -1})
+        bounds = dict(zip(BOUNDS, limits, strict=True))
+        if generate:
+            proofs[name] = generate_duals(system, goals)
+        verify_caps(system, proofs[name], bounds)
+        selected = {p for p in original if fits(*p, bounds)}
+        assert selected < remaining and len(selected) == count
+        counts.append(count)
+        remaining = selected
+    assert set(proofs) == {name for name, *_ in stages}
+    assert remaining == {(a, b) for b in range(17) for a in range(3, 44)
+                         if a+b <= 43 and a+2*b <= 44 and a+3*b <= 57 and 3*b-a <= 41}
+    assert sets[-1] < remaining and len(remaining - sets[-1]) == 24
+    if generate:
+        current.write_text(json.dumps(proofs.pop('nu'), indent=1) + '\n')
+        history.write_text(json.dumps(proofs, indent=1) + '\n')
+    allowed, excluded = [], []
+    for row in baseline:
+        (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
+    assert len(allowed) == 430 and len(excluded) == 357
+    check_csv('allowed.csv', allowed)
+    check_csv('excluded.csv', excluded)
+    print('Without the extra split at 37', ' -> '.join(map(str, counts)))
+    print('Current bounds for u*a + v*b by (u,v)', BOUNDS)
+    print('At b = 16 the remaining a values are', sorted(a for a, b in remaining if b == 16))
 
 
 if __name__ == '__main__':

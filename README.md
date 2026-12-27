@@ -1,12 +1,14 @@
 # $\pi_{200}(S^3)$ — Project Status
 
-**Updated 26 December 2026 (UTC).** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
+**Updated 27 December 2026 (UTC).** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
 
 $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **463 candidate pairs**, down from 754 on December 23 and 948 at the start. The [degree-73 comparison](math/31-prime2-degree73/) gives $p_{2330}=1$ and removes 38 pairs from the previous 501. The [proof index](math/README.md) records each step behind [all 291 exclusions](data/excluded.csv).
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **430 candidate pairs**. Using the same assumptions throughout, the [tests on doubles](math/34-doubling/), [grade-13 obstruction](math/33-secondary/), [two fifth images at grade 25](math/35-comparisons/) and [extension over the $\nu$ cone](math/39-nu/) reduce 486 pairs to 430.
+
+The **406** count additionally assumes the [filtration-37 split](math/01-prime2-dec23-f37.md). The incoming differential question for that class remains open. [Compare the two calculations](math/40-checkpoint.md) and the 24 pairs they differ on.
 
 ---
 
@@ -14,10 +16,21 @@ Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact 
 
 | Want to… | Open |
 |---|---|
-| See the **463** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **430** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
-| See the latest 38 exclusions ($501 \to 463$) | [Two losses at filtration 16](math/31-prime2-degree73/) · [Current certificates](data/duals.json) |
+| Compare the two counts | [Current proof and assumptions](math/40-checkpoint.md) · [Conditional 406 pairs](data/conditional_406.csv) |
+
+### History assuming the additional filtration-37 split
+
+| Step | Evidence |
+|---|---|
+| See the six exclusions ($412 \to 406$) | [Testing doubles with the $\nu$ cone](math/39-nu/) · [Conditional certificates](data/duals_nu.json) |
+| See the 23 exclusions ($435 \to 412$) | [The second image at 25](math/35-comparisons/) · [Five late incoming dimensions](math/38-prime2-counts.md#five-late-incoming-dimensions) · [Intermediate certificates](data/duals_five_late.json) |
+| See the 18 exclusions ($453 \to 435$) | [The grade-13 obstruction](math/33-secondary/) · [Combining the tests](math/38-prime2-counts.md) · [Intermediate certificates](data/duals_grade13.json) |
+| See the four exclusions ($457 \to 453$) | [The test at 21](math/34-doubling/#adding-the-primary-test-in-filtration-21) · [Intermediate certificates](math/34-doubling/duals21.json) |
+| See the six exclusions ($463 \to 457$) | [Six tests for doubles](math/34-doubling/) · [Intermediate certificates](math/34-doubling/duals.json) |
+| See the 38 exclusions ($501 \to 463$) | [Two losses at filtration 16](math/31-prime2-degree73/) · [Intermediate certificates](data/duals_degree73.json) |
 | See the eight exclusions ($509 \to 501$) | [Four incoming images](math/30-prime2-four-images.md) · [Intermediate certificates](data/duals_late.json) |
 | See the 21 exclusions ($530 \to 509$) | [A fifth differential into filtration 25](math/29-prime2-filtration25/) · [Intermediate certificates](data/duals_into25.json) |
 | See the 21 exclusions ($551 \to 530$) | [Two independent losses at 20](math/28-prime2-mask9/) · [Intermediate certificates](data/duals_mask9.json) |
@@ -42,17 +55,17 @@ Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact 
 
 Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$, $G = a+b$, and $L = a+2b$. (James's exponent theorem gives $4X=0$ unconditionally; see [`math/04-general-lemmas.md`](math/04-general-lemmas.md).)
 
-| Quantity | Dec 15 | Dec 20 | Dec 23 | **Current (Dec 26)** |
+| Quantity | Dec 15 | Dec 20 | Dec 23 | **Current (Dec 27)** |
 |---|---:|---:|---:|---:|
-| $a$ | 3–61 | 3–57 | 4–57 | **4–44** |
-| $b$ | 0–25 | 0–22 | 0–21 | **0–18** |
-| $G = a+b$ | 3–61 | 3–57 | 4–57 | **4–44** |
-| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **4–46** |
-| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 64** |
-| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 44** |
-| Candidate pairs | 948 | 787 | 754 | **463** |
+| $a$ | 3–61 | 3–57 | 4–57 | **3–43** |
+| $b$ | 0–25 | 0–22 | 0–21 | **0–16** |
+| $G = a+b$ | 3–61 | 3–57 | 4–57 | **3–43** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **3–44** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 57** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 41** |
+| Candidate pairs | 948 | 787 | 754 | **430** |
 
-- At $b = 18$, only $a = 10$ remains.
+- At $b = 16$, the remaining values of $a$ are 7, 8 and 9.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -62,7 +75,7 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute $Q_{41} = \mathrm{im}(\pi_{200} P_{<41} \to \pi_{200} P_{<38})$** and bound the outgoing tail loss $c_{41}$ (differentials out of stem 200, source ≤ 37, target ≥ 41 in stem 199) via Theorem 3 ([`math/03-structural-adams/03-application.md`](math/03-structural-adams/03-application.md)).
 3. **Investigate further reductions.**
-   - Proving **$b \ge 1$** would exclude all 41 pairs with $b=0$, leaving **422**.
+   - Proving **$b \ge 1$** would exclude all 41 pairs with $b=0$, leaving **389**.
    - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
    - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The incoming differentials and the outgoing differential on mask 6 remain open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
 
@@ -70,10 +83,10 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 
 ## Verify locally
 
-The [current checker](data/bounds_current.py) uses integer arithmetic to verify the 50 intermediate certificates, four current certificates and both CSV files against the [754-pair snapshot](data/baseline_754/).
+The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/).
 
 ```bash
-python3 -B data/bounds_current.py         # 754 -> 748 -> 674 -> 670 -> 632 -> 628 -> 611 -> 609 -> 586 -> 583 -> 551 -> 530 -> 509 -> 501 -> 463
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430
 
 # Historical checks
 python3 -B data/replay_dec23/replay.py    # Exact check: chart, eta product, 7 duals, 787 -> 754

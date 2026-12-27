@@ -2,13 +2,30 @@
 
 All live numerical outputs, certificates, minimal resolution slices, and offline replay scripts needed to reproduce the current state of $\pi_{200}(S^3)$.
 
-## Current results (26 December 2026 UTC)
+## Current results (27 December 2026 UTC)
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **463** candidate $(a,b)$ pairs (`a,b,a+b,a+2b,a+3b`) |
-| `excluded.csv` | **291** pairs removed from the December 23 list, six by [filtration 17](../math/13-prime2-filtration17.md), 74 by [the comparison](../math/15-prime2-comparison/), four by [filtration 20](../math/17-prime2-filtration20.md), 38 by [degree 177](../math/20-prime2-degree177/), four by [the incoming line](../math/21-prime2-line20.md), 17 by [compression](../math/23-prime2-compression/), two by the [jump to 15](../math/24-prime2-jump15/), 23 by the [fourth differential into 24](../math/25-prime2-filtration24/), three by the [jump to 21](../math/26-prime2-jump21/), 32 by the [obstructions through five grades](../math/27-prime2-fifth/), 21 by the [second loss at 20](../math/28-prime2-mask9/), 21 by the [fifth differential into 25](../math/29-prime2-filtration25/), eight by separating [four incoming images](../math/30-prime2-four-images.md) and 38 by the [degree-73 comparison](../math/31-prime2-degree73/) |
-| `duals.json` | Four exact dual certificates for $a+b\le44$, $a+2b\le46$, $a+3b\le64$ and $3b-a\le44$ |
+| `allowed.csv` | Current **430** candidate $(a,b)$ pairs |
+| `excluded.csv` | **357** pairs removed from the December 20 list of 787 |
+| `duals.json` | Four integer certificates for the current bounds |
+| `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459 and 435 pairs |
+| `bounds_current.py` | Replays both counts and verifies all three pair lists |
+
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $a+b\le43$, $a+2b\le44$, $a+3b\le57$ and $3b-a\le41$. Thus $b\le16$. At $b=16$ the range is $7\le a\le9$. See the [comparison of assumptions](../math/40-checkpoint.md).
+
+Run `python3 -B data/bounds_current.py` for the integer verification in standard Python. The `--generate` option also uses SciPy to find weights and regenerate the lists.
+
+## Conditional calculation with an additional split in grade 37
+
+| File | Description |
+|---|---|
+| `conditional_406.csv` | The 406 pairs assuming the extra split |
+| `duals_nu.json` | Certificates at 406 pairs |
+| `duals_five_late.json` | Four intermediate certificates at 412 pairs |
+| `duals_grade13.json` | Four intermediate certificates at 435 pairs |
+| [Six](../math/34-doubling/duals.json) and [seven](../math/34-doubling/duals21.json) tests | Two intermediate certificates at each of 457 and 453 pairs |
+| `duals_degree73.json` | Four intermediate certificates at 463 pairs |
 | `duals_late.json` | Four intermediate certificates at 501 pairs |
 | `duals_into25.json` | Four intermediate certificates at 509 pairs |
 | `duals_mask9.json` | Four intermediate certificates at 530 pairs |
@@ -22,12 +39,7 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `duals_compression.json` | Four intermediate certificates at 611 pairs |
 | `duals_line20.json` | Four intermediate certificates at 628 pairs |
 | `duals_filtration17.json` | Two intermediate certificates for $3b-a\le53$ and $a+3b\le76$ at 748 pairs |
-| `bounds_current.py` | Checks the new row combinations and the two current CSV files against the December 23 list |
 | `sensitivity.csv` | One-at-a-time threshold payoff matrix (computed against the 787 baseline) |
-
-The model counts $a-1$ because one high order-two summand has already split off. The four nonnegative row combinations bound $(a-1)+b$, $(a-1)+2b$, $(a-1)+3b$ and $3b-(a-1)$ by $43,45,63,45$ respectively. Restoring the summand gives the four bounds above. The last two imply $6b\le108$, so $b\le18$. At $b=18$ only $a=10$ remains.
-
-Run `python3 -B data/bounds_current.py` to check the new arithmetic in standard Python. Use `--generate` with SciPy to find weights and write the two CSV files and `duals.json` after the integer check passes.
 
 ## Subdirectories
 

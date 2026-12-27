@@ -1,12 +1,16 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (32 entries)
+## Start here (40 entries)
 
-Under the project hypotheses, **463 candidate pairs** remain. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [degree-73 comparison](31-prime2-degree73/) removes 38. The [integer checker](../data/bounds_current.py) covers all fourteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
+The [current calculation](40-checkpoint.md) leaves **430 candidate pairs** under the project hypotheses, with the incoming question at grade 37 open. The last five tests reduce 486 to 430 on these assumptions.
+
+### Historical calculation with an extra split in grade 37
+
+The following counts through section 39 assume the additional split. They give **406 pairs**. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [degree-73 comparison](31-prime2-degree73/) removes 38. [Testing doubles at six grades](34-doubling/) removes another six, and the [test at 21](34-doubling/#adding-the-primary-test-in-filtration-21) removes four. [Reserving the loss at grade 13](38-prime2-counts.md) removes 18. The [second image at grade 25](35-comparisons/) removes 23. The [extension over the $\nu$ cone](39-nu/) removes six. The [integer checker](../data/bounds_current.py) covers all nineteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
-| 1 | **[`01-prime2-dec23-f37.md`](01-prime2-dec23-f37.md)** | Filtration-37 class survives and splits ($a_{37} \ge 1$, $a \ge 4$) | **$787 \to 754$** (−33) |
+| 1 | **[`01-prime2-dec23-f37.md`](01-prime2-dec23-f37.md)** | Assuming no incoming boundary at 15443, the filtration-37 class survives and splits ($a_{37} \ge 1$, $a \ge 4$) | **$787 \to 754$** (−33) |
 | 2 | **[`02-prime2-dec20-summary.md`](02-prime2-dec20-summary.md)** | All Dec 20 prime-2 cuts + adjacent bound $a \ge 3 + b_{199} + b_{201}$ | **$948 \to 787$** (−161) |
 | 3 | **[`03-structural-adams/`](03-structural-adams/)** | Stable Adams theorem, why rank-3 $d_3 \not\Rightarrow b \ge 3$, and **Theorem 3** ($Q_{41}$ & tail loss $c_{41}$) | Structural map |
 | 4 | **[`04-general-lemmas.md`](04-general-lemmas.md)** | Unconditional $4A_n = 0$ (James), Theorem W, shadow audit, $p_{2330}/p_{2378}$ no-go, short-doubling audit | Audits & lemmas |
@@ -38,6 +42,14 @@ Under the project hypotheses, **463 candidate pairs** remain. The [filtration-17
 | 30 | **[Four incoming images](30-prime2-four-images.md)** | Four incoming dimensions are separate from all losses at sources through 17, giving $3b-a\le44$ | **$509 \to 501$** (−8) |
 | 31 | **[Two losses at filtration 16](31-prime2-degree73/)** | $p_{2330}=1$ gives $z_{16}\ge1$ and $i_{19}\ge2$ | **$501 \to 463$** (−38) |
 | 32 | **[Cut-37 gap lemmas](32-prime2-dec26-cut37-lemmas/)** | Reconstructs `hidden34` ($I_{34,36}\le3$) and `missing37` (projected image $\le2$); records `stable-target` status | Upstream proof |
+| 33 | **[The obstruction at 13](33-secondary/)** | $z_{13}\ge1$, two zero tests in grade 17 and $q_6=0$ | Used in 38 |
+| 34 | **[Testing doubles at seven grades](34-doubling/)** | $a+3b\le61$, $3b-a\le41$ and $b\le17$ | **$463 \to 457 \to 453$** (−10) |
+| 35 | **[The second fifth image in grade 25](35-comparisons/)** | $i_{25}\ge 2$ | Used in 38 |
+| 36 | **[The first coordinate in grade 25](36-survivors/)** | The incoming fifth image has odd mask and maps to a stable boundary | Chart check |
+| 37 | **[The page-four test at 12](37-orderfour/)** | $X_{12}[2]$ reaches page five | Partial survival |
+| 38 | **[Combining the losses](38-prime2-counts.md)** | The grade-13 loss and five late images | **$453 \to 435 \to 412$** (−41) |
+| 39 | **[Testing doubles over the $\nu$ cone](39-nu/)** | $a+3b\le56$ and $b\le15$ | **$412 \to 406$** (−6) |
+| 40 | **[Current count](40-checkpoint.md)** | Leaves the grade-37 question open | **486 → 430** (−56) |
 
 ---
 

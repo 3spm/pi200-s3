@@ -1,5 +1,7 @@
 # A filtration-37 split factor: 787 → 754 pairs
 
+> The pair counts here assume the additional split at grade 37. See the [current count without that assumption](40-checkpoint.md).
+
 Conditional on the project's convergent principal Adams tower, exponent-four
 premise, Baer comparison, stable chart and filtered lower-bound inputs.
 The inherited tail bound is length(F^37 X) ≤ 2 and there is a split
@@ -16,8 +18,11 @@ The Baer comparison sends mask 32 on E2 to Moore mask 128 at (196,36).
 The Moore pinch sends that to Lin mask 16 in S(195,36). Multiplication by
 η from S₂(194,35) has columns (16,0) in Lin coordinates, so its only
 nonzero image is mask 16. In the Lin–Wang–Xu chart basis this same
-product takes 15044 to 15443, a surviving, nonboundary permanent basis
-vector (level 9000). These identify mask 16 without matching the
+product takes 15044 to 15443 (level 9000). We assume explicitly that
+15443 is a permanent cycle and receives no differential. The replay
+checks the recorded chart entry. A cycle can still be hit, so the
+no-incoming condition is part of the stable chart input. These two
+product calculations identify mask 16 without matching the
 individual source basis vectors. By naturality no differential can hit
 the unstable class. The archived outgoing argument gives the other
 half of survival. Convergence now gives a lift x in F^37 X whose
@@ -56,7 +61,7 @@ give b≤21, a+3b≤77 and 3b−a≤54, removing 13 pairs. The independent
 bound a≥4 removes 20 more. See the [754 remaining pairs](../data/baseline_754/allowed.csv) and [33 new exclusions](../data/baseline_754/excluded.csv).
 From the repository root, run:
 
-    python3 -B bounds_20261223/replay.py
+    python3 -B data/replay_dec23/replay.py
 
 No optimizer is used on replay. It verifies the archived stable chart,
 the comparison column, the η product in two resolution slices, seven
@@ -64,4 +69,4 @@ integer duals, and both CSVs. The author's chart also passed the same
 checks; optionally append --author /path/to/S0.js with a copy from
 https://waynelin92.github.io/ss/kervaire/S0.js. Chart conventions:
 https://arxiv.org/html/2412.10876v2#S3 (Notation 3.5).
-The original 161 certificates replay via bounds_20261220/bounds.py.
+The original 161 certificates replay via `data/baseline_787/bounds.py`.

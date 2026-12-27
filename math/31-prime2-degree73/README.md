@@ -66,7 +66,7 @@ $$
 $$
 The last column was [already counted](../15-prime2-comparison/) using $p_{2424}=1$. The two incoming vectors at $X_{19}$ are independent. Thus $z_{16}\ge1$, $I_{16}\ge2$ and $i_{19}\ge2$. The last two inequalities describe the source and target of the same incoming rank. Together these changes cost two additional dimensions in stem 200.
 
-The [exact certificates](../../data/duals.json) give
+The [exact certificates](../../data/duals_degree73.json) give
 $$
  a+b\le44,\qquad a+2b\le46,\qquad a+3b\le64,\qquad 3b-a\le44.
 $$
