@@ -1,6 +1,8 @@
+#include "../49-targets/ranks.hpp"
 // A sixth differential out of X22, the last possible target of Z30,
 // and a relative incoming image at X30.
 void check(const Computation& c) {
+    targets::middle(c);
     auto X=[](int s,Id b){return P.index(200,s,countr_zero(b));};
     auto Y=[](int t,Id b){return P.index(199,t,countr_zero(b));};
     auto Z=[](int s,Id b){return P.index(201,s,countr_zero(b));};

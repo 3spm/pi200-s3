@@ -1,6 +1,8 @@
 # What the comparison proves for the three-sphere
 
-**Decision.** No pair is removed by the new comparison. The inherited outer set has 787 pairs. The stable argument has two obstructions here. A separate exact-couple identity does transfer, and reduces the unknowns to a projected group and a precisely specified correction. No value of that projected group is assumed below.
+**27 December update.** The [tail proof](../51-tail/) gives $c_{41}=0$ under the comparison and signed hypotheses. Thus $B=Q_{41}$, and (14) specializes to $a=1+q_1-q_2$ and $b=q_2$ at $n=41$. The earlier audit follows.
+
+**Original decision.** No pair is removed by the new comparison. The inherited outer set has 787 pairs. The stable argument has two obstructions here. A separate exact-couple identity does transfer, and reduces the unknowns to a projected group and a precisely specified correction. No value of that projected group is assumed below.
 
 ## 1. What is being computed
 
@@ -123,7 +125,7 @@ Also $a+b\le1+q_1$. When $c_n=z_n$, both deficits are zero and $b=q_2,\ a=1+q_1-
 
 Equation (13) uses only differentials **out of degree 200**, with source at most 37 and target at least $n$. No late incoming differential from degree 201 is to be charged again. For $n=39$ the first possible length from filtration 37 is two. For $n=40$ it is three. There is no assumption that a single empty target column terminates the tower. A stage with $c_n=0$ or a geometric proof of an upper bound for all later losses is needed for that conclusion.
 
-The returned Moore first-Bockstein homology dimension 26 on $E_3$ is not $q_2$, the rank of doubling on $B$, or $c_n$. None of the available certificates identifies it with these quantities. Equation (14) makes clear what else would have to be measured. The current data supply neither an invariant-factor presentation of $Q_n$ at a useful cutoff nor the required tail correction. This is why no numerical cut is made.
+The returned Moore first-Bockstein homology dimension 26 on $E_3$ is not $q_2$, the rank of doubling on $B$, or $c_n$. None of the available certificates identifies it with these quantities. Equation (14) makes clear what else would have to be measured. The [tail proof](../51-tail/) supplies the correction at 41. An invariant-factor presentation of the finite image is still needed.
 
 ## 5. An algebraic test of how much information the comparison contains
 
@@ -134,6 +136,8 @@ For an abstract exact couple let $A_j$ be that filtered subgroup in grade $j$, t
 These are algebraic examples for the comparison and the specified differential ranks. They are **not** proposed realizations of the full unstable chart. They do not enforce its individual grade capacities, operations or naturality equations. Their role is to show explicitly why the structural test alone has zero separating power on these pairs. The inherited outer region is retained without a sufficiency claim.
 
 ## 6. Two explicit finite-stage losses on the supplied chart
+
+**Update.** The [signed calculations](../51-tail/) now give the two displayed losses and $c_{41}=0$, hence $c_{39}=5$ and $c_{40}=2$. The following calculation records the original chart argument.
 
 **Conditional calculation.** Under the six displayed chart rows and their stated cycle and boundary interpretations, (13) gives
 

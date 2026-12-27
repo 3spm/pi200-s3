@@ -60,6 +60,8 @@ $Y_{28}$ occurs in none of the
 [joint tests on doubles](../42-two-obstructions/#counting-dimensions-only-once).
 Thus this rank can be reserved in addition to those counted there.
 
+The same replay also checks [the raw cycle bounds in degree 199](../49-targets/#grades-20-through-37) from grades 20 through 31.
+
 ## The two lifts from 30
 
 The second differential from the five-dimensional $Z_{30}$ has three

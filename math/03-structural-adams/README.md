@@ -1,5 +1,7 @@
 # Structural theorem and π₂₀₀(S³) checkpoint
 
+**27 December update.** The [tail calculation](../51-tail/) gives $c_{41}=0$ and $Q_{41}=B$ under the comparison and signed hypotheses. The [current count](../../README.md) is 142 pairs. The table below records the earlier audit.
+
 **21 December 2026 • Structural audit.** No new pair was excluded. Under the inherited hypotheses, 787 candidates remain out of the original 948. The exact values of $a,b$ are open. No remote jobs or new research searches are required to inspect this checkpoint.
 
 | Quantity | Retained bound |
@@ -25,13 +27,13 @@ Only $a=9,10,11,12$ remain at $b=22$. These are necessary conditions. The [candi
 
 * The stable results are proved for spectra. A compatible stable model of the unstable target has not been supplied. No such model is needed in Theorem 3.
 * The previous number 787 assumes the actual principal tower, convergence, support, the exponent-four form, the supplied chart and the ordinary, signed, finite-source, Moore, suspension and stable comparisons specified in [the inherited summary](../02-prime2-dec20-summary.md). Only the stated checks were replayed, not the entire historical proof chain. The archived $c=5$ concerns the prime three only.
-* Specializing Theorem 3 uses the [tail bound](evidence/cut37.md), the last paragraph of [the filtration-38 proof](evidence/tail-d4.md) and the split-class premises in [the seed](evidence/seed.md), [the self-map lift](evidence/filtration.md) and [the filtration argument](evidence/independence.md). The affine fourth-page rows in §6 require independent geometric justification before promotion. The losses there are not used in the pair ledger.
-* The projected group $Q_n$, remaining losses after 40, and the doubling deficit are unmeasured. The Moore $E_3$ Bockstein homology dimension 26 does not decide them. The earlier relation $p_{2099}=p_{2315}$ leaves their common value open. The eight retained trial modules failed the stated necessary tests. See [the partial-data audit](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/outputs/Pi200-Targets-partial.md) and [overnight audit](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/outputs/Pi200-overnight-audit.md).
+* Specializing Theorem 3 uses the [tail bound](evidence/cut37.md), the last paragraph of [the filtration-38 proof](evidence/tail-d4.md) and the split-class premises in [the seed](evidence/seed.md), [the self-map lift](evidence/filtration.md) and [the filtration argument](evidence/independence.md). The [signed calculation](../51-tail/#the-two-fourth-differentials) recovers the two crossing ranks in §6 without choosing values of the fourth-page parameters.
+* The invariant factors of $Q_{41}$ remain unmeasured. Both deficits in (14) at this stage are zero. The Moore $E_3$ Bockstein homology dimension 26 does not decide them. The earlier relation $p_{2099}=p_{2315}$ leaves their common value open. The eight retained trial modules failed the stated necessary tests. See [the partial-data audit](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/outputs/Pi200-Targets-partial.md) and [overnight audit](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/outputs/Pi200-overnight-audit.md).
 
 ## Priorities on resumption
 
-1. **Measure the image in stage 37.** Obtain the invariant factors of $Q_{41}=\mathrm{im}(\pi_{200}P_{<41}\to\pi_{200}P_{<38})$ from actual lifts, retaining the action of doubling. This choice avoids the two conditional corrections at 39 and 40. A proof of $q_2=0$ there would imply $b=0$ even without a tail bound. In general $b\le q_2$.
-2. **Bound the remaining correction.** For that same image, certify a bound $C$ on the sum of all remaining ranks from source filtration at most 37 in degree 200 to target filtration at least 41 in degree 199. Then $b\ge q_2+z_{41}-C$. If $C=z_{41}$, the two multiplicities are determined. Certify the two crossing columns separately only if using the earlier stage.
+1. **Measure the finite image.** Obtain the invariant factors of $\mathrm{im}(\pi_{200}P_{<37}\to\pi_{200}P_{<35})$, retaining the action of doubling. By [the vanishing correction](../51-tail/#consequences), this image is isomorphic to $Q_{41}=B$.
+2. **Recover the exponents.** For this image let $q_1$ be the rank of its two-torsion and $q_2$ the rank of its doubles. Then $b=q_2$ and $a=1+q_1-q_2$.
 3. **If those ranks remain inaccessible, target the actual Moore obstruction maps.** The identity in [the Moore comparison, §2](../prime2-dec20/identities/structure.md) uses both mod-two and mod-four sources on the same actual lifts. The older $w$-test alone removes at most six rows from the present set even at $w=0$. Do not spend another run on the rejected fixed modules without changing the failed condition.
 
 [One-at-a-time sensitivity](../../data/structural/sensitivity.csv) gives 55, 109 and 162 removals for hypothetical $b\ge1,2,3$, 85 for $a\ge7$, 105 for $a+b\ge17$ and 100 for $a+2b\ge22$. These are conditional counts, not predictions. No further search was started.

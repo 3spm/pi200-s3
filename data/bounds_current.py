@@ -46,7 +46,12 @@ INTO30 = {(1, 1): 37, (1, 2): 38, (1, 3): 47, (-1, 3): 27, (-1, 1): 3, (0, 1): 1
 NU20 = {**INTO30, (-1, 3): 26, (-1, 1): 2}
 SIGMA20 = {**NU20, (-1, 3): 24, (0, 1): 11}
 NU14 = {**SIGMA20, (-1, 3): 22, (-1, 1): 0}
-BOUNDS = {**NU14, (-1, 3): 21, (-1, 1): -1}
+SIGMA12 = {**NU14, (-1, 3): 21, (-1, 1): -1}
+NU22 = {**SIGMA12, (-1, 3): 18, (-1, 1): -2, (0, 1): 10, (-1, -1): -4}
+GRADE18 = {**NU22, (-1, 3): 14, (-1, 1): -4, (0, 1): 9, (-1, -1): -6}
+TARGETS = {**GRADE18, (-1, -1): -18}
+GRADE21 = {**TARGETS, (-1, -1): -19}
+BOUNDS = {**GRADE21, (-1, -1): -20}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -301,9 +306,39 @@ def nu14_restrictions():
     return rows
 
 
-def current_restrictions():
+def sigma12_restrictions():
     rows = nu14_restrictions()
     runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add_sigma12'](rows, model)
+    return rows
+
+
+def nu22_restrictions():
+    rows = sigma12_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/47-nu22/verify.py'))['add'](rows, model)
+    return rows
+
+
+def grade18_restrictions():
+    rows = nu22_restrictions()
+    model['extra'](rows, 'bit one at grade 18', 1, model['ends'](18) + ['i18'])
+    return rows
+
+
+def targets_restrictions():
+    rows = grade18_restrictions()
+    model['extra'](rows, 'targets in degree 199', 25, [f'z{s}' for s in range(13, 36)])
+    return rows
+
+
+def grade21_restrictions():
+    rows = targets_restrictions()
+    model['extra'](rows, 'absolute nu test at grade 21', 1, model['ends'](21) + ['i21'])
+    return rows
+
+
+def current_restrictions():
+    rows = grade21_restrictions()
+    model['extra'](rows, 'settled tail in degree 199', 24, [f'z{s}' for s in range(13, 36)])
     return rows
 
 
@@ -539,7 +574,12 @@ def check(generate=False):
             ('duals_nu20.json', nu20_restrictions(), NU20, 277),
             ('duals_sigma20.json', sigma20_restrictions(), SIGMA20, 275),
             ('duals_nu14.json', nu14_restrictions(), NU14, 260),
-            ('duals.json', current_restrictions(), BOUNDS, 251)]:
+            ('duals_sigma12.json', sigma12_restrictions(), SIGMA12, 251),
+            ('duals_nu22.json', nu22_restrictions(), NU22, 238),
+            ('duals_grade18.json', grade18_restrictions(), GRADE18, 212),
+            ('duals_targets.json', targets_restrictions(), TARGETS, 158),
+            ('duals_grade21.json', grade21_restrictions(), GRADE21, 150),
+            ('duals.json', current_restrictions(), BOUNDS, 142)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -550,12 +590,12 @@ def check(generate=False):
         counts.append(count)
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
-    assert remaining == {(a, b) for b in range(12) for a in range(3, 38)
-                         if a+b <= 37 and a+2*b <= 38 and a+3*b <= 47 and b-a <= -1}
+    assert remaining == {(a, b) for b in range(10) for a in range(3, 38)
+                         if a+b <= 37 and a+2*b <= 38 and a+3*b <= 47 and b-a <= -4 and a+b >= 20}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 251 and len(excluded) == 536
+    assert len(allowed) == 142 and len(excluded) == 645
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

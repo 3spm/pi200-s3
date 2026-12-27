@@ -1,3 +1,7 @@
+#include "../50-grade21/earlier.hpp"
+#include "../49-targets/early.hpp"
+#include "../48-grade18/check.hpp"
+#include "../47-nu22/check.hpp"
 #include "../44-doubling/sigma12.hpp"
 #include "../44-doubling/sigma20.hpp"
 #include "../46-nu/compare.hpp"
@@ -5,10 +9,14 @@
 
 // The linear functional cutting down the actual symbols at X13.
 void check(const Computation& c) {
+    targets::early(c);
     check_nu20(c);
     check_sigma20(c);
     check_nu14(c);
     check_sigma12(c);
+    check_nu22(c);
+    check_earlier(c);
+    check_grade18();
     assert(P.second.size()==962 && P.third.size()==725);
     assert(P.group[200][13].size()==6);
     const int y=P.index(199,18,4);

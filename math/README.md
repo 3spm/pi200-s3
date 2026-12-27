@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **251 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **142 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -15,6 +15,11 @@ The [current list](../data/allowed.csv) has **251 pairs**. The new calculations 
 | 44 | [First Moore lift](44-doubling/sigma20.md) | $c_{18}+i_{18}+c_{19}+i_{19}\le 5+I_{12}+I_{13}$ | 277 → 275 |
 | 46 | [The remaining symbols at 14](46-nu/) | $c_{18}+i_{18}+c_{19}+i_{19}\le 5+I_{12}$ | 275 → 260 |
 | 44 | [Earlier Moore comparison](44-doubling/sigma12.md) | $c_{18}+i_{18}\le 2$ and $c_{19}+i_{19}\le 3$ | 260 → 251 |
+| 47 | [Joint test in grades 13 and 21](47-nu22/) | $a+b\ge4$ and $a\ge b+2$ | 251 → 238 |
+| 48 | [Projection at grade 18](48-grade18/) | $c_{18}+i_{18}\le1$ | 238 → 212 |
+| 49 | [Counting targets in degree 199](49-targets/) | $\sum_{s=13}^{35}z_s\le25$, so $a+b\ge18$ | 212 → 158 |
+| 50 | [Absolute test at 21](50-grade21/) | $c_{21}+i_{21}\le1$, so $a+b\ge19$ | 158 → 150 |
+| 51 | [The last correction vanishes](51-tail/) | $Q_{41}=B$ and $a+b\ge20$ | 150 → 142 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

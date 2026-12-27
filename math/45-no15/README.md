@@ -118,7 +118,11 @@ spans four through eight go through degrees 19, 17, 15, 12 and 9.
 The [longer signed rules](../42-two-obstructions/#longer-signed-equations)
 apply with maximum operation span seven. This also checks the
 [additional ν test](../44-doubling/nu20.hpp) and the
-[Moore lifts at 14](../46-nu/) and [12](../44-doubling/sigma12.md). The 962 second and
+[Moore lifts at 14](../46-nu/) and [12](../44-doubling/sigma12.md),
+[the longer comparison through 22](../47-nu22/),
+[the grade-18 projection](../48-grade18/),
+[the early target bounds](../49-targets/#grades-15-through-19) and
+[the earlier lifts for the grade-21 test](../50-grade21/). The 962 second and
 725 third chart columns are [stored here](ordinary.txt), with all
 affine coefficients retained.
 

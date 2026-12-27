@@ -208,8 +208,10 @@ a C++20 compiler.
     python3 -B data/bounds_current.py
 
 The [driver](replay.py) reads a compressed slice of the primary
-resolution. Its default checks 1,570 columns and 27,025 primary arrows
-on stems 186 through 211, grades 16 through 29. It uses
+resolution. Its default checks 1,698 columns and 29,670 primary arrows
+on stems 186 through 211, grades 15 through 29. The first grade of
+the ordinary chart is 16. The extra primary layer at 15 is used in
+[the later test at 22](../47-nu22/). This window uses
 [932 ordinary second and 729 third columns](ordinary.txt) without
 specializing free parameters. Use **--archive ARCHIVE** to regenerate
 these with [chart.py](chart.py) from the extracted

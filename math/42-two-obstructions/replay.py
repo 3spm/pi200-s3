@@ -56,7 +56,8 @@ def main():
                 assert out == charts
                 print("Reconstructed all second and third columns", flush=True)
             widths = (19, 18, 16, 14, 12, 10, 8)
-            primary.grades = (16, 29)
+            # The extra grade 15 in the primary strip is used by the test at 22.
+            # The ordinary chart starts at 16.
 
         lo, first = primary.stems[0], primary.grades[0]
         window = [[n, s, i, [r for r in terms if n+1-r[0] >= lo and s > first]]

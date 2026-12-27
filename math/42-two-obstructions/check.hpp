@@ -1,3 +1,4 @@
+#include "../47-nu22/target.hpp"
 #include "../44-doubling/late.hpp"
 
 // Masks denote single coordinates, in the basis of the primary resolution.
@@ -54,6 +55,7 @@ void check(const Computation& c) {
 #ifdef PI200_CHART_INPUT
     assert(P.second.size()==932 && P.third.size()==729);
     assert(r.empty());
+    check_nu22_target(c);
     cout << "PASS r=0, X20[4] and X21[8] lift through 25 but fail by 27" << endl;
 #else
     cout << "PASS X21[8] and one of X20[4], X22[8] lift through 25 but fail by 27" << endl;
