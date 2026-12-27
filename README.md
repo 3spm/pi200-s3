@@ -6,20 +6,22 @@ $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **98 candidate pairs**.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **86 candidate pairs**.
 
-For each integer $0\le b\le7$, the surviving integers $a$ form the interval
+For each integer $0\le b\le6$, the surviving integers $a$ form the interval
 $$
-     \max(21-b,16)\le a\le\min(34-b,37-2b,43-3b).
+     \max(21-b,16)\le a\le\min(34-b,36-2b,41-3b).
 $$
 
 The [proof index](math/README.md) tracks the reductions from [406 pairs](data/incoming37_406.csv).
 The earlier upper bounds use [losses in grades 20 and 21](math/42-two-obstructions/), [two split tests and a loss at 26](math/44-doubling/), a [sixth differential at 22](math/44-doubling/through28.md) and a [fourth incoming image at 30](math/44-doubling/through28.md).
 The lower bound on $a$ uses [two vanishing jump counts](math/45-no15/) and the [comparison on the Moore space](math/44-doubling/sigma12.md) in grades 12 through 20. A [joint test at 13 and 21](math/47-nu22/) and a [projection at 18](math/48-grade18/) give $a\ge b+4$. Counting [targets in degree 199](math/49-targets/) gives $a+b\ge18$. The [absolute test at 21](math/50-grade21/) raises this to 19 and the [longer gap calculation](math/51-tail/) raises it to **20**.
 
-The latest calculations remove **44 of the 142 pairs**. The [grade-15 double](math/52-first/), [grade-29 products](math/52-middle/) and [high-grade tests](math/52-high/) give 128. A [joint loss at 19 or 21](math/53-joint/) lowers that count to 119.
+The latest calculations remove **56 of the 142 pairs**. The [grade-15 double](math/52-first/), [grade-29 products](math/52-middle/) and [high-grade tests](math/52-high/) give 128. A [joint loss at 19 or 21](math/53-joint/) lowers that count to 119.
 
-The [coextension at 23](math/54-grade23/) rules out both an extra incoming boundary and a double starting there, leaving 101. A [rank shared by two tests at 21](math/55-joint21/) gives $a\ge16$, removing $(15,6)$ and $(15,7)$. Finally, [fifteen outgoing ranks](math/56-reserve/) have targets at or below grade 28. Reserving them before the tests at 29 and 30 gives $a+3b\le43$, removing $(23,7)$.
+The [coextension at 23](math/54-grade23/) rules out both an extra incoming boundary and a double starting there, leaving 101. A [rank shared by two tests at 21](math/55-joint21/) gives $a\ge16$, removing $(15,6)$ and $(15,7)$. The [fifteen outgoing ranks](math/56-reserve/) have targets at or below grade 28. Reserving them before the tests at 29 and 30 gives $a+3b\le43$, removing $(23,7)$.
+
+The [Moore comparisons](math/57-moore/) determine a [fifth differential from grade 12](math/57-moore/first.md). This adds a sixteenth loss before the two primary tests, taking the count from 98 to **86**. The [class in grade 15](math/57-moore/survival.md) lifts through grade 27. Its survival to the limit and the nonvanishing of its double remain open. At $b=0$ all 14 cases $21\le a\le34$ remain.
 
 **The high-filtration correction is zero.** Under the stated hypotheses, [the tail proof](math/51-tail/) gives $c_{41}=0$, so $Q_{41}=B$. The same group can be recovered as the image on $\pi_{200}$ from $P_{<37}$ to $P_{<35}$. Its invariant factors remain unknown.
 
@@ -33,10 +35,11 @@ The grade-37 proof removes 24 pairs from the [430-pair checkpoint](math/40-check
 
 | Want to… | Open |
 |---|---|
-| See the **98** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **86** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
-| Check the last 21 exclusions | [Grade 23](math/54-grade23/) · [Shared rank at 21](math/55-joint21/) · [Tests at 29 and 30](math/56-reserve/) |
+| Check the last 12 exclusions | [Moore comparisons](math/57-moore/) · [Fifth differential](math/57-moore/first.md) · [Rank count](data/bounds_current.py) |
+| Check the reduction from 119 to 98 | [Grade 23](math/54-grade23/) · [Shared rank at 21](math/55-joint21/) · [Tests at 29 and 30](math/56-reserve/) |
 | Check the first 23 exclusions from 142 | [Grade 15](math/52-first/) · [Grades 29 and 30](math/52-middle/) · [Grades 32 and 34](math/52-high/) · [Joint loss at 19 and 21](math/53-joint/) |
 | Check the earlier losses | [Grades 20 and 21](math/42-two-obstructions/) · [Grade 26 and split tests](math/44-doubling/) · [Grades 22 and 30](math/44-doubling/through28.md) · [Doubles](math/45-no15/) · [ν cone](math/44-doubling/nu20.md) · [Moore lifts at 14](math/46-nu/) and [12](math/44-doubling/sigma12.md) · [Joint test](math/47-nu22/) · [Projection](math/48-grade18/) · [Targets in degree 199](math/49-targets/) · [Grade 21](math/50-grade21/) · [Tail](math/51-tail/) |
 | Check filtration 37 | [Unstable calculation and count](math/41-incoming37/) · [Stable explanation](math/41-incoming37/stable.md) |
@@ -78,15 +81,15 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 | Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Dec 27)** |
 |---|---:|---:|---:|---:|
 | $a$ | 3–61 | 3–57 | 4–57 | **16–34** |
-| $b$ | 0–25 | 0–22 | 0–21 | **0–7** |
+| $b$ | 0–25 | 0–22 | 0–21 | **0–6** |
 | $G = a+b$ | 3–61 | 3–57 | 4–57 | **21–34** |
-| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **21–37** |
-| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 43** |
-| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 5** |
-| $b-a$ | — | — | — | **≤ -9** |
-| Candidate pairs | 948 | 787 | 754 | **98** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **21–36** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 41** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 2** |
+| $b-a$ | — | — | — | **≤ -10** |
+| Candidate pairs | 948 | 787 | 754 | **86** |
 
-- At $b = 7$, the remaining values of $a$ are 16 through 22.
+- At $b = 6$, the remaining values of $a$ are 16 through 23.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -96,7 +99,7 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute the invariant factors of the finite image** $\mathrm{im}(\pi_{200}P_{<37}\to\pi_{200}P_{<35})$. By the [tail proof](math/51-tail/#consequences) this image is isomorphic to $B$, so it suffices to measure its length and the rank of doubling.
 3. **Investigate further reductions.**
-   - Proving **$b \ge 1$** would exclude all 14 pairs with $b=0$, leaving **84**.
+   - Proving **$b \ge 1$** would exclude all 14 pairs with $b=0$, leaving **72**. The [grade-15 candidate](math/57-moore/survival.md) still requires survival after grade 27 and a proof that its grade-18 double is not hit.
    - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
    - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The [high-grade tests](math/52-high/) rule out any further outgoing loss there. The incoming rank remains open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
 
@@ -107,7 +110,8 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/).
 
 ```bash
-python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98 -> 86
+python3 -B math/57-moore/replay.py
 python3 -B math/42-two-obstructions/replay.py
 python3 -B math/42-two-obstructions/replay.py --primary-only
 python3 -B math/44-doubling/verify.py ARCHIVE  # extracted archive/pre-simplify tree

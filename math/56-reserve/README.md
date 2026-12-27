@@ -71,4 +71,4 @@ This removes $(23,7)$ from the [preceding list](../55-joint21/),
 leaving **98 pairs**. The new row in the [integer checker](../../data/bounds_current.py)
 has right side $-13$ after moving the two constants on the left.
 Run `python3 -B data/bounds_current.py` to verify all eight
-[certificates](../../data/duals.json) and the resulting [pair list](../../data/allowed.csv).
+[certificates](../../data/duals_reserve.json). The [fifth differential from 12](../57-moore/first.md) gives a sixteenth rank in the next step.
