@@ -1,12 +1,12 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (40 entries)
+## Start here (41 entries)
 
-The [current calculation](40-checkpoint.md) leaves **430 candidate pairs** under the project hypotheses, with the incoming question at grade 37 open. The last five tests reduce 486 to 430 on these assumptions.
+The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. The current list and the old conditional list happen to have the same size.
 
 ### Historical calculation with an extra split in grade 37
 
-The following counts through section 39 assume the additional split. They give **406 pairs**. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [degree-73 comparison](31-prime2-degree73/) removes 38. [Testing doubles at six grades](34-doubling/) removes another six, and the [test at 21](34-doubling/#adding-the-primary-test-in-filtration-21) removes four. [Reserving the loss at grade 13](38-prime2-counts.md) removes 18. The [second image at grade 25](35-comparisons/) removes 23. The [extension over the $\nu$ cone](39-nu/) removes six. The [integer checker](../data/bounds_current.py) covers all nineteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
+The counts in sections 1 and 13 through 39 used the superseded split assumption. They give **406 pairs**. The [filtration-17 comparison](13-prime2-filtration17.md) reduces the December 23 list from 754 to 748. The [stable calculation](16-prime2-eleven-cells/detector.md) and [three rank losses](15-prime2-comparison/) remove another 74. [Filtration 20](17-prime2-filtration20.md) removes four. The [degree-177 calculation](20-prime2-degree177/) and the [line at 20](21-prime2-line20.md) remove another 42. [Compression](23-prime2-compression/) removes 17 more. The [jump test](24-prime2-jump15/) removes two. A [fourth differential](25-prime2-filtration24/) and a [doubling test](26-prime2-jump21/) remove 23 and three respectively. The [obstructions through five grades](27-prime2-fifth/) remove 32. The [second loss at 20](28-prime2-mask9/) and the [fifth differential into 25](29-prime2-filtration25/) remove 21 each. Separating [four incoming images](30-prime2-four-images.md) removes eight. The [degree-73 comparison](31-prime2-degree73/) removes 38. [Testing doubles at six grades](34-doubling/) removes another six, and the [test at 21](34-doubling/#adding-the-primary-test-in-filtration-21) removes four. [Reserving the loss at grade 13](38-prime2-counts.md) removes 18. The [second image at grade 25](35-comparisons/) removes 23. The [extension over the $\nu$ cone](39-nu/) removes six. The [integer checker](../data/bounds_current.py) covers all nineteen steps. Counts in the December 24 notes refer to the [754-pair snapshot](../data/baseline_754/).
 
 | # | File | What it proves | Effect |
 |---:|---|---|---|
@@ -49,7 +49,8 @@ The following counts through section 39 assume the additional split. They give *
 | 37 | **[The page-four test at 12](37-orderfour/)** | $X_{12}[2]$ reaches page five | Partial survival |
 | 38 | **[Combining the losses](38-prime2-counts.md)** | The grade-13 loss and five late images | **$453 \to 435 \to 412$** (−41) |
 | 39 | **[Testing doubles over the $\nu$ cone](39-nu/)** | $a+3b\le56$ and $b\le15$ | **$412 \to 406$** (−6) |
-| 40 | **[Current count](40-checkpoint.md)** | Leaves the grade-37 question open | **486 → 430** (−56) |
+| 40 | **[Checkpoint](40-checkpoint.md)** | Removes the extra split assumption | **486 → 430** (−56) |
+| 41 | **[Incoming fourth differential](41-incoming37/)** | The grade-37 line is a boundary. A second calculation resolves the stable pinch. | **430 → 406** (−24) |
 
 ---
 

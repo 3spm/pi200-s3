@@ -1,6 +1,6 @@
 # A filtration-37 split factor: 787 → 754 pairs
 
-> The pair counts here assume the additional split at grade 37. See the [current count without that assumption](40-checkpoint.md).
+> **Superseded.** [The unstable fourth differential](41-incoming37/) hits the proposed class. The [stable calculation](41-incoming37/stable.md) shows that 15443 and 15442 agree modulo the third boundary. The conditional argument is retained to explain the historical tables.
 
 Conditional on the project's convergent principal Adams tower, exponent-four
 premise, Baer comparison, stable chart and filtered lower-bound inputs.
@@ -44,15 +44,15 @@ has bit 1, absent from all doubles in that grade. Finally pν
 distinguishes x from w modulo doubles because w has higher
 filtration, and w is independently nonzero modulo doubles. So a≥4.
 
-## Scope correction
+## Correction to the chart interpretation
 
-The optional nonzero sphere d3 into S(195,36) in pre33.md/tail-d4.md
-cannot be combined with the adopted Lin–Wang–Xu staircase. The row
-has three E3 directions: one survives permanently (15443), one is
-the d4 target (15442), and one is the independent d4 source (15444).
-Those three are present on E4. No such d3 is used here, nor any
-overnight affine higher-page ordinary chart. The proof does not
-establish geometric realizability of any remaining pair.
+The earlier version counted 15442 and 15443 independently on page
+four. The signed calculation gives $d_3 S(196,33)[5]=[17]$ modulo
+the second boundary 4. The two representatives are 1 and 16, whose
+sum is precisely 17. Hence on page four the fourth image kills
+both representatives of the same class. The absence of an explicit
+incoming arrow with label 15443 in the chart did not settle the
+question.
 
 ## Exact arithmetic and replay
 

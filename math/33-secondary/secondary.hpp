@@ -101,8 +101,12 @@ struct Secondary {
         return value;
     }
 
+#ifdef PI200_PRIMARY_ONLY
+    static constexpr int width=secondary_width, keep=keep_width;
+#else
     static constexpr int width=19;
     static constexpr int keep=18;
+#endif
     // Gauge choices on V and on L are made independently. In the latter
     // calculation K is allowed only on nonzero primary entries.
     unordered_set<Id> normalize_coordinates(bool diff) {
@@ -155,6 +159,7 @@ struct Secondary {
                 if (!diff) bits(rhs(x,y),[&](int i){rows[i].push_back(0);});
                 for (auto& row : rows) equations.add(row);
             });
+#ifndef PI200_PRIMARY_ONLY
         if (!diff) {
             assert(equations.reduce({6}).empty());
             for (auto [n,s,i,j] : {tuple{199,14,0,10},tuple{200,15,7,3}}) {
@@ -163,6 +168,7 @@ struct Secondary {
             }
             cout << "Second chart parameter q6 = 0" << endl;
         }
+#endif
         cout << (diff ? "L" : "V") << " gauge " << zero.size()
              << ", independent equations " << equations.pivots.size() << endl;
         equations.flatten();

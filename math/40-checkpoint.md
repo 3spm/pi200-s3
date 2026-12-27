@@ -1,6 +1,8 @@
 # Counting without a survival assumption in filtration 37
 
-The current list has **430 pairs** under the project's other hypotheses.
+> [Section 41](41-incoming37/) resolves the question left open here. This note preserves the count before that calculation.
+
+The checkpoint list has **430 pairs** under the project's other hypotheses.
 It uses the [December 20 model](../data/baseline_787/) with the
 high split summand in $F^{38}$ and the original one-dimensional
 allowance in grade 37. It leaves the fate of that allowance open.
@@ -38,13 +40,13 @@ No assertion of realizability is made.
 | [Second fifth image at 25](35-comparisons/) and [five late images](38-prime2-counts.md#five-late-incoming-dimensions) | 435 | 412 |
 | [Extension over the $\nu$ cone](39-nu/) | **430** | **406** |
 
-The current [integer certificates](../data/duals.json) give
+The checkpoint [integer certificates](../data/duals_without_split.json) give
 $$
  a+b\le43,\qquad a+2b\le44,\qquad a+3b\le57,\qquad 3b-a\le41.
 $$
 Adding the last two gives $6b\le98$, hence $b\le16$. At $b=16$ the
 remaining values of $a$ are 7, 8 and 9. The [conditional list](../data/conditional_406.csv)
-omits precisely these 24 pairs from the [current list](../data/allowed.csv):
+omits precisely these 24 pairs from the [checkpoint list](https://github.com/3spm/pi200-s3/blob/58d5d30/data/allowed.csv):
 
 - $(3,b)$ for $0\le b\le14$,
 - $(18,13)$ and $(15,14)$,
@@ -53,6 +55,6 @@ omits precisely these 24 pairs from the [current list](../data/allowed.csv):
 
 Run `python3 -B data/bounds_current.py` at the repository root. The
 checker verifies both sets of nonnegative integer row combinations
-and enumerates both lists independently. The current exclusions use
+and enumerates both lists independently. The checkpoint exclusions use
 all 787 input pairs. The conditional replay uses the 754-pair snapshot.
 The geometric arguments and their separate replays are linked above.

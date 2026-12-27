@@ -8,13 +8,14 @@ The archived note `bockstein_20261214/cut37.md` (in `archive/pre-simplify`) cite
 
 This note gives complete, replayable proofs reconstructing `hidden34` and `missing37` directly from the archived `M24.json` Moore $d_2$ equations and the repository files in [`data/resolutions/`](../../data/resolutions/), and records precisely which part of `stable-target` is proved algebraically versus inherited from Baer (2026).
 
-Run the replay script from the repository root:
+Run the gap checks and the signed sphere calculation from the repository root.
 
 ```sh
 python3 -B math/32-prime2-dec26-cut37-lemmas/verify_cut37.py
+python3 -B math/41-incoming37/stable.py
 ```
 
-All inputs are read directly from `data/resolutions/` (`lin45.res`, `lin45.ids`, `q198.ids`, `cmp44w14.txt`, `baer/M24.json`, and `central/S0.js` inside `PI200_section217_certificate.zip`).
+The gap inputs are read directly from `data/resolutions/` (`lin45.res`, `lin45.ids`, `q198.ids`, `cmp44w14.txt`, `baer/M24.json`, and `central/S0.js` inside `PI200_section217_certificate.zip`).
 
 ## Conventions and inherited inputs
 
@@ -26,12 +27,18 @@ We use the following inputs from `archive/pre-simplify:work/package/first.md` an
    $$
    I_{m,h} := \ell\,\mathrm{im}\big(\pi_{196} M_h \to \pi_{196} M_m\big) = g\pi_{196} S_m + g\pi_{195} S_h - g\pi_{196} Q.
    $$
-2. **High-filtration bound (`first.md` §2):** For $j \le 41$, $E_5(S_j)^{n,f} = E_5(S_0)^{n,f} = E_\infty(S_0)^{n,f}$ for all $f \ge 45$ and $n \in \{195, 196\}$ by Chang's Theorems 1 and 4 ($n/5 + 5 \le 44.2$). The $K(1)$-local groups $\pi_{196} L_{K(1)} S = 0$ and $\pi_{195} L_{K(1)} S \cong \mathbb{Z}/8$ imply that filtrations $f \ge 45$ contribute at most $0$ to $g\pi_{196} S_j$ and at most $1$ to $g\pi_{195} S_j$.
+2. **High-filtration generator bound.** For $j\le41$, the image of $F^{45}\pi_n S_j$ in $\pi_n S_j/2$ has dimension at most one if $n=195$ and zero if $n=196$. Here the collapse theorem is needed only for the Moore spectrum. See the argument below and [the original calculation, §2](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/package/first.md).
 3. **Two local sphere-chart deductions (`first.md` §4):**
    - At $(195, 39)$, $\dim S(195, 39) = 6$, three vectors are boundaries by $d_3$, one supports $d_2$, and five independent $d_4$-boundaries at $(194, 43)$ with only three $d_2$-sources and $E_3(195, 40) = 0$ force the remaining two vectors (labels `16119`, `16120`) to support independent outgoing $d_4$'s. Thus $E_\infty(S_j)^{195, 39} = 0$ for all $j \le 36$.
    - At $(196, 43)$, $\dim S(196, 43) = 6$, three vectors support $d_2$, the two boundaries by $d_3$ at $(195, 46)$ (with one $d_2$-source at $(196, 44)$) force one outgoing $d_3$, and the §220 check at $(197, 40)$–$(197, 41)$ (labels `16775`, `16776`, `17043`) supplies two incoming $d_3$'s for $j \le 40$. Thus $E_\infty(S_j)^{196, 43} = 0$ for all $j \le 40$.
 
 The script `verify_cut37.py` checks all `S0.js` rows cited in (3).
+
+### The high generators
+
+Bottom inclusion injects $\pi_n S_j/2$ into $\pi_n M_j$. Classes from filtration at least 45 land in the corresponding high subgroup for the tower $M_f=S_f\wedge S/2$. Its quotients are mod-two Eilenberg–Mac Lane spectra and its transitions are mod-two homology null. In those filtrations truncation at $j$ retains the entire range needed to compute through the fourth differential, since $45-4\ge j$. The fifth pages there agree. On the ordinary Moore tower the fifth page is final by [Chang, Theorems 1 and 4](https://arxiv.org/pdf/2009.02834), since $n/5+5\le44.2$. Raw outgoing tests are unchanged by truncation, and incoming boundaries in the truncated tower form a subspace of the full boundaries. Thus the high groups map injectively to the ordinary groups by separatedness.
+
+The band theorem identifies the ordinary high subgroup inside $\pi_n L_{K(1)}M$. Its bottom elements factor through $(\pi_n L_{K(1)}S)/2$. The $K(1)$-local sphere calculation in [Chang, §3.1](https://arxiv.org/pdf/2009.02834#page=10) gives $\mathbb Z/8$ at 195 and zero at 196. This proves the stated bounds on generators. In particular at 196 we use $F^{45}\pi_{196} S_j\subseteq 2\pi_{196}S_j$. A vanishing theorem for the whole high sphere group is unnecessary.
 
 ## 1. Reconstruction of `hidden34`: $I_{34,36} \le 3$
 
@@ -64,20 +71,17 @@ In `M24.json`, the Moore second differential on $M(197, 34)$ satisfies:
 - $d_2^M(B(197, 34)) = 0$ in $B(196, 36)$ (so $B_2(S_{34})^{196, 36} = 0$), and
 - $d_2^M(T(196, 0)) = T(195, 2)$ only, and all remaining entries vanish.
 
-Now check that $x$ is a **permanent cycle in $S_{34}$**:
-- $d_2^S(x) = 0$ (from zero top-cell component above).
-- For $3 \le r \le 10$, the target $E_r(S_{34})^{195, 34+r}$ vanishes (for $37 \le f \le 44$, the only remaining bullet in `S0.js` is `16120` at $f = 39$, killed by `first.md` §4 bullet 1).
-- For $r \ge 11$, the target lies in $f = 34 + r \ge 45$, where $E_r(S_{34})^{195, f} = E_5(S_{34})^{195, f} = E_5(S_0)^{195, f} = E_\infty(S_0)^{195, f}$ by `first.md` §2. Since `15226` is a $d_2$-boundary in $S_0$ (hit by `15037`), it vanishes in $E_3(S_0)$, so by naturality of $S_{34} \to S_0$ its $d_r$ vanishes in $S_{34}$ for all $r \ge 11$.
+The [stable calculation](../41-incoming37/stable.md) gives $d_2 S(197,32)[16]=S(196,34)[16]=x$ directly in the Lin basis. Its [replay](../41-incoming37/stable.hpp) checks all five columns. Lift the connecting class of the source through the first intervening layer. This gives an actual representative $\tilde{x}\in\pi_{196}S_{34}$ with symbol $x$. This is a boundary in the full tower and a nonzero leading symbol in the tower starting at 34.
 
-Thus there exists an actual class $\tilde{x} \in \pi_{196} S_{34}$ detected by $x \in E_2(S_{34})^{196, 34}$. Since $h_0(x) = 0$, the double $2\tilde{x}$ lifts to a class $y \in \pi_{196} S_{36}$. By the cofiber sequence $S \xrightarrow{2} S \xrightarrow{i} M \xrightarrow{q} \Sigma S$ applied to $S_{36} \to S_{34} \to S_{34}/S_{36}$, the image $\bar{x} \in \pi_{196}(S_{34}/S_{36})$ satisfies $2\bar{x} \simeq 0$ via the nullhomotopy of $i_{34}(2\tilde{x}) = i_{34}(y)$, extending to a map $\hat{x} : S^{197} \to M_{34}/M_{36}$ representing $T(196, 4) \in E_2(M_{34})^{197, 34}$ with connecting image $i_{36}(y) \in \pi_{196} M_{36}$. Therefore, in $E_2(M_{34})^{196, 36} = M(196, 36)$ (equality holds because $h_0 : S(196, 35) \to S(196, 36)$ and $h_0 : S(195, 35) \to S(195, 36)$ both vanish),
+Since $h_0(x) = 0$, the double $2\tilde{x}$ lifts to a class $y \in \pi_{196} S_{36}$. By the cofiber sequence $S \xrightarrow{2} S \xrightarrow{i} M \xrightarrow{q} \Sigma S$ applied to $S_{36} \to S_{34} \to S_{34}/S_{36}$, the image $\bar{x} \in \pi_{196}(S_{34}/S_{36})$ satisfies $2\bar{x} \simeq 0$ via the nullhomotopy of $i_{34}(2\tilde{x}) = i_{34}(y)$, extending to a map $\hat{x} : S^{197} \to M_{34}/M_{36}$ representing $T(196, 4) \in E_2(M_{34})^{197, 34}$ with connecting image $i_{36}(y) \in \pi_{196} M_{36}$. Therefore, in $E_2(M_{34})^{196, 36} = M(196, 36)$ (equality holds because $h_0 : S(196, 35) \to S(196, 36)$ and $h_0 : S(195, 35) \to S(195, 36)$ both vanish),
 $$
 i_2([y]) = d_2^{M_{34}}(T(196, 4)) = B(196, 1) + B(196, 2),
 $$
 with zero indeterminacy from $B_2(S_{34})^{196, 36} = 0$ and $\ker i_2 = \mathrm{im}\,h_0(196, 35) = 0$. Hence $[y] = e_1 + e_2 \in S(196, 36)$.
 
-Finally, in `lin45.res` we have $g^3 x_{136,24} = e_0 \in S(196, 36)$ (label `15683`), and in `M24.json` we have $d_2(e_0) = 0$ and $d_2(e_1) = d_2(e_2) = B(195, 3)$, so $\ker d_2(S(196, 36)) = \langle e_0, e_1 + e_2 \rangle$. Moreover, `15683` supports $d_3$ to `16118` ($g^8 m = e_0 \in S(195, 39)$), which is nonzero in $E_3(S_{34})^{195, 39}$ because $h_0(195, 38 \to 39) = [0,0,32,0,0]$ and $d_2(M(196, 37))$ misses bit $0$ of $M(195, 39)$. Hence $E_4(S_{34})^{196, 36}$ has dimension at most $1$ and is spanned by the coset of $e_1 + e_2 = [y]$ modulo $\langle e_0 \rangle$. (Since $y \in \pi_{196} S_{36}$ is a permanent cycle, $d_3([y]) = 0$, so $[y]$ itself is the surviving class in $E_4(S_{34})^{196, 36}$.)
+Finally, in `lin45.res` we have $g^3 x_{136,24} = e_0 \in S(196, 36)$ (label `15683`), and in `M24.json` we have $d_2(e_0) = 0$ and $d_2(e_1) = d_2(e_2) = B(195, 3)$, so $\ker d_2(S(196, 36)) = \langle e_0, e_1 + e_2 \rangle$. Moreover, `15683` supports $d_3$ to `16118` ($g^8 m = e_0 \in S(195, 39)$), which is nonzero in $E_3(S_{34})^{195, 39}$ because $h_0(195, 38 \to 39) = [0,0,32,0,0]$ and $d_2(M(196, 37))$ misses bit $0$ of $M(195, 39)$. Hence $E_4(S_{34})^{196, 36}$ has dimension at most $1$ and is spanned by $e_1 + e_2 = [y]$. (Since $y \in \pi_{196} S_{36}$ is a permanent cycle, $d_3([y]) = 0$, so $[y]$ itself is the surviving class in $E_4(S_{34})^{196, 36}$.)
 
-Because $E_\infty(S_{34})^{196, f} = 0$ for all $f \ge 37$ (and $F^{45}\pi_{196} S_{34} = 0$), we conclude $F^{36}\pi_{196} S_{34} = \langle y \rangle = \langle 2\tilde{x} \rangle \subseteq 2\pi_{196} S_{34}$. Therefore
+In grades 37 through 44 the truncated limiting rows at 196 are zero. The sole possible grade-36 line has the representative $2\tilde{x}$ by the calculation above. Since the filtration-45 group maps to zero modulo doubles, $F^{36}\pi_{196} S_{34}\subseteq 2\pi_{196} S_{34}$. Therefore
 $$
 g\pi_{196} S_{34} \le 3 + 2 + 0 = 5,
 $$
@@ -86,11 +90,11 @@ $$
 I_{34,36} \le 5 + 6 - 8 = 3.
 $$
 
-*(Remark: As a consistency check, mapping $2\tilde{x} = y$ along $S_{34} \to S_0$ sends $\tilde{x}$ into $F^{35}\pi_{196} S_0$, hence $2\tilde{x} \in F^{37}\pi_{196} S_0 = 0$. In `S0.js`, label `15682` is marked `l = 9000, p = 1000` (undetermined incoming differentials), while `15221` ($h_0^2 MP^2 x_{91,11}$, the $h_0$-multiple of `15037`) sits at $(197, 33)$ with `l = 9997, p = 1000`, consistent with a $d_3$ hitting `15682` in $S_0$.)*
-
 ## 2. Reconstruction of `missing37`: projected image in $N_{34}$ has length $\le 2$
 
 Write $A = \mathrm{im}(\pi_{196} M_{36} \to \pi_{196} M_{34})$ and let $P \subseteq A$ be the image of $\pi_{197} U_{36} \to \pi_{197} N_{34}$ (identified with a subgroup of $A$ under the positive-gap comparison). By Section 1, $\ell(A) \le 3$. If $\ell(A) \le 2$ we are done, so assume $\ell(A) = 3$. Then every inequality in Section 1 is an equality, and in particular $g\pi_{195} S_{36} = 6$.
+
+The subgroup $K=F^{38}\pi_{195}S_{36}$ has $gK\le2$. Its quotient by the filtration-45 subgroup has length at most one by the rows of $S_{36}$ above. For the image of that subgroup in $K/2K$, apply the high-generator argument at $j=38$ and use the surjection $\pi_{195}S_{38}\to K$. This supplies at most one more generator.
 
 Let $z \in F^{36}\pi_{195} S_{36}$ be a class detected by label `15442` ($g^5 \Delta h_2^2 Mg$). In `lin45.res`, $g^5 \cdot S(95, 16) = [1, 0, 0]$, so `15442` is uniquely identified with basis vector $e_0 \in S(195, 36)$ (which maps to $T(195, 0)$, index $3$, mask $8$ in $M(196, 36)$). Since $h_0(195, 36 \to 37) = 0$, we have $2z \in K := F^{38}\pi_{195} S_{36}$.
 

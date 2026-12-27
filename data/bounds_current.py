@@ -1,4 +1,4 @@
-"""Bounds from baseline_787 and the conditional baseline_754. See math/40-checkpoint.md.
+"""Bounds from baseline_787 and the conditional baseline_754. See math/41-incoming37 for the current calculation.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -33,7 +33,8 @@ SEVEN = {**DEGREE73, (1, 3): 61, (-1, 3): 41}
 GRADE13 = {(1, 1): 44, (1, 2): 45, (1, 3): 60, (-1, 3): 40}
 FIVE_LATE = {(1, 1): 43, (1, 2): 44, (1, 3): 58, (-1, 3): 38}
 CONDITIONAL = {**FIVE_LATE, (1, 3): 56}
-BOUNDS = {(1, 1): 43, (1, 2): 44, (1, 3): 57, (-1, 3): 41}
+CHECKPOINT = {(1, 1): 43, (1, 2): 44, (1, 3): 57, (-1, 3): 41}
+BOUNDS = {(1, 1): 42, (1, 2): 43, (1, 3): 55, (-1, 3): 39}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -191,6 +192,21 @@ def nu_restrictions():
     new.update(I12=-1, I13=-1)
     assert cost == -2 and old.keys().isdisjoint(new)
     rows['extension over the nu cone'] = (cost + 2, old | new)
+    return rows
+
+
+def without_split(rows):
+    assert rows.pop('filtration 37 split rank at least one') == (-1, {'a37': -1})
+    return rows
+
+
+def incoming37_restrictions():
+    rows = without_split(nu_restrictions())
+    extra, acc = model['extra'], model['acc']
+    extra(rows, 'fourth image in grade 37', -1, (-1, ['i37']))
+    for s in range(12, 18):
+        extra(rows, f'six later images separate from {s} through 17', -6,
+              acc('I', s, 17), (-1, acc('i', s+2)))
     return rows
 
 
@@ -352,7 +368,7 @@ def check(generate=False):
         assert (DATA / name).read_text() == output, name
 
     check_csv('conditional_406.csv', kept)
-    print('With the extra split at 37', len(previous), '->', len(previous)-len(early),
+    print('Historical split calculation (superseded)', len(previous), '->', len(previous)-len(early),
           '->', ' -> '.join(str(len(s)) for s in sets))
 
     # Start again before the December 23 split. Neither the proposed
@@ -373,17 +389,15 @@ def check(generate=False):
         ('seven', doubling_restrictions(), (44, 46, 62, 44), 477),
         ('grade13', grade13_restrictions(), (44, 45, 61, 43), 459),
         ('five_late', five_late_restrictions(), (43, 44, 59, 41), 435),
-        ('nu', nu_restrictions(), tuple(BOUNDS.values()), 430),
+        ('nu', nu_restrictions(), tuple(CHECKPOINT.values()), 430),
     ]
     history = DATA / 'duals_without_split.json'
     current = DATA / 'duals.json'
     proofs = {} if generate else json.loads(history.read_text())
-    if not generate:
-        proofs['nu'] = json.loads(current.read_text())
     remaining = original
     counts = [len(original)]
     for name, system, limits, count in stages:
-        assert system.pop('filtration 37 split rank at least one') == (-1, {'a37': -1})
+        without_split(system)
         bounds = dict(zip(BOUNDS, limits, strict=True))
         if generate:
             proofs[name] = generate_duals(system, goals)
@@ -396,18 +410,32 @@ def check(generate=False):
     assert remaining == {(a, b) for b in range(17) for a in range(3, 44)
                          if a+b <= 43 and a+2*b <= 44 and a+3*b <= 57 and 3*b-a <= 41}
     assert sets[-1] < remaining and len(remaining - sets[-1]) == 24
+    rows = incoming37_restrictions()
+    proof = generate_duals(rows, goals) if generate else json.loads(current.read_text())
+    verify_caps(rows, proof, BOUNDS)
+    selected = {p for p in original if fits(*p, BOUNDS)}
+    assert selected == {(a, b) for b in range(16) for a in range(3, 43)
+                        if a+b <= 42 and a+2*b <= 43 and a+3*b <= 55 and 3*b-a <= 39}
+    assert selected < remaining and len(selected) == 406
+    assert len(remaining - selected) == 24
+    # The old conditional count also equalled 406, with different pairs.
+    assert selected - sets[-1] == {(3, b) for b in range(15)} | {(6, 15)}
+    assert sets[-1] - selected == ({(43, 0)} | {(44-2*b, b) for b in range(1, 13)}
+                                   | {(56-3*b, b) for b in range(13, 16)})
+    remaining = selected
+    counts.append(len(remaining))
     if generate:
-        current.write_text(json.dumps(proofs.pop('nu'), indent=1) + '\n')
+        current.write_text(json.dumps(proof, indent=1) + '\n')
         history.write_text(json.dumps(proofs, indent=1) + '\n')
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 430 and len(excluded) == 357
+    assert len(allowed) == 406 and len(excluded) == 381
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
-    print('Without the extra split at 37', ' -> '.join(map(str, counts)))
+    print('Current calculation', ' -> '.join(map(str, counts)))
     print('Current bounds for u*a + v*b by (u,v)', BOUNDS)
-    print('At b = 16 the remaining a values are', sorted(a for a, b in remaining if b == 16))
+    print('At b = 15 the remaining a values are', sorted(a for a, b in remaining if b == 15))
 
 
 if __name__ == '__main__':

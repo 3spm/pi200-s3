@@ -6,9 +6,11 @@ $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **430 candidate pairs**. Using the same assumptions throughout, the [tests on doubles](math/34-doubling/), [grade-13 obstruction](math/33-secondary/), [two fifth images at grade 25](math/35-comparisons/) and [extension over the $\nu$ cone](math/39-nu/) reduce 486 pairs to 430.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **406 candidate pairs**.
 
-The **406** count additionally assumes the [filtration-37 split](math/01-prime2-dec23-f37.md). The incoming differential question for that class remains open. [Compare the two calculations](math/40-checkpoint.md) and the 24 pairs they differ on.
+[Filtration 37 is resolved](math/41-incoming37/). The last class there is hit by $d_4 Z_{33}[7]$, so $E_5(200,37)=0$. A [separate stable calculation](math/41-incoming37/stable.md) identifies the incoming boundary at the pinch. The known high split involution accounts for all of $F^{37}X$.
+
+The proof removes 24 pairs from the [430-pair checkpoint](math/40-checkpoint.md). The superseded split calculation also counted 406 pairs. [Sixteen entries differ in each direction](math/41-incoming37/#numerical-result).
 
 ---
 
@@ -16,12 +18,12 @@ The **406** count additionally assumes the [filtration-37 split](math/01-prime2-
 
 | Want to… | Open |
 |---|---|
-| See the **430** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **406** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
-| Compare the two counts | [Current proof and assumptions](math/40-checkpoint.md) · [Conditional 406 pairs](data/conditional_406.csv) |
+| Check filtration 37 | [Unstable calculation and count](math/41-incoming37/) · [Stable explanation](math/41-incoming37/stable.md) |
 
-### History assuming the additional filtration-37 split
+### Historical counts under the superseded filtration-37 assumption
 
 | Step | Evidence |
 |---|---|
@@ -55,17 +57,17 @@ The **406** count additionally assumes the [filtration-37 split](math/01-prime2-
 
 Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$, $G = a+b$, and $L = a+2b$. (James's exponent theorem gives $4X=0$ unconditionally; see [`math/04-general-lemmas.md`](math/04-general-lemmas.md).)
 
-| Quantity | Dec 15 | Dec 20 | Dec 23 | **Current (Dec 27)** |
+| Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Dec 27)** |
 |---|---:|---:|---:|---:|
-| $a$ | 3–61 | 3–57 | 4–57 | **3–43** |
-| $b$ | 0–25 | 0–22 | 0–21 | **0–16** |
-| $G = a+b$ | 3–61 | 3–57 | 4–57 | **3–43** |
-| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **3–44** |
-| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 57** |
-| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 41** |
-| Candidate pairs | 948 | 787 | 754 | **430** |
+| $a$ | 3–61 | 3–57 | 4–57 | **3–42** |
+| $b$ | 0–25 | 0–22 | 0–21 | **0–15** |
+| $G = a+b$ | 3–61 | 3–57 | 4–57 | **3–42** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **3–43** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 55** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 39** |
+| Candidate pairs | 948 | 787 | 754 | **406** |
 
-- At $b = 16$, the remaining values of $a$ are 7, 8 and 9.
+- At $b = 15$, the remaining values of $a$ are 6 through 10.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -75,7 +77,8 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute $Q_{41} = \mathrm{im}(\pi_{200} P_{<41} \to \pi_{200} P_{<38})$** and bound the outgoing tail loss $c_{41}$ (differentials out of stem 200, source ≤ 37, target ≥ 41 in stem 199) via Theorem 3 ([`math/03-structural-adams/03-application.md`](math/03-structural-adams/03-application.md)).
 3. **Investigate further reductions.**
-   - Proving **$b \ge 1$** would exclude all 41 pairs with $b=0$, leaving **389**.
+   - Proving **$b \ge 1$** would exclude all 40 pairs with $b=0$, leaving **366**.
+   - Proving **$a \ge 5$** would remove the 15 pairs with $a=3$ and the 15 with $a=4$, leaving **376**.
    - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
    - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The incoming differentials and the outgoing differential on mask 6 remain open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
 
@@ -86,7 +89,10 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/).
 
 ```bash
-python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406
+python3 -B math/41-incoming37/verify.py
+python3 -B math/41-incoming37/stable.py
+python3 -B math/32-prime2-dec26-cut37-lemmas/verify_cut37.py
 
 # Historical checks
 python3 -B data/replay_dec23/replay.py    # Exact check: chart, eta product, 7 duals, 787 -> 754

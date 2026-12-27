@@ -60,7 +60,7 @@ def read(directory, grade):
             k += 1
 
 
-def recover(directory, algebra):
+def recover(directory, algebra, *, first=8, last=depth):
     """Return generators and primary columns, including the overlap band."""
     @cache
     def milnor(d, mask):
@@ -71,8 +71,13 @@ def recover(directory, algebra):
         return v
 
     columns = []
-    for s in range(8, depth+1):
+    for s in range(first, last+1):
         new = list(read(directory, s))
+        if s == first:
+            if first == 8:
+                assert all(n < 160 for n,i,row in new)
+            old = new
+            continue
 
         @cache
         def blocks(n):
@@ -155,7 +160,7 @@ def install(coords, dim, algebra):
     return added
 
 
-def regenerate(directory, archive, threads):
+def regenerate(directory, archive, threads, *, last=depth):
     source = (archive / "work/src/compact.cpp").read_text()
     # Raise the degree limit and reuse the two stage files in alternation.
     for before,after in [
@@ -168,7 +173,7 @@ def regenerate(directory, archive, threads):
     (directory / "extend.cpp").write_text(source)
     subprocess.run(["c++", "-std=c++20", "-O3", "-pthread",
                     "extend.cpp", "-o", "extend"], cwd=directory, check=True)
-    subprocess.run(["./extend", str(top), str(depth), str(threads), "0"],
+    subprocess.run(["./extend", str(top), str(last), str(threads), "0"],
                    cwd=directory, check=True)
 
 

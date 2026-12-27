@@ -2,7 +2,12 @@
 #pragma once
 #include "linear.hpp"
 
+#ifdef PI200_PRIMARY_ONLY
+#include "window.hpp"
+#else
 constexpr int left_stem=177, right_stem=214, first_grade=10, last_grade=26;
+constexpr int max_gap=5;
+#endif
 
 struct Algebra {
     static constexpr int N=200, Y=12;

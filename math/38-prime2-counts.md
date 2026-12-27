@@ -1,6 +1,6 @@
 # Combining the new losses with the doubling tests
 
-> The pair counts here assume the additional split at grade 37. See the [current count without that assumption](40-checkpoint.md).
+> The pair counts here use the superseded split assumption at grade 37. See the [current count without that assumption](41-incoming37/).
 
 Work under the chart, filtered comparison and convergence hypotheses of
 the [seven tests](34-doubling/). Write $X_s=U(200,s)$, $Y_s=U(199,s)$

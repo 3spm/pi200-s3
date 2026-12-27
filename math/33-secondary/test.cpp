@@ -4,7 +4,9 @@
 struct Computation {
     System equations;
     Matrix values[6][4];
-#ifdef PI200_NU
+#ifdef PI200_PRIMARY_ONLY
+    static constexpr auto width=band_width;
+#elif defined(PI200_NU)
     int width[6]={0,21,Secondary::keep,15,12,9};
 #else
     int width[6]={0,21,Secondary::keep,14,10,5};
@@ -220,9 +222,9 @@ struct Computation {
 
     void run() {
         start();
-        for (int g=3; g<=5; ++g) {
+        for (int g=3; g<=max_gap; ++g) {
             order.reach(g+1);
-            for (int p=0; p<=5-g; ++p) stage(g,p);
+            for (int p=0; p<=max_gap-g; ++p) stage(g,p);
             order.extend(g,values[g][0],width[g]);
         }
     }
@@ -234,6 +236,7 @@ struct Computation {
         assert(op.size()==1 && op.front().first==0);
         return equations.reduce(op.front().second);
     }
+#ifndef PI200_PRIMARY_ONLY
     void test() const {
         const int x=P.index(200,13,3);
         vector<int> inputs{x};
@@ -282,9 +285,12 @@ struct Computation {
         cout << "Y16[256] = 1 + u1 + u4 + u64, Y18[16] = 1 + q Y16[256]" << endl;
         cout << "PASS z13 >= 1" << endl;
     }
+#endif
 };
 
-#ifdef PI200_NU
+#ifdef PI200_PRIMARY_ONLY
+#include PI200_CHECK
+#elif defined(PI200_NU)
 #include "../39-nu/check.hpp"
 #endif
 
@@ -294,9 +300,17 @@ int main() {
     alg.read();
     P.read();
     Computation c;
+#ifdef PI200_PRIMARY_ONLY
+    assert(P.second.empty() && P.third.empty());
+    cin >> ws;
+    assert(cin.eof());
+    c.run();
+    check(c);
+#else
     c.run();
     c.test();
 #ifdef PI200_NU
     check_nu(c);
+#endif
 #endif
 }

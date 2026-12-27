@@ -1,6 +1,6 @@
 # Counting doubles and incoming boundaries at six filtrations
 
-> The pair counts here assume the additional split at grade 37. See the [current count without that assumption](../40-checkpoint.md).
+> The pair counts here use the superseded split assumption at grade 37. See the [current count without that assumption](../41-incoming37/).
 
 Use the hypotheses of the [filtered comparison](../15-prime2-comparison/)
 and the [fifth-page calculation](../27-prime2-fifth/), including their

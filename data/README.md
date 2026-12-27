@@ -6,17 +6,19 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **430** candidate $(a,b)$ pairs |
-| `excluded.csv` | **357** pairs removed from the December 20 list of 787 |
+| `allowed.csv` | Current **406** candidate $(a,b)$ pairs |
+| `excluded.csv` | **381** pairs removed from the December 20 list of 787 |
 | `duals.json` | Four integer certificates for the current bounds |
-| `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459 and 435 pairs |
+| `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459, 435 and 430 pairs |
 | `bounds_current.py` | Replays both counts and verifies all three pair lists |
 
-The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $a+b\le43$, $a+2b\le44$, $a+3b\le57$ and $3b-a\le41$. Thus $b\le16$. At $b=16$ the range is $7\le a\le9$. See the [comparison of assumptions](../math/40-checkpoint.md).
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $a+b\le42$, $a+2b\le43$, $a+3b\le55$ and $3b-a\le39$. Thus $b\le15$. At $b=15$ the range is $6\le a\le10$. See the [incoming differential and count](../math/41-incoming37/).
 
 Run `python3 -B data/bounds_current.py` for the integer verification in standard Python. The `--generate` option also uses SciPy to find weights and regenerate the lists.
 
-## Conditional calculation with an additional split in grade 37
+## Historical calculation assuming a split in grade 37
+
+The grade-37 assumption has been superseded. The two lists of 406 candidates differ by 16 pairs in each direction.
 
 | File | Description |
 |---|---|

@@ -71,7 +71,7 @@ p2=Product.__new__(Product)
 p2.A=Algebra(21)
 p2.S=p2.M=Resolution(other.with_suffix('.res'))
 assert [p2.multiply(194,35,1<<j,1,1) for j in (0,1)]==[16,0]
-print('PASS: U(200,37) mask 32 -> Moore mask 128 -> stable mask 16 = surviving chart class 15443')
+print('PASS: U(200,37) mask 32 -> Moore mask 128 -> stable mask 16 = chart entry 15443 (no nonboundary test)')
 
 g=runpy.run_path(str(data_dir/'baseline_787/bounds.py'))
 R=g['restrictions']()
@@ -99,4 +99,4 @@ for name,rows in [('allowed.csv',keep),('excluded.csv',dropped)]:
     text=''.join(','.join(map(str,r))+'\n' for r in [header]+rows)
     if '--generate' in sys.argv:(snapshot/name).write_text(text)
     assert (snapshot/name).read_text()==text
-print('PASS: seven exact dual bounds and two CSVs; 787 -> 754')
+print('PASS: historical dual bounds and CSVs assuming the superseded split, 787 -> 754')

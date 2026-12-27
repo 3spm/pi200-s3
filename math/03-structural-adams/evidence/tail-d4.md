@@ -1,5 +1,7 @@
 # Reduction of the incoming fourth differential at filtration 37
 
+> Both the mixed third differential and the nonzero fourth differential are now [verified directly](../../41-incoming37/stable.md). The [unstable calculation](../../41-incoming37/) also gives the incoming boundary independently.
+
 Write U for the unstable Adams sequence on the 3-sphere, M for the stable Moore sequence, S for the sphere sequence and G for the shifted fiber of [cone.md](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/highvanish/cone.md). Use absolute degrees on U. The inputs are the hypotheses there, the [upper-edge pairs](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/incoming/hybrid/paired33.md), [comparison at 34](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/crosscheck/exclusion34.md), [unstable pair](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/crosscheck/pair37.md), [Moore calculation](https://github.com/3spm/pi200-s3/blob/archive/pre-simplify/work/exponent/pre33.md) and the additional mixed third-differential hypothesis below. Run `python3 -B d4.py` for the additional matrix checks. The script reads the archived rows and checks the dimension and coordinate arguments here. It does not compute a new sphere fourth differential.
 
 **Claim.** Provided the sphere third differential on mask 5 at S(196,33) has both bits 1 and 16 at S(195,36), unstable mask 32 at U(200,37) is an incoming fourth-differential boundary if and only if sphere Lin mask 1 at S(196,32) supports a nonzero fourth differential.
