@@ -220,7 +220,7 @@ $$
                      \sum_{s=13}^{35}z_s\le58+1-35=24 .
 $$
 Together with [the absolute test at 21](../50-grade21/), this
-raises $a+b$ to at least 20, leaving [142 pairs](../../data/allowed.csv)
+raises $a+b$ to at least 20, leaving [142 pairs](../../data/duals_tail.json)
 from [150](../../data/duals_grade21.json). These are necessary bounds.
 
 ## Verification

@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **142 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **98 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -20,6 +20,11 @@ The [current list](../data/allowed.csv) has **142 pairs**. The new calculations 
 | 49 | [Counting targets in degree 199](49-targets/) | $\sum_{s=13}^{35}z_s\le25$, so $a+b\ge18$ | 212 → 158 |
 | 50 | [Absolute test at 21](50-grade21/) | $c_{21}+i_{21}\le1$, so $a+b\ge19$ | 158 → 150 |
 | 51 | [The last correction vanishes](51-tail/) | $Q_{41}=B$ and $a+b\ge20$ | 150 → 142 |
+| 52 | [Grade 15](52-first/), [grades 29 and 30](52-middle/), [high grades](52-high/) | Two jumps or losses and sharper target bounds give $a+b\le35$, $a\ge b+5$, $b\le8$ | 142 → 128 |
+| 53 | [Joint loss in grades 19 and 21](53-joint/) | $z_{19}+z_{21}\ge3$ gives $a+b\le34$ and $a+2b\le37$ | 128 → 119 |
+| 54 | [The grade-23 coextension](54-grade23/) | $c_{23}+i_{23}=0$ gives $a+b\ge21$ and $b\le7$ | 119 → 101 |
+| 55 | [A shared rank at 21](55-joint21/) | Three incoming directions and a double have a joint cost, giving $a\ge16$ | 101 → 99 |
+| 56 | [Fifteen outgoing ranks before 29](56-reserve/) | The two later primary tests give $a+3b\le43$ | 99 → 98 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

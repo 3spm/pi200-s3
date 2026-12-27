@@ -6,9 +6,14 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **142** candidate $(a,b)$ pairs |
-| `excluded.csv` | **645** pairs removed from the December 20 list of 787 |
-| `duals.json` | Seven integer certificates for the current bounds |
+| `allowed.csv` | Current **98** candidate $(a,b)$ pairs |
+| `excluded.csv` | **689** pairs removed from the December 20 list of 787 |
+| `duals.json` | Eight integer certificates for the current bounds after reserving fifteen outgoing ranks |
+| `duals_shared21.json` | Shared rank at 21, leaving 99 pairs |
+| `duals_grade23.json` | No double or extra incoming rank at 23, leaving 101 pairs |
+| `duals_joint.json` | Joint loss at 19 or 21, leaving 119 pairs |
+| `duals_three_tests.json` | Jumps or losses at 15 and 29 and the high-grade tests, leaving 128 pairs |
+| `duals_tail.json` | Tail calculation, leaving 142 pairs |
 | `duals_grade21.json` | Absolute test at 21, leaving 150 pairs |
 | `duals_targets.json` | Degree-199 target count, leaving 158 pairs |
 | `duals_grade18.json` | Projection in grade 18, leaving 212 pairs |
@@ -29,7 +34,11 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459, 435 and 430 pairs |
 | `bounds_current.py` | Replays the intermediate and final counts and verifies the pair lists |
 
-The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $20\le a+b\le37$, $a+2b\le38$, $a+3b\le47$, $3b-a\le14$ and $b-a\le-4$. Thus $b\le9$. At $b=9$ the range is $13\le a\le20$. See [the two obstructions](../math/42-two-obstructions/), [the seventh differential](../math/44-doubling/), [the calculations through 30](../math/44-doubling/through28.md), [the tests on doubles](../math/45-no15/), [the third test on the ν cone](../math/44-doubling/nu20.md), [the lifts at grade 14](../math/46-nu/), [the comparison at 12](../math/44-doubling/sigma12.md), [the joint test at 13 and 21](../math/47-nu22/), [the projection at 18](../math/48-grade18/) [the degree-199 targets](../math/49-targets/), [the absolute test at 21](../math/50-grade21/) and [the tail proof](../math/51-tail/).
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $21\le a+b\le34$, $a+2b\le37$, $a+3b\le43$, $3b-a\le5$, $b-a\le-9$, $b\le7$ and $a\ge16$. At $b=7$ the range is $16\le a\le22$.
+
+The [three tests](../math/README.md) and [joint rank loss](../math/53-joint/) bring the count from 142 to 119. The [grade-23 proof](../math/54-grade23/), [rank shared at 21](../math/55-joint21/) and [fifteen outgoing ranks](../math/56-reserve/) account for the final 21 exclusions.
+
+See [the two obstructions](../math/42-two-obstructions/), [the seventh differential](../math/44-doubling/), [the calculations through 30](../math/44-doubling/through28.md), [the tests on doubles](../math/45-no15/), [the third test on the ν cone](../math/44-doubling/nu20.md), [the lifts at grade 14](../math/46-nu/), [the comparison at 12](../math/44-doubling/sigma12.md), [the joint test at 13 and 21](../math/47-nu22/), [the projection at 18](../math/48-grade18/), [the degree-199 targets](../math/49-targets/), [the absolute test at 21](../math/50-grade21/) and [the tail proof](../math/51-tail/).
 
 Run `python3 -B data/bounds_current.py` for the integer verification in standard Python. The `--generate` option also uses SciPy to find weights and regenerate the lists.
 

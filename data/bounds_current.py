@@ -51,7 +51,14 @@ NU22 = {**SIGMA12, (-1, 3): 18, (-1, 1): -2, (0, 1): 10, (-1, -1): -4}
 GRADE18 = {**NU22, (-1, 3): 14, (-1, 1): -4, (0, 1): 9, (-1, -1): -6}
 TARGETS = {**GRADE18, (-1, -1): -18}
 GRADE21 = {**TARGETS, (-1, -1): -19}
-BOUNDS = {**GRADE21, (-1, -1): -20}
+TAIL = {**GRADE21, (-1, -1): -20}
+THREE_TESTS = {(1, 1): 35, (1, 2): 38, (1, 3): 46, (-1, 3): 11,
+               (-1, 1): -5, (0, 1): 8, (-1, -1): -20}
+JOINT = {**THREE_TESTS, (1, 1): 34, (1, 2): 37, (1, 3): 45}
+GRADE23 = {(1, 1): 34, (1, 2): 37, (1, 3): 44, (-1, 3): 6,
+           (-1, 1): -8, (0, 1): 7, (-1, -1): -21}
+SHARED21 = {**GRADE23, (-1, 3): 5, (-1, 1): -9, (-1, 0): -16}
+BOUNDS = {**SHARED21, (1, 3): 43}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -336,9 +343,54 @@ def grade21_restrictions():
     return rows
 
 
-def current_restrictions():
+def tail_restrictions():
     rows = grade21_restrictions()
     model['extra'](rows, 'settled tail in degree 199', 24, [f'z{s}' for s in range(13, 36)])
+    return rows
+
+
+def three_test_restrictions():
+    rows = tail_restrictions()
+    extra, acc = model['extra'], model['acc']
+    extra(rows, 'double from 15 or loss', -2, (-1, ['m15.18', 'z15', 'i18']))
+    runpy.run_path(str(DATA.parent / 'math/52-middle/replay.py'))['add'](rows, model)
+    extra(rows, 'no later outgoing at 30 or 34', 0, ['z30', 'z34'])
+    # The two target savings in stem 199 occur in different grades.
+    extra(rows, 'eta on the remaining target at 32', 23, acc('z', 13, 35), (-1, ['i34']))
+    extra(rows, 'eta on both targets at 29 and 32', 22, acc('z', 13, 35),
+          (-1, ['i32', 'i34']))
+    return rows
+
+
+def joint_restrictions():
+    rows = three_test_restrictions()
+    model['extra'](rows, 'joint loss at 19 or 21', -3, (-1, ['z19', 'z21']))
+    return rows
+
+
+def grade23_restrictions():
+    rows = joint_restrictions()
+    model['extra'](rows, 'no extra incoming or double at grade 23', 0,
+                   model['ends'](23) + ['i23'])
+    return rows
+
+
+def shared21_restrictions():
+    rows = grade23_restrictions()
+    # The loss at Y21 and the double at X21 share a rank. This includes
+    # the two independent target savings at Y29 and Y32.
+    model['extra'](rows, 'shared rank at grade 21', 20,
+                   model['acc']('z', 13, 35) + model['ends'](21),
+                   (-1, ['i32', 'i34', 'i18', 'i19', 'z12']))
+    return rows
+
+
+def current_restrictions():
+    rows = shared21_restrictions()
+    # Fifteen outgoing ranks in these sources have targets at or below 28.
+    model['extra'](rows, 'primary tests at 29 and 30 after fifteen losses', -13,
+                   model['ends'](29) + model['ends'](30) + ['i29', 'i30'],
+                   (-1, model['acc']('z', 12, 27)))
     return rows
 
 
@@ -579,7 +631,12 @@ def check(generate=False):
             ('duals_grade18.json', grade18_restrictions(), GRADE18, 212),
             ('duals_targets.json', targets_restrictions(), TARGETS, 158),
             ('duals_grade21.json', grade21_restrictions(), GRADE21, 150),
-            ('duals.json', current_restrictions(), BOUNDS, 142)]:
+            ('duals_tail.json', tail_restrictions(), TAIL, 142),
+            ('duals_three_tests.json', three_test_restrictions(), THREE_TESTS, 128),
+            ('duals_joint.json', joint_restrictions(), JOINT, 119),
+            ('duals_grade23.json', grade23_restrictions(), GRADE23, 101),
+            ('duals_shared21.json', shared21_restrictions(), SHARED21, 99),
+            ('duals.json', current_restrictions(), BOUNDS, 98)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -590,12 +647,12 @@ def check(generate=False):
         counts.append(count)
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
-    assert remaining == {(a, b) for b in range(10) for a in range(3, 38)
-                         if a+b <= 37 and a+2*b <= 38 and a+3*b <= 47 and b-a <= -4 and a+b >= 20}
+    assert remaining == {(a, b) for b in range(8)
+                         for a in range(max(21-b, 16), min(34-b, 37-2*b, 43-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 142 and len(excluded) == 645
+    assert len(allowed) == 98 and len(excluded) == 689
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

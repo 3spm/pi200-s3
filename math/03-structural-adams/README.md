@@ -1,6 +1,6 @@
 # Structural theorem and π₂₀₀(S³) checkpoint
 
-**27 December update.** The [tail calculation](../51-tail/) gives $c_{41}=0$ and $Q_{41}=B$ under the comparison and signed hypotheses. The [current count](../../README.md) is 142 pairs. The table below records the earlier audit.
+**27 December update.** The [tail calculation](../51-tail/) gives $c_{41}=0$ and $Q_{41}=B$ under the comparison and signed hypotheses. The [current count](../../README.md) is 98 pairs. The table below records the earlier audit.
 
 **21 December 2026 • Structural audit.** No new pair was excluded. Under the inherited hypotheses, 787 candidates remain out of the original 948. The exact values of $a,b$ are open. No remote jobs or new research searches are required to inspect this checkpoint.
 
