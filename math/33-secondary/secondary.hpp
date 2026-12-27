@@ -44,15 +44,17 @@ struct Order {
         reach(2);
     }
 
-    // All nonnegative three-grade operations are allowed here. We need
-    // longer chains only when the maximal step spans at most three grades.
-    // In particular a four-grade step of negative operation degree is
-    // irrelevant to every chain test and contributes zero as an operation.
+    // The original calculation allows every nonnegative entry from span
+    // three on. The extended calculation also removes direct entries
+    // proved zero at those spans. Unknown entries beyond the width stay.
     void extend(int span, const Matrix& values, int width) {
         for (int d=0; d<=1+right_stem-left_stem; ++d)
             P.each(d,span,1,0,[&](int x,int y) {
                 if (height[x][y]) return;
-                if (span>=3 || d>width || values.count(pair_key(x,y))) edge(x,y);
+#ifndef PI200_EXTENDED
+                if (span>=3) return edge(x,y);
+#endif
+                if (d>width || values.count(pair_key(x,y))) edge(x,y);
             });
         reach(span+1);
     }
@@ -75,7 +77,7 @@ struct Secondary {
         Id lo=0;
         array<Id,Algebra::Y> high{};
         int d=P.degree(x,y)+1;
-        assert(0<=d && d<=22);
+        assert(0<=d && d<=alg.width);
         for (auto [z,a] : P.cells[x].out)
             for (auto [w,b] : P.cells[y].in)
                 if (z==w) bits(b,[&](int i) {
@@ -101,7 +103,7 @@ struct Secondary {
         return value;
     }
 
-#ifdef PI200_PRIMARY_ONLY
+#ifdef PI200_WINDOW
     static constexpr int width=secondary_width, keep=keep_width;
 #else
     static constexpr int width=19;
@@ -159,7 +161,7 @@ struct Secondary {
                 if (!diff) bits(rhs(x,y),[&](int i){rows[i].push_back(0);});
                 for (auto& row : rows) equations.add(row);
             });
-#ifndef PI200_PRIMARY_ONLY
+#ifndef PI200_WINDOW
         if (!diff) {
             assert(equations.reduce({6}).empty());
             for (auto [n,s,i,j] : {tuple{199,14,0,10},tuple{200,15,7,3}}) {

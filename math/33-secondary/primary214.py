@@ -60,7 +60,7 @@ def read(directory, grade):
             k += 1
 
 
-def recover(directory, algebra, *, first=8, last=depth):
+def recover(directory, algebra, *, first=8, last=depth, limit=width):
     """Return generators and primary columns, including the overlap band."""
     @cache
     def milnor(d, mask):
@@ -88,7 +88,7 @@ def recover(directory, algebra, *, first=8, last=depth):
                 if d <= 0:
                     break
                 size = count(d, (n+s)//2)
-                if m >= 160 and d <= width:
+                if m >= 160 and d <= limit:
                     assert size == len(words(d))
                     result.append((d,j,p,(1<<size)-1))
                 p += size

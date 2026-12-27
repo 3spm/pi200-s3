@@ -6,11 +6,20 @@ $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **406 candidate pairs**.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **251 candidate pairs**.
+
+For each integer $0\le b\le11$, the surviving integers $a$ form the interval
+$$
+     \max(3,b+1)\le a\le\min(37-b,38-2b,47-3b).
+$$
+
+The [proof index](math/README.md) tracks the reductions from [406 pairs](data/incoming37_406.csv).
+The new upper bounds use [losses in grades 20 and 21](math/42-two-obstructions/), [two split tests and a loss at 26](math/44-doubling/), a [sixth differential at 22](math/44-doubling/through28.md) and a [fourth incoming image at 30](math/44-doubling/through28.md).
+The lower bound on $a$ uses [two vanishing jump counts](math/45-no15/) and the [comparison on the Moore space](math/44-doubling/sigma12.md) in grades 12 through 20.
 
 [Filtration 37 is resolved](math/41-incoming37/). The last class there is hit by $d_4 Z_{33}[7]$, so $E_5(200,37)=0$. A [separate stable calculation](math/41-incoming37/stable.md) identifies the incoming boundary at the pinch. The known high split involution accounts for all of $F^{37}X$.
 
-The proof removes 24 pairs from the [430-pair checkpoint](math/40-checkpoint.md). The superseded split calculation also counted 406 pairs. [Sixteen entries differ in each direction](math/41-incoming37/#numerical-result).
+The grade-37 proof removes 24 pairs from the [430-pair checkpoint](math/40-checkpoint.md). The superseded split calculation also counted 406 pairs. [Sixteen entries differ in each direction](math/41-incoming37/#numerical-result).
 
 ---
 
@@ -18,9 +27,10 @@ The proof removes 24 pairs from the [430-pair checkpoint](math/40-checkpoint.md)
 
 | Want to… | Open |
 |---|---|
-| See the **406** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **251** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
+| Check the new losses | [Grades 20 and 21](math/42-two-obstructions/) · [Grade 26 and split tests](math/44-doubling/) · [Grades 22 and 30](math/44-doubling/through28.md) · [Doubles](math/45-no15/) · [ν cone](math/44-doubling/nu20.md) · [Moore lifts at 14](math/46-nu/) and [12](math/44-doubling/sigma12.md) |
 | Check filtration 37 | [Unstable calculation and count](math/41-incoming37/) · [Stable explanation](math/41-incoming37/stable.md) |
 
 ### Historical counts under the superseded filtration-37 assumption
@@ -59,15 +69,16 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 
 | Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Dec 27)** |
 |---|---:|---:|---:|---:|
-| $a$ | 3–61 | 3–57 | 4–57 | **3–42** |
-| $b$ | 0–25 | 0–22 | 0–21 | **0–15** |
-| $G = a+b$ | 3–61 | 3–57 | 4–57 | **3–42** |
-| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **3–43** |
-| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 55** |
-| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 39** |
-| Candidate pairs | 948 | 787 | 754 | **406** |
+| $a$ | 3–61 | 3–57 | 4–57 | **3–37** |
+| $b$ | 0–25 | 0–22 | 0–21 | **0–11** |
+| $G = a+b$ | 3–61 | 3–57 | 4–57 | **3–37** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **3–38** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 47** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ 21** |
+| $b-a$ | — | — | — | **≤ -1** |
+| Candidate pairs | 948 | 787 | 754 | **251** |
 
-- At $b = 15$, the remaining values of $a$ are 6 through 10.
+- At $b = 11$, the remaining values of $a$ are 12 through 14.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -77,8 +88,8 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute $Q_{41} = \mathrm{im}(\pi_{200} P_{<41} \to \pi_{200} P_{<38})$** and bound the outgoing tail loss $c_{41}$ (differentials out of stem 200, source ≤ 37, target ≥ 41 in stem 199) via Theorem 3 ([`math/03-structural-adams/03-application.md`](math/03-structural-adams/03-application.md)).
 3. **Investigate further reductions.**
-   - Proving **$b \ge 1$** would exclude all 40 pairs with $b=0$, leaving **366**.
-   - Proving **$a \ge 5$** would remove the 15 pairs with $a=3$ and the 15 with $a=4$, leaving **376**.
+   - Proving **$b \ge 1$** would exclude all 35 pairs with $b=0$, leaving **216**.
+   - Proving **$a \ge 5$** would remove 7 pairs, leaving **244**.
    - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
    - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The incoming differentials and the outgoing differential on mask 6 remain open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
 
@@ -89,7 +100,12 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/).
 
 ```bash
-python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251
+python3 -B math/42-two-obstructions/replay.py
+python3 -B math/42-two-obstructions/replay.py --primary-only
+python3 -B math/44-doubling/verify.py ARCHIVE  # extracted archive/pre-simplify tree
+python3 -B math/44-doubling/through28.py
+python3 -B math/45-no15/replay.py
 python3 -B math/41-incoming37/verify.py
 python3 -B math/41-incoming37/stable.py
 python3 -B math/32-prime2-dec26-cut37-lemmas/verify_cut37.py

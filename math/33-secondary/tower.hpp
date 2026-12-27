@@ -2,7 +2,7 @@
 #pragma once
 #include "linear.hpp"
 
-#ifdef PI200_PRIMARY_ONLY
+#ifdef PI200_WINDOW
 #include "window.hpp"
 #else
 constexpr int left_stem=177, right_stem=214, first_grade=10, last_grade=26;
@@ -10,15 +10,18 @@ constexpr int max_gap=5;
 #endif
 
 struct Algebra {
-    static constexpr int N=200, Y=12;
-    int count[23]{}, base[23]{}, degree[N]{}, ydegree[Y]{}, parts=0;
+    static constexpr int N=325, Y=12;
+    int count[28]{}, base[28]{}, degree[N]{}, ydegree[Y]{}, parts=0, width=0;
     Id mul[N][N]{}, two[N][N]{}, correction[N][Y]{};
     vector<pair<int,Id>> yy[N][N];
 
     void read() {
-        int width,n;
+        int n;
         cin >> width >> n >> parts;
-        assert(width == 22 && n <= N && parts <= Y);
+        assert(22 <= width && width <= 27 && n <= N && parts <= Y);
+#ifdef PI200_WINDOW
+        assert(secondary_width+2 <= band_width[1] && band_width[1] <= width);
+#endif
         int index = 0;
         for (int d=0; d<=width; ++d) {
             cin >> count[d];
@@ -51,7 +54,7 @@ struct Algebra {
         Id result = 0;
         int d = degree[a]+ydegree[u]-1;
         bits(correction[a][u],[&](int k) {
-            assert(d >= 0 && d+degree[b] <= 22);
+            assert(d >= 0 && d+degree[b] <= width);
             result ^= mul[base[d]+k][b];
         });
         return result;
@@ -97,7 +100,7 @@ struct Primary {
             Id value;
             cin >> n >> s >> i >> m >> j >> value;
             int x=index(n,s,i), y=index(m,s+1,j);
-            assert(value && 1<=degree(x,y) && degree(x,y)<=21);
+            assert(value && 1<=degree(x,y) && degree(x,y)<=alg.width);
             cells[x].out.emplace_back(y,value);
             cells[y].in.emplace_back(x,value);
         }
@@ -140,7 +143,7 @@ struct Primary {
     // Labels are injective within one grade difference. K has shift 0.
     Id local(int x, int y, int k, int shift=1) const {
         int d=degree(x,y)-1+shift;
-        assert(0<=d && d<=22 && 0<=k && k<alg.count[d]);
+        assert(0<=d && d<=alg.width && 0<=k && k<alg.count[d]);
         return (Id(d+1)<<23) | (Id(x)<<10) | (Id(cells[y].i)<<5) | Id(k);
     }
 

@@ -1,4 +1,4 @@
-"""Bounds from baseline_787 and the conditional baseline_754. See math/41-incoming37 for the current calculation.
+"""Bounds from baseline_787 and the conditional baseline_754. See math/41-incoming37 and subsequent proofs.
 
 Run with Python 3.11 or later. Only --generate needs SciPy. Verification uses
 integer arithmetic on the new row combinations and the inherited list of pairs.
@@ -34,7 +34,19 @@ GRADE13 = {(1, 1): 44, (1, 2): 45, (1, 3): 60, (-1, 3): 40}
 FIVE_LATE = {(1, 1): 43, (1, 2): 44, (1, 3): 58, (-1, 3): 38}
 CONDITIONAL = {**FIVE_LATE, (1, 3): 56}
 CHECKPOINT = {(1, 1): 43, (1, 2): 44, (1, 3): 57, (-1, 3): 41}
-BOUNDS = {(1, 1): 42, (1, 2): 43, (1, 3): 55, (-1, 3): 39}
+INCOMING37 = {(1, 1): 42, (1, 2): 43, (1, 3): 55, (-1, 3): 39}
+GRADE27 = {(1, 1): 40, (1, 2): 41, (1, 3): 53, (-1, 3): 37, (0, 1): 14}
+GRADE20 = {(1, 1): 40, (1, 2): 41, (1, 3): 52, (-1, 3): 36}
+SPLIT201 = {**GRADE20, (-1, 3): 34}
+INTO26 = {(1, 1): 39, (1, 2): 40, (1, 3): 50, (-1, 3): 32}
+THROUGH28 = {(1, 1): 38, (1, 2): 39, (1, 3): 49, (-1, 3): 31, (-1, 1): 7, (0, 1): 13}
+NO15 = {**THROUGH28, (-1, 3): 29, (-1, 1): 5, (0, 1): 12}
+NO17 = {**NO15, (-1, 1): 4}
+INTO30 = {(1, 1): 37, (1, 2): 38, (1, 3): 47, (-1, 3): 27, (-1, 1): 3, (0, 1): 12}
+NU20 = {**INTO30, (-1, 3): 26, (-1, 1): 2}
+SIGMA20 = {**NU20, (-1, 3): 24, (0, 1): 11}
+NU14 = {**SIGMA20, (-1, 3): 22, (-1, 1): 0}
+BOUNDS = {**NU14, (-1, 3): 21, (-1, 1): -1}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -210,6 +222,91 @@ def incoming37_restrictions():
     return rows
 
 
+def grade27_restrictions():
+    rows = incoming37_restrictions()
+    extra = model['extra']
+    extra(rows, 'another outgoing rank at 21', -2, (-1, ['z21']))
+    extra(rows, 'another outgoing rank at 20 or 22', -3, (-1, ['z20', 'z22']))
+    # One fewer direction at 21. Of the two new losses at most one
+    # can erase a test, since only the target at Y27 is used.
+    cost, terms = rows['extension over the nu cone']
+    rows['reserve one of the losses through 27'] = (cost-2, terms.copy())
+    return rows
+
+
+def third_at20_restrictions():
+    rows = grade27_restrictions()
+    model['extra'](rows, 'three outgoing ranks at 20', -3, (-1, ['z20']))
+    return rows
+
+
+def split201_restrictions():
+    rows = third_at20_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add'](rows, model)
+    return rows
+
+
+def into26_restrictions():
+    rows = split201_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add_late'](rows, model)
+    return rows
+
+
+def through28_restrictions():
+    rows = into26_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add28'](rows, model)
+    cost, terms = rows['reserve one of the losses through 27']
+    # The sixth differential has target Y28, outside the tested grades.
+    rows['reserve the sixth differential at 22'] = (cost-1, terms.copy())
+    return rows
+
+
+def no15_restrictions():
+    rows = through28_restrictions()
+    model['extra'](rows, 'no doubles in filtration 15', 0, model['ends'](15))
+    return rows
+
+
+def no17_restrictions():
+    rows = no15_restrictions()
+    model['extra'](rows, 'no doubles in filtration 17', 0, model['ends'](17))
+    return rows
+
+
+def into30_restrictions():
+    rows = no17_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add30'](rows, model)
+    return rows
+
+
+def nu20_restrictions():
+    rows = into30_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add_nu20'](rows, model)
+    return rows
+
+
+def sigma20_restrictions():
+    rows = nu20_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add_sigma20'](rows, model)
+    return rows
+
+
+def nu14_restrictions():
+    rows = sigma20_restrictions()
+    extra, ends = model['extra'], model['ends']
+    x, y = ends(18) + ['i18'], ends(19) + ['i19']
+    for key, cap, terms in [('18', 2, x), ('19', 3, y), ('18 and 19', 5, x+y)]:
+        extra(rows, 'remove all top symbols at 14 for ' + key, cap,
+              terms, (-1, ['I12']))
+    return rows
+
+
+def current_restrictions():
+    rows = nu14_restrictions()
+    runpy.run_path(str(DATA.parent / 'math/44-doubling/verify.py'))['add_sigma12'](rows, model)
+    return rows
+
+
 def generate_duals(rows, goals):
     """Find candidate weights. The exact check below decides their validity."""
     from scipy.optimize import linprog
@@ -237,7 +334,7 @@ def check(generate=False):
     assert model['verify'](first_restrictions(), directions, first) == {'-1,3': 54, '1,3': 75}
 
     rows = nu_restrictions()
-    goals = {f'{u},{v}': model['objective'](u, v) for u, v in BOUNDS}
+    goals = {f'{u},{v}': model['objective'](u, v) for u, v in INCOMING37}
     before = json.loads((DATA / 'duals_comparison.json').read_text())
     assert model['verify'](comparison_restrictions(), goals, before) == {
         '1,1': 54, '1,2': 55, '1,3': 72, '-1,3': 50,
@@ -293,7 +390,7 @@ def check(generate=False):
     duals = generate_duals(rows, goals) if generate else json.loads(path.read_text())
     values = model['verify'](rows, goals, duals)
     # The model counts a-1. Add the split high summand after flooring.
-    caps = {(u, v): values[f'{u},{v}'] + u for u, v in BOUNDS}
+    caps = {(u, v): values[f'{u},{v}'] + u for u, v in INCOMING37}
     assert caps == CONDITIONAL, caps
 
     with (DATA / 'baseline_754/allowed.csv').open(newline='') as f:
@@ -392,13 +489,13 @@ def check(generate=False):
         ('nu', nu_restrictions(), tuple(CHECKPOINT.values()), 430),
     ]
     history = DATA / 'duals_without_split.json'
-    current = DATA / 'duals.json'
+    old_path = DATA / 'duals_incoming37.json'
     proofs = {} if generate else json.loads(history.read_text())
     remaining = original
     counts = [len(original)]
     for name, system, limits, count in stages:
         without_split(system)
-        bounds = dict(zip(BOUNDS, limits, strict=True))
+        bounds = dict(zip(INCOMING37, limits, strict=True))
         if generate:
             proofs[name] = generate_duals(system, goals)
         verify_caps(system, proofs[name], bounds)
@@ -411,9 +508,9 @@ def check(generate=False):
                          if a+b <= 43 and a+2*b <= 44 and a+3*b <= 57 and 3*b-a <= 41}
     assert sets[-1] < remaining and len(remaining - sets[-1]) == 24
     rows = incoming37_restrictions()
-    proof = generate_duals(rows, goals) if generate else json.loads(current.read_text())
-    verify_caps(rows, proof, BOUNDS)
-    selected = {p for p in original if fits(*p, BOUNDS)}
+    proof = generate_duals(rows, goals) if generate else json.loads(old_path.read_text())
+    verify_caps(rows, proof, INCOMING37)
+    selected = {p for p in original if fits(*p, INCOMING37)}
     assert selected == {(a, b) for b in range(16) for a in range(3, 43)
                         if a+b <= 42 and a+2*b <= 43 and a+3*b <= 55 and 3*b-a <= 39}
     assert selected < remaining and len(selected) == 406
@@ -425,17 +522,46 @@ def check(generate=False):
     remaining = selected
     counts.append(len(remaining))
     if generate:
-        current.write_text(json.dumps(proof, indent=1) + '\n')
+        old_path.write_text(json.dumps(proof, indent=1) + '\n')
         history.write_text(json.dumps(proofs, indent=1) + '\n')
+    check_csv('incoming37_406.csv', [r for r in baseline
+                                    if tuple(map(int, r[:2])) in remaining])
+
+    for name, system, bounds, count in [
+            ('duals_grade27.json', grade27_restrictions(), GRADE27, 369),
+            ('duals_third_at20.json', third_at20_restrictions(), GRADE20, 365),
+            ('duals_split201.json', split201_restrictions(), SPLIT201, 361),
+            ('duals_into26.json', into26_restrictions(), INTO26, 338),
+            ('duals_through28.json', through28_restrictions(), THROUGH28, 321),
+            ('duals_no15.json', no15_restrictions(), NO15, 311),
+            ('duals_no17.json', no17_restrictions(), NO17, 306),
+            ('duals_into30.json', into30_restrictions(), INTO30, 284),
+            ('duals_nu20.json', nu20_restrictions(), NU20, 277),
+            ('duals_sigma20.json', sigma20_restrictions(), SIGMA20, 275),
+            ('duals_nu14.json', nu14_restrictions(), NU14, 260),
+            ('duals.json', current_restrictions(), BOUNDS, 251)]:
+        goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
+        path = DATA / name
+        duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
+        verify_caps(system, duals, bounds)
+        selected = {p for p in original if fits(*p, bounds)}
+        assert selected < remaining and len(selected) == count
+        remaining = selected
+        counts.append(count)
+        if generate:
+            path.write_text(json.dumps(duals, indent=1) + '\n')
+    assert remaining == {(a, b) for b in range(12) for a in range(3, 38)
+                         if a+b <= 37 and a+2*b <= 38 and a+3*b <= 47 and b-a <= -1}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 406 and len(excluded) == 381
+    assert len(allowed) == 251 and len(excluded) == 536
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))
     print('Current bounds for u*a + v*b by (u,v)', BOUNDS)
-    print('At b = 15 the remaining a values are', sorted(a for a, b in remaining if b == 15))
+    high = max(b for a, b in remaining)
+    print(f'At b = {high} the remaining a values are', sorted(a for a, b in remaining if b == high))
 
 
 if __name__ == '__main__':

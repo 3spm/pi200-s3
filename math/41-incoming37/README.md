@@ -276,13 +276,13 @@ once in the grade sum.
 
 ## Numerical result
 
-The [integer certificates](../../data/duals.json) applied without
+The [integer certificates](../../data/duals_incoming37.json) applied without
 the superseded row $a_{37}\ge1$ give
 $$
  a+b\le42,\qquad a+2b\le43,\qquad a+3b\le55,\qquad 3b-a\le39 .
 $$
 Together with $a\ge3$, $b\ge0$ these describe exactly the
-[406 listed pairs](../../data/allowed.csv). At $b=15$, $6\le a\le10$.
+[406 listed pairs](../../data/incoming37_406.csv). At $b=15$, $6\le a\le10$.
 There is no positive lower bound on $b$ from these inequalities.
 
 The old [split calculation](../../data/conditional_406.csv) also had

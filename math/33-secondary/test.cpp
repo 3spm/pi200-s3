@@ -1,10 +1,10 @@
-// Signed rows across four, five and six grades in the extended primary band.
+// Signed rows on compressed intervals of the minimal primary resolution.
 #include "secondary.hpp"
 
 struct Computation {
     System equations;
-    Matrix values[6][4];
-#ifdef PI200_PRIMARY_ONLY
+    Matrix values[max_gap+1][max_gap-1];
+#ifdef PI200_WINDOW
     static constexpr auto width=band_width;
 #elif defined(PI200_NU)
     int width[6]={0,21,Secondary::keep,15,12,9};
@@ -12,6 +12,15 @@ struct Computation {
     int width[6]={0,21,Secondary::keep,14,10,5};
 #endif
     unordered_map<Id,vector<Component>> sections;
+
+    int stored_width(int g) const {
+#ifdef PI200_EXTENDED
+        // No further equations use the last matrix. Only its scalar
+        // entries are inspected. Leave every higher comparison possible.
+        if (g==max_gap) return 0;
+#endif
+        return width[g];
+    }
 
     void start() {
         order.start(values[1][0]);
@@ -23,7 +32,7 @@ struct Computation {
         }
         // Each shifted placement has a separate copy of the homogeneous
         // secondary solution. The unshifted V is shared by every copy.
-        for (int p=0; p<=3; ++p) {
+        for (int p=0; p<=max_gap-2; ++p) {
             auto add=[&](const Matrix& m,int tag) {
                 Row keys;
                 for (auto& [k,e] : m) keys.push_back(k);
@@ -51,9 +60,9 @@ struct Computation {
         static const Operation empty;
         int h=order.height[x][y], d=P.degree(x,y), g=P.gap(x,y);
         if (!h || d<0) return empty;
-        assert(h<=2 && 1<=g && g<=5 && d<=width[g]);
+        assert(h<=2 && 1<=g && g<=max_gap && d<=stored_width(g));
         if (h==1) p=0;
-        assert(0<=p && p<=3);
+        assert(0<=p && p<=max_gap-2);
         const auto& m=values[g][p];
         auto it=m.find(pair_key(x,y));
         return it==m.end() ? empty : it->second;
@@ -76,7 +85,7 @@ struct Computation {
         if (sections.count(key)) return sections.at(key);
         assert(order.height[x][y]==2);
         int d=P.degree(x,y)+1;
-        assert(0<=d && d<=22);
+        assert(0<=d && d<=alg.width);
         Rows low(alg.count[d]);
         map<int,Row> high;
         int n=P.cells[x].n,m=P.cells[y].n;
@@ -168,12 +177,61 @@ struct Computation {
         }
     }
 
+#ifdef PI200_EXTENDED
+    // At span g use loops only on direct arrows and, at placement zero,
+    // on the nulls chosen for omitted comparisons of span g-1. A loop
+    // here changes no previously computed operation. See section 42.
+    void normalize_span(int g,int p) {
+        System independent;
+        for (int d=1; d<=width[g]; ++d) {
+            vector<tuple<int,size_t,Id,Row>> candidates;
+            P.each(d,g,1,0,[&](int x,int y) {
+                int h=order.height[x][y];
+                if (h>=3 || (p && h!=2)) return;
+                Rows rows=P.coboundary(x,y,d,[&](int a,int b,int i) {
+                    int k=order.height[a][b];
+                    return k==1 || (!p && k==0) ? P.local(a,b,i,0) : Id(0);
+                });
+                for (int i=0; i<alg.count[d]; ++i)
+                    if (!rows[i].empty())
+                        candidates.emplace_back(h==2,rows[i].size(),P.local(x,y,i),
+                                                std::move(rows[i]));
+            });
+            sort(candidates.begin(),candidates.end());
+            for (auto& [priority,length,key,row] : candidates)
+                if (independent.add(row)) equations.add({key});
+        }
+    }
+
+    void refine(int g) {
+        // Only empty intervals may be removed. An interval with a chain
+        // remains in the order even if its pair operation is zero.
+        for (auto it=values[g][0].begin(); it!=values[g][0].end();) {
+            Id k=it->first;
+            bool keep=order.height[k>>13][k&8191]!=0;
+            for (auto& [a,r] : it->second)
+                if (!keep && !equations.reduce(r).empty()) keep=true;
+            if (keep) ++it;
+            else it=values[g][0].erase(it);
+        }
+        for (int i=2; i<=g; ++i)
+            for (int p=0; p<=max_gap-i; ++p)
+                for (auto& [key,q] : values[i][p])
+                    for (auto& [a,r] : q) r=equations.reduce(r);
+        sections.clear();
+    }
+#endif
+
     void stage(int g,int p) {
         auto keep=[&](int x,int y) {
             int h=order.height[x][y];
             return h<3 && (!p || h==2);
         };
         if (g==3 && !p) spherical();
+#ifdef PI200_EXTENDED
+        normalize_span(g,p);
+        ring.product_limit = g==3 ? 500 : g==4 ? 70 : g==5 ? 30 : 12;
+#endif
         int count=0, omitted=0;
         for (int d=0; d<=width[g]+1; ++d)
             P.each(d,g+1,2,g/2,[&](int x,int y) {
@@ -197,7 +255,7 @@ struct Computation {
         // Solve for the new operation. Residual local unknowns become
         // independent Boolean variables of a new type. For p>0 add the
         // resulting difference back to the ordinary placement.
-        for (int d=0; d<=width[g]; ++d)
+        for (int d=0; d<=stored_width(g); ++d)
             P.each(d,g,1,0,[&](int x,int y) {
                 if (!keep(x,y)) return;
                 Id key=pair_key(x,y);
@@ -206,7 +264,7 @@ struct Computation {
                     int a=alg.base[d]+i;
                     Row r=equations.reduce({P.local(x,y,i)});
                     for (Id& k : r)
-                        if (k>=cutoff) k=ring.variable(g*4+p,k);
+                        if (k>=cutoff) k=ring.variable(100+g*max_gap+p,k);
                     normalize(r);
                     if (p) {
                         auto it=values[g][0].find(key);
@@ -225,7 +283,10 @@ struct Computation {
         for (int g=3; g<=max_gap; ++g) {
             order.reach(g+1);
             for (int p=0; p<=max_gap-g; ++p) stage(g,p);
-            order.extend(g,values[g][0],width[g]);
+#ifdef PI200_EXTENDED
+            refine(g);
+#endif
+            order.extend(g,values[g][0],stored_width(g));
         }
     }
 
@@ -236,7 +297,7 @@ struct Computation {
         assert(op.size()==1 && op.front().first==0);
         return equations.reduce(op.front().second);
     }
-#ifndef PI200_PRIMARY_ONLY
+#ifndef PI200_WINDOW
     void test() const {
         const int x=P.index(200,13,3);
         vector<int> inputs{x};
@@ -288,7 +349,7 @@ struct Computation {
 #endif
 };
 
-#ifdef PI200_PRIMARY_ONLY
+#ifdef PI200_WINDOW
 #include PI200_CHECK
 #elif defined(PI200_NU)
 #include "../39-nu/check.hpp"
@@ -300,8 +361,12 @@ int main() {
     alg.read();
     P.read();
     Computation c;
-#ifdef PI200_PRIMARY_ONLY
+#ifdef PI200_WINDOW
+#ifdef PI200_CHART_INPUT
+    assert(!P.second.empty() && !P.third.empty());
+#else
     assert(P.second.empty() && P.third.empty());
+#endif
     cin >> ws;
     assert(cin.eof());
     c.run();

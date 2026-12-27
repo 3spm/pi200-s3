@@ -27,17 +27,18 @@ file = here / 'primary.json.gz'
 stems, grades = (187, 214), (29, 41)
 
 
-def extract(directory, algebra):
+def extract(directory, algebra, *, limit=21):
     """Restrict the extended compact resolution to the stated rectangle."""
     lo, hi = stems
     first, last = grades
     return [[n,s,i, [[d,j,v] for d,j,v in terms if s > first and n+1-d >= lo]]
-            for n,s,i,terms in recover(directory, algebra, first=first-1, last=last)
+            for n,s,i,terms in recover(directory, algebra, first=first-1, last=last, limit=limit)
             if lo <= n <= hi]
 
 
-def primary(f, columns, algebra):
-    """Check every two-step primary composite of total degree at most 21."""
+def primary(f, columns, algebra, *, charts="-1 -1\n", limit=21):
+    """Check every two-step primary composite through the input degree limit."""
+    assert 1 <= limit <= algebra.M
     dims = defaultdict(int)
     edges = {}
     incoming = defaultdict(list)
@@ -48,7 +49,7 @@ def primary(f, columns, algebra):
         composite = defaultdict(int)
         for d,j,v in terms:
             m = n+1-d
-            assert 1 <= d <= 21 and 0 <= j < dims[m,s-1]
+            assert 1 <= d <= limit and 0 <= j < dims[m,s-1]
             assert 0 < v < 1 << len(algebra.base[d])
             key = m,s-1,j,n,i
             assert key not in edges
@@ -57,7 +58,7 @@ def primary(f, columns, algebra):
                 a = algebra.base[d][k]
                 incoming[n,s,i].append((d,j,a))
                 for e,h,b in incoming[m,s-1,j]:
-                    if d+e <= 21:
+                    if d+e <= limit:
                         composite[d+e,h] ^= algebra.mul(a,b)
         assert not any(composite.values()), (n,s,i)
     vertices = sorted((s,n,count) for (n,s),count in dims.items() if count)
@@ -67,7 +68,7 @@ def primary(f, columns, algebra):
     print(len(edges), file=f)
     for key,v in sorted(edges.items()):
         print(*key,v, file=f)
-    print(-1, -1, file=f)  # no second or third chart
+    f.write(charts)
     print(f'Checked {len(columns)} primary columns and {len(edges)} arrows', flush=True)
 
 

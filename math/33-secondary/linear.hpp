@@ -198,12 +198,36 @@ public:
         }
         return it->second;
     }
+#ifdef PI200_EXTENDED
+    // A new symbol may stand for a long sum. Equal sums share a symbol,
+    // with equality checked on the entire row. Leaving the definition
+    // out of the linear system can only discard consequences.
+    map<Row, Id> aliases;
+    size_t product_limit = 500;
+    Id abbreviation(const Row& r) {
+        assert(!r.empty());
+        if (r.size()==1) return r.front();
+        auto [it, fresh]=aliases.emplace(r, 0);
+        if (fresh) it->second=variable(777, aliases.size());
+        return it->second;
+    }
+#endif
     void append_product(Row& out, const Row& a, const Row& b) {
         if (a.empty() || b.empty()) return;
         if (a == b || b == Row{0}) out.insert(out.end(),a.begin(),a.end());
         else if (a == Row{0}) out.insert(out.end(),b.begin(),b.end());
         else {
+#ifdef PI200_EXTENDED
+            if (a.size()*b.size()>product_limit) {
+                Id i=abbreviation(a.size()>=b.size() ? a : b);
+                const Row& shorter=a.size()>=b.size() ? b : a;
+                if (shorter.size()>16) out.push_back(times(i,abbreviation(shorter)));
+                else for (Id j : shorter) out.push_back(times(i,j));
+                return;
+            }
+#else
             if (a.size()*b.size() > 180000 || out.size() > 900000) throw Omit{};
+#endif
             for (Id x : a)
                 for (Id y : b) out.push_back(times(x,y));
         }

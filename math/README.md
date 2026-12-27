@@ -1,8 +1,22 @@
 # `math/` — Active Proofs & Reading Map
 
-## Start here (41 entries)
+## Start here
 
-The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. The current list and the old conditional list happen to have the same size.
+The [current list](../data/allowed.csv) has **251 pairs**. The new calculations start at 406 pairs.
+
+| Section | Proof | Result | Candidates |
+|---:|---|---|---|
+| 42 | [Two obstructions through grade 27](42-two-obstructions/) | $z_{20}\ge3$ and $z_{21}\ge2$ | 406 → 369 → 365 |
+| 44 | [Split tests and a seventh differential](44-doubling/) | $d_7 Z_{19}[2]$ hits the final line at $X_{26}$ | 365 → 361 → 338 |
+| 44 | [Sixth differential](44-doubling/through28.md) | $z_{22}\ge 1$ | 338 → 321 |
+| 45 | [Two restrictions on doubles](45-no15/) | $c_{15}=c_{17}=0$ | 321 → 311 → 306 |
+| 44 | [Fourth incoming image at 30](44-doubling/through28.md) | $i_{30}\ge 1$ | 306 → 284 |
+| 44 | [Third test on the ν cone](44-doubling/nu20.md) | $c_{18}+i_{18}+c_{19}+i_{19}\le 6+I_{12}+I_{13}$ | 284 → 277 |
+| 44 | [First Moore lift](44-doubling/sigma20.md) | $c_{18}+i_{18}+c_{19}+i_{19}\le 5+I_{12}+I_{13}$ | 277 → 275 |
+| 46 | [The remaining symbols at 14](46-nu/) | $c_{18}+i_{18}+c_{19}+i_{19}\le 5+I_{12}$ | 275 → 260 |
+| 44 | [Earlier Moore comparison](44-doubling/sigma12.md) | $c_{18}+i_{18}\le 2$ and $c_{19}+i_{19}\le 3$ | 260 → 251 |
+
+The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 
 ### Historical calculation with an extra split in grade 37
 
