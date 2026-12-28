@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **56 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **49 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -40,7 +40,11 @@ The [current list](../data/allowed.csv) has **56 pairs**. The new calculations s
 | 65 | [Incoming arrows at 34](65-incoming34/) | $z_{21}+z_{23}\le4$ | 59 |
 | 66 | [Moore comparison at 19](66-hidden19/) | Four normalizing classes extend through 21 | 59 |
 | 67 | [The obstruction at 21](67-chi/) | The same test holds with both grade-14 top units | 59 |
-| 68 | [The rank at 21 and two doubles](68-rank21/) | $r+c_{19}+c_{21}\le3+i_{18}$ and $a\ge21$ | **56** |
+| 68 | [The rank at 21 and two doubles](68-rank21/) | $r+c_{19}+c_{21}\le3+i_{18}$ and $a\ge21$ | 56 |
+| 69 | [One more boundary at 18 or 19](69-incoming/) | $i_{18}+i_{19}\ge3$ gives $b\le5$, $a+2b\le34$ and $a+3b\le38$ | **49** |
+| 70 | [Two vanishing ninth differentials](70-grade21/) | $z_{21}=3$ and any extra incoming boundary at 32 starts at grade 22 or earlier | 49 |
+| 71 | [The remaining coefficient at 13](71-unit2/) | $p_{1158}=0$ gives the exact fifth obstruction row $[8]$ at 13 | 49 |
+| 72 | [The third incoming direction at 19](72-incoming19/) | $i_{19}=3$, so $c_{19}=0$ | 49 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

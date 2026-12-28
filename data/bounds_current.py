@@ -67,7 +67,8 @@ TARGETS15 = {**STABLE29, (-1, -1): -23}
 GRADE18_19 = {**TARGETS15, (-1, 3): -2, (-1, 1): -14}
 UNIT32 = {**GRADE18_19, (1, 1): 33}
 LAMBDA = {**UNIT32, (-1, 3): -3, (-1, 1): -15, (-1, 0): -20}
-BOUNDS = {**LAMBDA, (-1, 0): -21}
+RANK21 = {**LAMBDA, (-1, 0): -21}
+BOUNDS = {**RANK21, (1, 2): 34, (1, 3): 38, (-1, 3): -6, (-1, 1): -16, (0, 1): 5}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -492,7 +493,7 @@ def lambda_restrictions():
     return rows
 
 
-def current_restrictions():
+def rank21_restrictions():
     rows = lambda_restrictions()
     extra, acc, ends = model['extra'], model['acc'], model['ends']
     # Section 65 gives the common final target for sources 21 and 23.
@@ -500,6 +501,21 @@ def current_restrictions():
     # Section 68 gives r + c19 + c21 <= 3 + i18.
     extra(rows, 'shared ranks with Moore lifts through 21', 21,
           acc('z', 13, 35) + ends(19) + ends(21), (-1, ['i32', 'i34', 'i18']))
+    return rows
+
+
+def current_restrictions():
+    rows = rank21_restrictions()
+    # Section 69 forces a new boundary beyond the two third images at 19.
+    model['extra'](rows, 'incoming boundary at 18 or 19', -3, (-1, ['i18', 'i19']))
+    # The ninth differential vanishes at 21 by section 70.
+    model['extra'](rows, 'outgoing rank at 21', 3, ['z21'])
+    # The seventh loss from 23 and the eighth image from 22 in
+    # section 70 are detected by the same scalar.
+    model['extra'](rows, 'incoming at 30 from 22', -1, ['z23'], (-1, ['i30']))
+    # Section 72 detects the missing direction at 19. The grade cap
+    # i19 + c19 <= 3 then forces all jumps ending at 19 to vanish.
+    model['extra'](rows, 'third incoming direction at 19', -3, (-1, ['i19']))
     return rows
 
 
@@ -753,7 +769,8 @@ def check(generate=False):
             ('duals_grade18_19.json', grade18_19_restrictions(), GRADE18_19, 64),
             ('duals_unit32.json', unit32_restrictions(), UNIT32, 62),
             ('duals_lambda.json', lambda_restrictions(), LAMBDA, 59),
-            ('duals.json', current_restrictions(), BOUNDS, 56)]:
+            ('duals_rank21.json', rank21_restrictions(), RANK21, 56),
+            ('duals.json', current_restrictions(), BOUNDS, 49)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -764,12 +781,12 @@ def check(generate=False):
         counts.append(count)
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
-    assert remaining == {(a, b) for b in range(7)
-                         for a in range(max(23-b, 21, 15+b), min(33-b, 35-2*b, 40-3*b)+1)}
+    assert remaining == {(a, b) for b in range(6)
+                         for a in range(max(23-b, 21), min(33-b, 34-2*b, 38-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 56 and len(excluded) == 731
+    assert len(allowed) == 49 and len(excluded) == 738
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))
