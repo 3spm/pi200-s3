@@ -59,7 +59,8 @@ GRADE23 = {(1, 1): 34, (1, 2): 37, (1, 3): 44, (-1, 3): 6,
            (-1, 1): -8, (0, 1): 7, (-1, -1): -21}
 SHARED21 = {**GRADE23, (-1, 3): 5, (-1, 1): -9, (-1, 0): -16}
 RESERVE = {**SHARED21, (1, 3): 43}
-BOUNDS = {**RESERVE, (1, 2): 36, (1, 3): 41, (-1, 3): 2, (-1, 1): -10, (0, 1): 6}
+MOORE = {**RESERVE, (1, 2): 36, (1, 3): 41, (-1, 3): 2, (-1, 1): -10, (0, 1): 6}
+BOUNDS = {**MOORE, (-1, 3): 1, (-1, 1): -11, (-1, 0): -17}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -395,7 +396,7 @@ def reserve_restrictions():
     return rows
 
 
-def current_restrictions():
+def moore_restrictions():
     rows = reserve_restrictions()
     # Section 57 gives a fifth differential from 12 to 17. It accounts
     # for one more rank before the primary tests at 29 and 30.
@@ -403,6 +404,15 @@ def current_restrictions():
     model['extra'](rows, 'primary tests at 29 and 30 after sixteen losses', -14,
                    model['ends'](29) + model['ends'](30) + ['i29', 'i30'],
                    (-1, model['acc']('z', 12, 27)))
+    return rows
+
+
+def current_restrictions():
+    rows = moore_restrictions()
+    # Retaining mask 68 at grade 14 removes the z12 term from section 55.
+    model['extra'](rows, 'shared rank at grade 21 retaining mask 68', 20,
+                   model['acc']('z', 13, 35) + model['ends'](21),
+                   (-1, ['i32', 'i34', 'i18', 'i19']))
     return rows
 
 
@@ -649,7 +659,8 @@ def check(generate=False):
             ('duals_grade23.json', grade23_restrictions(), GRADE23, 101),
             ('duals_shared21.json', shared21_restrictions(), SHARED21, 99),
             ('duals_reserve.json', reserve_restrictions(), RESERVE, 98),
-            ('duals.json', current_restrictions(), BOUNDS, 86)]:
+            ('duals_moore.json', moore_restrictions(), MOORE, 86),
+            ('duals.json', current_restrictions(), BOUNDS, 84)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -661,11 +672,11 @@ def check(generate=False):
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
     assert remaining == {(a, b) for b in range(7)
-                         for a in range(max(21-b, 16), min(34-b, 36-2*b, 41-3*b)+1)}
+                         for a in range(max(21-b, 17), min(34-b, 36-2*b, 41-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 86 and len(excluded) == 701
+    assert len(allowed) == 84 and len(excluded) == 703
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

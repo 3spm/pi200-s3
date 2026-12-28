@@ -165,3 +165,4 @@ def compare(algebra, archive=None):
         for d in (0,1):
             assert not vector(202,15,mask,d)[3]
     print('PASS double Moore image at W12 and the two middle and top tests at 15')
+    return dim, t, vector

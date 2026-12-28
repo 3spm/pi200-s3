@@ -57,11 +57,12 @@ $$
        \le \sum_{s=12}^{27} z_s-16.
 $$
 The [integer checker](../../data/bounds_current.py) adds these two
-constraints and verifies the [eight certificates](../../data/duals.json).
+constraints and verifies the [eight certificates](../../data/duals_moore.json).
 The result is
 $$
    0\le b\le6,\qquad
    \max(21-b,16)\le a\le\min(34-b,36-2b,41-3b).
 $$
-This removes 12 of the previous 98 pairs. The [86 remaining pairs](../../data/allowed.csv)
-include all 14 previous possibilities with $b=0$.
+This removes 12 of the previous 98 pairs. The 86 remaining pairs
+include all 14 previous possibilities with $b=0$. The
+[grade-14 normalization](../59-mask68/) removes two more.

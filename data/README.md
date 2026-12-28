@@ -6,9 +6,10 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **86** candidate $(a,b)$ pairs |
-| `excluded.csv` | **701** pairs removed from the December 20 list of 787 |
-| `duals.json` | Eight integer certificates for the current bounds after the fifth differential from grade 12 |
+| `allowed.csv` | Current **84** candidate $(a,b)$ pairs |
+| `excluded.csv` | **703** pairs removed from the December 20 list of 787 |
+| `duals.json` | Eight integer certificates for the current bounds with mask 68 retained |
+| `duals_moore.json` | Fifth differential from grade 12, leaving 86 pairs |
 | `duals_reserve.json` | Fifteen outgoing ranks before the two primary tests, leaving 98 pairs |
 | `duals_shared21.json` | Shared rank at 21, leaving 99 pairs |
 | `duals_grade23.json` | No double or extra incoming rank at 23, leaving 101 pairs |
@@ -35,9 +36,9 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459, 435 and 430 pairs |
 | `bounds_current.py` | Replays the intermediate and final counts and verifies the pair lists |
 
-The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $21\le a+b\le34$, $a+2b\le36$, $a+3b\le41$, $3b-a\le2$, $b-a\le-10$, $b\le6$ and $a\ge16$. At $b=6$ the range is $16\le a\le23$.
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $21\le a+b\le34$, $a+2b\le36$, $a+3b\le41$, $3b-a\le1$, $b-a\le-11$, $b\le6$ and $a\ge17$. At $b=6$ the range is $17\le a\le23$.
 
-The [three tests](../math/README.md) and [joint rank loss](../math/53-joint/) bring the count from 142 to 119. The [grade-23 proof](../math/54-grade23/), [rank shared at 21](../math/55-joint21/) and [fifteen outgoing ranks](../math/56-reserve/) bring it to 98. The [Moore comparison and fifth differential](../math/57-moore/first.md) remove 12 more pairs.
+The [three tests](../math/README.md) and [joint rank loss](../math/53-joint/) bring the count from 142 to 119. The [grade-23 proof](../math/54-grade23/), [rank shared at 21](../math/55-joint21/) and [fifteen outgoing ranks](../math/56-reserve/) bring it to 98. The [Moore comparison and fifth differential](../math/57-moore/first.md) remove 12 more pairs. [Retaining mask 68](../math/59-mask68/) excludes $(16,5)$ and $(16,6)$, leaving 84.
 
 See [the two obstructions](../math/42-two-obstructions/), [the seventh differential](../math/44-doubling/), [the calculations through 30](../math/44-doubling/through28.md), [the tests on doubles](../math/45-no15/), [the third test on the ν cone](../math/44-doubling/nu20.md), [the lifts at grade 14](../math/46-nu/), [the comparison at 12](../math/44-doubling/sigma12.md), [the joint test at 13 and 21](../math/47-nu22/), [the projection at 18](../math/48-grade18/), [the degree-199 targets](../math/49-targets/), [the absolute test at 21](../math/50-grade21/) and [the tail proof](../math/51-tail/).
 

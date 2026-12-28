@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **86 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **84 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -26,7 +26,9 @@ The [current list](../data/allowed.csv) has **86 pairs**. The new calculations s
 | 55 | [A shared rank at 21](55-joint21/) | Three incoming directions and a double have a joint cost, giving $a\ge16$ | 101 → 99 |
 | 56 | [Fifteen outgoing ranks before 29](56-reserve/) | The two later primary tests give $a+3b\le43$ | 99 → 98 |
 | 57 | [Moore comparisons](57-moore/), [fifth differential from grade 12](57-moore/first.md) and [survival to page 13](57-moore/survival.md) | $p_{2409}=0$, $p_{2499}=1$ and $z_{12}=1$ give $a+2b\le36$, $a+3b\le41$ and $b\le6$ | 98 → 86 |
-| 58 | [Audit of remaining open double grades](58-open-doubles/) | Decomposes $b\le6$ onto 7 grades; verifies $x_{20,4}=w_{17,1}=w_{17,2}=x_{19,8}$ and zero-ranges into `29,30,32,34` | Audit (86 unchanged) |
+| 58a | [Audit of remaining open double grades](58-open-doubles/) | Decomposes $b\le6$ onto 7 grades; verifies $x_{20,4}=w_{17,1}=w_{17,2}=x_{19,8}$ and zero-ranges into `29,30,32,34` | Audit (86 unchanged) |
+| 58b | [Doubling on the full third kernel at grade 15](58-grade15/) | All 64 masks with bit 1 in this kernel double to the same representative at grade 18 | 86 |
+| 59 | [Retaining mask 68](59-mask68/) | The rank at 21 and a double compete even when $z_{12}=1$, giving $a\ge17$ | 86 → 84 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 
