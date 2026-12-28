@@ -154,7 +154,7 @@ $$
          \sum_{s=13}^{35} z_s+c_{21}
           \le 20+i_{32}+i_{34}+i_{18}+i_{19}.
 $$
-The [eight integer certificates](../../data/duals.json) give 84
+The [eight integer certificates](../../data/duals_mask68.json) give 84
 remaining pairs. The strongest new lower bound is $a\ge17$.
 
 Run `python3 -B math/54-grade23/replay.py --window late` for all the

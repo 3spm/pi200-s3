@@ -188,6 +188,7 @@ class Ring {
         return id;
     }
 public:
+    const Rows& monomials() const { return factors; }
     Id variable(Id tag, Id index) {
         if (index == 0) return 0;
         Wide key = (Wide(tag)<<32) | index;

@@ -60,7 +60,14 @@ GRADE23 = {(1, 1): 34, (1, 2): 37, (1, 3): 44, (-1, 3): 6,
 SHARED21 = {**GRADE23, (-1, 3): 5, (-1, 1): -9, (-1, 0): -16}
 RESERVE = {**SHARED21, (1, 3): 43}
 MOORE = {**RESERVE, (1, 2): 36, (1, 3): 41, (-1, 3): 2, (-1, 1): -10, (0, 1): 6}
-BOUNDS = {**MOORE, (-1, 3): 1, (-1, 1): -11, (-1, 0): -17}
+MASK68 = {**MOORE, (-1, 3): 1, (-1, 1): -11, (-1, 0): -17}
+STABLE29 = {(1, 1): 34, (1, 2): 35, (1, 3): 40, (-1, 3): -1,
+            (-1, 1): -13, (0, 1): 6, (-1, -1): -22, (-1, 0): -19}
+TARGETS15 = {**STABLE29, (-1, -1): -23}
+GRADE18_19 = {**TARGETS15, (-1, 3): -2, (-1, 1): -14}
+UNIT32 = {**GRADE18_19, (1, 1): 33}
+LAMBDA = {**UNIT32, (-1, 3): -3, (-1, 1): -15, (-1, 0): -20}
+BOUNDS = {**LAMBDA, (-1, 0): -21}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -407,12 +414,92 @@ def moore_restrictions():
     return rows
 
 
-def current_restrictions():
+def mask68_restrictions():
     rows = moore_restrictions()
     # Retaining mask 68 at grade 14 removes the z12 term from section 55.
     model['extra'](rows, 'shared rank at grade 21 retaining mask 68', 20,
                    model['acc']('z', 13, 35) + model['ends'](21),
                    (-1, ['i32', 'i34', 'i18', 'i19']))
+    return rows
+
+
+def stable29_restrictions():
+    rows = mask68_restrictions()
+    model['extra'](rows, 'seventh differential out of grade 29', -1, (-1, ['z29']))
+    return rows
+
+
+def targets15_restrictions():
+    rows = stable29_restrictions()
+    extra, acc, ends = model['extra'], model['acc'], model['ends']
+    # Section 55 gives this bound separately from the joint loss at 19 and 21.
+    extra(rows, 'Moore comparison at 21', -3, (-1, ['z21']))
+    extra(rows, 'no extra outgoing at 32', 0, ['z32'])
+    # Section 60-targets15 shares one loss between Y29 and Y31.
+    z = acc('z', 13, 35)
+    extra(rows, 'targets at 29 and 31', 23, z + ['z29'], (-1, ['i34']))
+    extra(rows, 'targets at 21, 29 and 31', 21, z + ['z29'] + ends(21),
+          (-1, ['i34', 'i18', 'i19']))
+    extra(rows, 'targets from grade 15', 18, acc('z', 15, 35), (-1, ['i32', 'i34']))
+    extra(rows, 'targets from grade 15 sharing 29 and 31', 19,
+          acc('z', 15, 35) + ['z29'], (-1, ['i34']))
+    extra(rows, 'primary test at 29 reserving the loss at 23', -15,
+          ends(29) + ['i29', 'z23'], (-1, acc('z', 12, 27)))
+    return rows
+
+
+def grade18_19_restrictions():
+    rows = targets15_restrictions()
+    extra, acc, ends = model['extra'], model['acc'], model['ends']
+    extra(rows, 'doubles from grade 16 land in grade 30 or higher', 0,
+          [model['x'](s, t) for s, t in model['edges'] if s >= 16 and t < 30])
+    extra(rows, 'doubles from 15 through 21', 1, ['m15.18', 'm15.19', 'm15.21'])
+    # Section 60-grade18 charges both doubles against the rank at Y21.
+    z = acc('z', 13, 35) + ends(19) + ends(21)
+    extra(rows, 'shared ranks at 19 and 21', 20, z,
+          (-1, ['i32', 'i34', 'i19']), (-2, ['i18']))
+    extra(rows, 'shared ranks at 19 and 21 with targets at 29 and 31', 21,
+          z + ['z29'], (-1, ['i34', 'i19']), (-2, ['i18']))
+    return rows
+
+
+def unit32_restrictions():
+    rows = grade18_19_restrictions()
+    extra, ends = model['extra'], model['ends']
+    # Section 61 uses the individual first coordinate of a nu product.
+    losses = ['z13', 'z14', 'i19'] + ends(19)
+    extra(rows, 'unit 32 at 13 with the correction from 15', -6,
+          (-1, losses + ['z15']))
+    extra(rows, 'unit 32 at 13 reserving doubles from 15', -5,
+          ['m15.18'], (-1, losses + ['i18'] + ends(18)))
+    return rows
+
+
+def lambda_restrictions():
+    rows = unit32_restrictions()
+    extra, acc, ends = model['extra'], model['acc'], model['ends']
+    # Section 62 forces lambda = 1. There is no extra rank at Y31.
+    # Keep the separate bounds A29 <= i32 and A32 <= i34.
+    z = acc('z', 13, 35)
+    extra(rows, 'targets excluding the extra rank at 31', 21, z,
+          (-1, ['i32', 'i34']))
+    extra(rows, 'targets from 15 excluding the extra rank at 31', 17,
+          acc('z', 15, 35), (-1, ['i32', 'i34']))
+    extra(rows, 'shared rank at 21 excluding the extra rank at 31', 19,
+          z + ends(21), (-1, ['i32', 'i34', 'i18', 'i19']))
+    extra(rows, 'shared ranks at 19 and 21 excluding the extra rank at 31', 19,
+          z + ends(19) + ends(21), (-1, ['i32', 'i34', 'i19']), (-2, ['i18']))
+    return rows
+
+
+def current_restrictions():
+    rows = lambda_restrictions()
+    extra, acc, ends = model['extra'], model['acc'], model['ends']
+    # Section 65 gives the common final target for sources 21 and 23.
+    extra(rows, 'last rank at 30 from 21 or 23', 4, ['z21', 'z23'])
+    # Section 68 gives r + c19 + c21 <= 3 + i18.
+    extra(rows, 'shared ranks with Moore lifts through 21', 21,
+          acc('z', 13, 35) + ends(19) + ends(21), (-1, ['i32', 'i34', 'i18']))
     return rows
 
 
@@ -660,7 +747,13 @@ def check(generate=False):
             ('duals_shared21.json', shared21_restrictions(), SHARED21, 99),
             ('duals_reserve.json', reserve_restrictions(), RESERVE, 98),
             ('duals_moore.json', moore_restrictions(), MOORE, 86),
-            ('duals.json', current_restrictions(), BOUNDS, 84)]:
+            ('duals_mask68.json', mask68_restrictions(), MASK68, 84),
+            ('duals_stable29.json', stable29_restrictions(), STABLE29, 69),
+            ('duals_targets15.json', targets15_restrictions(), TARGETS15, 65),
+            ('duals_grade18_19.json', grade18_19_restrictions(), GRADE18_19, 64),
+            ('duals_unit32.json', unit32_restrictions(), UNIT32, 62),
+            ('duals_lambda.json', lambda_restrictions(), LAMBDA, 59),
+            ('duals.json', current_restrictions(), BOUNDS, 56)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -672,11 +765,11 @@ def check(generate=False):
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
     assert remaining == {(a, b) for b in range(7)
-                         for a in range(max(21-b, 17), min(34-b, 36-2*b, 41-3*b)+1)}
+                         for a in range(max(23-b, 21, 15+b), min(33-b, 35-2*b, 40-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 84 and len(excluded) == 703
+    assert len(allowed) == 56 and len(excluded) == 731
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

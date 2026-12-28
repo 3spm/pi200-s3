@@ -2,13 +2,19 @@
 
 All live numerical outputs, certificates, minimal resolution slices, and offline replay scripts needed to reproduce the current state of $\pi_{200}(S^3)$.
 
-## Current results (27 December 2026 UTC)
+## Current results (28 December 2026 UTC)
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **84** candidate $(a,b)$ pairs |
-| `excluded.csv` | **703** pairs removed from the December 20 list of 787 |
-| `duals.json` | Eight integer certificates for the current bounds with mask 68 retained |
+| `allowed.csv` | Current **56** candidate $(a,b)$ pairs |
+| `excluded.csv` | **731** pairs removed from the December 20 list of 787 |
+| `duals.json` | Integer certificates for the current bounds including the joint rank at 21 |
+| `duals_lambda.json` | Third differential at grade 33, leaving 59 pairs |
+| `duals_unit32.json` | Double or loss from grade 13, leaving 62 pairs |
+| `duals_grade18_19.json` | Common Moore tests in grades 18 and 19, leaving 64 pairs |
+| `duals_targets15.json` | Restrictions on targets after grade 27, leaving 65 pairs |
+| `duals_stable29.json` | Seventh differential from grade 29, leaving 69 pairs |
+| `duals_mask68.json` | Retaining mask 68 at grade 14, leaving 84 pairs |
 | `duals_moore.json` | Fifth differential from grade 12, leaving 86 pairs |
 | `duals_reserve.json` | Fifteen outgoing ranks before the two primary tests, leaving 98 pairs |
 | `duals_shared21.json` | Shared rank at 21, leaving 99 pairs |
@@ -36,9 +42,11 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459, 435 and 430 pairs |
 | `bounds_current.py` | Replays the intermediate and final counts and verifies the pair lists |
 
-The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $21\le a+b\le34$, $a+2b\le36$, $a+3b\le41$, $3b-a\le1$, $b-a\le-11$, $b\le6$ and $a\ge17$. At $b=6$ the range is $17\le a\le23$.
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $23\le a+b\le33$, $a+2b\le35$, $a+3b\le40$, $3b-a\le-3$, $b-a\le-15$, $b\le6$ and $a\ge20$. At $b=6$ the range is $21\le a\le22$.
 
 The [three tests](../math/README.md) and [joint rank loss](../math/53-joint/) bring the count from 142 to 119. The [grade-23 proof](../math/54-grade23/), [rank shared at 21](../math/55-joint21/) and [fifteen outgoing ranks](../math/56-reserve/) bring it to 98. The [Moore comparison and fifth differential](../math/57-moore/first.md) remove 12 more pairs. [Retaining mask 68](../math/59-mask68/) excludes $(16,5)$ and $(16,6)$, leaving 84.
+
+The [seventh differential](../math/60-stable29/) removes 15 more pairs. [Target restrictions](../math/60-targets15/) and [common tests at 18 and 19](../math/60-grade18/) leave 64. The [unit 32 calculation](../math/61-unit32/) and the [third differential at 33](../math/62-lambda/) leave 59. The [rank at 21 and two doubles](../math/68-rank21/) give $a\ge21$, leaving 56.
 
 See [the two obstructions](../math/42-two-obstructions/), [the seventh differential](../math/44-doubling/), [the calculations through 30](../math/44-doubling/through28.md), [the tests on doubles](../math/45-no15/), [the third test on the ν cone](../math/44-doubling/nu20.md), [the lifts at grade 14](../math/46-nu/), [the comparison at 12](../math/44-doubling/sigma12.md), [the joint test at 13 and 21](../math/47-nu22/), [the projection at 18](../math/48-grade18/), [the degree-199 targets](../math/49-targets/), [the absolute test at 21](../math/50-grade21/) and [the tail proof](../math/51-tail/).
 

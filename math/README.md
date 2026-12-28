@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **84 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **56 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -29,6 +29,18 @@ The [current list](../data/allowed.csv) has **84 pairs**. The new calculations s
 | 58a | [Audit of remaining open double grades](58-open-doubles/) | Decomposes $b\le6$ onto 7 grades; verifies $x_{20,4}=w_{17,1}=w_{17,2}=x_{19,8}$ and zero-ranges into `29,30,32,34` | Audit (86 unchanged) |
 | 58b | [Doubling on the full third kernel at grade 15](58-grade15/) | All 64 masks with bit 1 in this kernel double to the same representative at grade 18 | 86 |
 | 59 | [Retaining mask 68](59-mask68/) | The rank at 21 and a double compete even when $z_{12}=1$, giving $a\ge17$ | 86 → 84 |
+| 60a | [The seventh differential from grade 29](60-stable29/) | $z_{29}=1$ and $E_8(200,29)=0$ | 84 → 69 |
+| 60b | [Remaining targets beyond grade 27](60-targets15/) | At least six dimensions of the third kernel at 15 lift through 28 | 69 → 65 |
+| 60c | [Common tests at 18 and 19](60-grade18/) | $2F^{16}G\subseteq F^{30}G$ and a joint restriction on $r,c_{19},c_{21}$ | 65 → 64 |
+| 60d | [Products for the grade-15 double](60-products15/) and [incoming arrows at 32](60-incoming32/) | Conditional survival tests and a reduction of the ninth differential | 64 |
+| 61 | [Unit 32 in grade 13](61-unit32/) | Two restrictions from a required double or loss | 64 → 62 |
+| 62 | [The third differential from grade 33](62-lambda/) | $\lambda=1$ rules out additional rank at $Y_{31}$ | 62 → 59 |
+| 63 | [The lift in stem 185](63-lift185/) | The mask 25 at grade 14 lifts through grade 20 | 59 |
+| 64 | [The eta product at grade 21](64-eta21/) | No eighth differential from 21 to 29 | 59 |
+| 65 | [Incoming arrows at 34](65-incoming34/) | $z_{21}+z_{23}\le4$ | 59 |
+| 66 | [Moore comparison at 19](66-hidden19/) | Four normalizing classes extend through 21 | 59 |
+| 67 | [The obstruction at 21](67-chi/) | The same test holds with both grade-14 top units | 59 |
+| 68 | [The rank at 21 and two doubles](68-rank21/) | $r+c_{19}+c_{21}\le3+i_{18}$ and $a\ge21$ | **56** |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

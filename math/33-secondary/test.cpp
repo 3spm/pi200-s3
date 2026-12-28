@@ -284,6 +284,11 @@ struct Computation {
             order.reach(g+1);
             for (int p=0; p<=max_gap-g; ++p) stage(g,p);
 #ifdef PI200_EXTENDED
+#ifdef PI200_STAGE_EQUATIONS
+            {
+#include PI200_STAGE_EQUATIONS
+            }
+#endif
             refine(g);
 #endif
             order.extend(g,values[g][0],stored_width(g));
