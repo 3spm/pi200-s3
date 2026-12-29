@@ -307,6 +307,7 @@ PY
 - [A second Moore extension excludes both pinch bits of the alpha input](#h-alpha15)
 - [The ordinary sources at 13](#h-a29ordinary)
 - [No extra rank at 29](#h-a29)
+- [Long lifts in degree 201 and two symbols at 15](#h-a28z15)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -10400,5 +10401,142 @@ stable tests at 16 through 19.
     python3 -B math/75-h/a29.py
     python3 -B math/75-h/count.py
     python3 -B math/75-h/w.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a28z15"></a>
+
+## Long lifts in degree 201 and two symbols at 15
+
+Use the ordinary signed tower, Moore and finite image hypotheses of
+[the common incoming tests](math/60-grade18/#the-incoming-ranks),
+[the test at 21](math/67-chi/) and
+[the comparison on images](math/66-hidden19/#retaining-three-layers).
+Write $Z_s,X_s,Y_s$ for the layers in degrees 201, 200 and 199.
+Cutoffs include the indicated last layer.
+
+The symbols in $Z_{15}$ lifting through 29 are exactly
+$\langle2,4,8,16\rangle$. Consequently the space of symbols in
+$X_{15}$ lifting through 29 contains
+$$
+                          \langle40,256\rangle.
+$$
+The same argument gives lifts through 29 of the full third kernel
+at $Z_{16}$, namely
+$$
+                 2,\qquad 4+\delta\,16,\qquad 8+\epsilon\,16
+$$
+as a basis, with coefficients specified below. All assertions concern
+raw symbols, including any incoming directions.
+
+<a id="h-a28z15-from-15-through-20"></a>
+
+### From 15 through 20
+
+The second column on $Z_{15}[1]$ is 10, with the other columns zero.
+The third column on 2 is zero by the
+[Moore transfer](math/57-moore/), and on 4, 8 and 16 it is zero by
+the [ordinary chart](math/45-no15/ordinary.txt).
+Hence all four units lift through 18. Their obstruction at 19 belongs to
+$\langle2,4,8\rangle$ by the
+[absolute restriction](math/44-doubling/sigma12.md), since this is
+an incoming representative of zero. In the
+[common projection](math/60-grade18/incoming.hpp) there are no
+nonzero columns to bit 8 from these four units or from any
+correction in grades 16 through 18. The only possible contributor
+from grades 15 onward is the excluded unit 1.
+Cancel bits 2 and 4 by the
+[third columns](math/31-prime2-degree73/) of $Z_{16}[1,16]$.
+
+At $Z_{16}$ the second columns vanish and there are no second
+boundaries at $X_{19}$. In the ordinary chart the third columns
+on $1,2,4,8,16$ are
+$$
+              2,\quad 0,\quad \delta\,4+p_{2419}\,8,\quad
+              \epsilon\,4,\quad 4 .
+$$
+Here $\delta=p_{2418}$ and $\epsilon=p_{854}+p_{857}$.
+The [fixed third columns](math/44-doubling/#a-nonzero-first-symbol-at-16)
+give 2 and 4 on 1 and 16. The same projection at 19 makes $p_{2419}=0$ on the actual third
+column. This gives the asserted basis through 19.
+
+In both cases the only possible obstruction at 20 is a multiple of
+8, canceled by the [third column](math/20-prime2-degree177/)
+of $Z_{17}[2]$, as in [the two cancellations](math/60-grade18/#choosing-a-null-of-the-double).
+
+<a id="h-a28z15-the-obstruction-at-21"></a>
+
+### The obstruction at 21
+
+More generally, take any degree-201 lift $z$ on $[15,20]$.
+Adjoin the preceding layer by zero and pull back by the pinch
+$S^{200}\cup_2e^{201}\to S^{201}$. The resulting Moore map has
+zero bottom, which extends through 21, and zero bottom and top
+symbols at 14. Its top obstruction $q$ at 21 equals the ordinary
+obstruction of $z$ there, by naturality of the connecting map.
+The [three tests](math/67-chi/) therefore give $[48]q=0$ in
+the original basis. In particular the term on $X_{19}[8]$ is zero
+because $z$ extends through 20, and the term on $Y_{21}[16]$
+is zero because the bottom is zero.
+
+Independently $q$ is the initial symbol of the connecting class
+on the full tail, so it lifts through 27. The
+[ordinary and Moore tests](math/55-joint21/power.md) give
+$q\in\langle18,8\rangle$. The functional $[48]$ reads one on
+18 and zero on 8. Thus $q$ is 0 or 8. The
+[failure of 8](math/42-two-obstructions/) through 27 gives $q=0$.
+This conclusion applies to the literal symbol before dividing
+by any earlier images.
+
+<a id="h-a28z15-extending-through-29"></a>
+
+### Extending through 29
+
+Any degree-201 class through 21 can be matched through 18 by a
+lift through 29. Indeed every obstruction is in the full incoming
+space of its target. At each successive target this space is
+already realized by sources starting at 19 or later.
+
+* At 22 the third kernel is $\langle4,8\rangle$ and only 4
+  survives the [sixth test](math/44-doubling/through28.md). It is
+  a third image from 19. At 23 the full incoming space is the
+  [two third images](math/54-grade23/) from 20.
+* At 24 and 25 the groups are exhausted by pages five and six.
+  At 26 all four directions are incoming, three by page three
+  and the fourth from 19 by the
+  [seventh differential](math/44-doubling/#identifying-the-page).
+* At 27, 28 and 29 the incoming ranks are four, three and two,
+  already supplied by second and third images by the
+  [calculation at 30](math/70-grade21/#the-same-coefficient-at-the-incoming-test-at-30).
+
+Add each correcting lift on its relative interval before continuing.
+This preserves the restriction through 18, also for a representative
+on any interval starting at or before 18. Adjoining earlier layers
+when checking that an obstruction is incoming does not change its
+literal symbol in the next single layer.
+
+<a id="h-a28z15-consequence-for-the-test-at-28"></a>
+
+### Consequence for the test at 28
+
+Apply $R$ on $Q(14;15,28;29)$ to the two lifts with initial
+symbols $Z_{15}[2,4]$. The [primary columns](math/44-doubling/#other-primary-images-and-incoming-ranks)
+give the initial symbols $X_{15}[40,256]$. No first boundary
+changes these symbols in the ordinary minimal tower.
+Thus both have lifts even through 29. The [same comparison](math/44-doubling/#a-nonzero-first-symbol-at-16) from
+16 gives $X_{16}[2]$ on $4+\delta\,16$, and $X_{16}[4]$ on
+$8+\epsilon\,16$.
+
+It follows that, modulo starts at 16 and later, the connecting
+test $[6]$ on $Y_{28}$ from the
+[seven-dimensional third kernel](math/58-grade15/) is determined
+by the five symbols $65,2,4,8,16$. Indeed subtract the chosen
+lifts of 40 and 256 on the source through 27. This changes no
+obstruction at 28. For the two symbols from 16 the
+[third kernel](math/57-moore/survival.md) in $X_{16}$ is
+$\langle 2,4,8\rangle$, leaving only 8 to test modulo later starts.
+These statements concern the indicated cutoffs only.
 
 [Back to the proof index](#proof-index)
