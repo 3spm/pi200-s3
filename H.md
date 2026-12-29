@@ -95,7 +95,7 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [lower filtration tests](#h-a29low) show that any degree-200 source hitting $Y_{29}[4]$ must start by 16. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. These two starts remain open. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
@@ -290,6 +290,10 @@ PY
 - [Stabilizing the finite operation R](#h-adjhopf)
 - [Stabilization of a partial lift from degree 199](#h-adjhopf24)
 - [A source bound for the relative obstruction at 29](#h-a29low)
+- [The scalar one step after the primary comparison](#h-mixed_scalar)
+- [The stable Hopf comparison in layers 13 through 16](#h-mixed_low)
+- [A Moore boundary removes the stable unit 64 at 16](#h-a29boundary)
+- [The extra rank at 29 requires a source at 13 or 14](#h-a29source)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -9000,5 +9004,350 @@ $z$ is [nonzero there](#h-v), a contradiction.
 Run **python3 -B math/75-h/garrival.py** for the
 [chart and product tests](math/75-h/garrival.py) and the
 [two signed windows](math/75-h/garrival.hpp).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-mixed_scalar"></a>
+
+## The scalar one step after the primary comparison
+
+Use the assumptions and conventions of the
+[stabilized Hopf comparison](math/74-theory/j34.md) and the
+[finite stable replacement](math/23-prime2-compression/compression.md#stable-layers).
+Write $U_s$ for a three-sphere stage and $L_s$ for the stable
+sphere stage suspended by five, so the cell in degree $n$ in
+the latter is $S(n-5,s)$. In the accelerated towers the map
+$F=\sigma H$ has shift $-1$. Define
+$$
+        K_j=\operatorname{fib}(U_j\longrightarrow U_{j-2}
+                                   \xrightarrow{F}L_{j-3}).
+$$
+Use a fixed sufficiently large number of suspensions for the
+stable target and the corresponding loop shifts. The two extra
+cutoffs separate the comparison from the first arrows.
+
+<a id="h-mixed_scalar-the-diagonal-primary-matrix"></a>
+
+### The diagonal primary matrix
+
+The layer at $s$ splits as $U(s)\oplus\Omega L(s-3)$, and the
+two-layer interval splits the same way, because the map to
+the stable tower factors through the stage two steps earlier.
+For any interval $[a,b]$ the fibre in the definition is that
+of $U[a,b]\to L[a-3,b-3]$, by commuting homotopy fibres.
+Thus the minimal primary matrix is the direct sum of the two
+matrices, in which $S(k,t)$ occupies degree $k+4$ and layer $t+3$.
+The second scalar matrix on page two has diagonal entries the
+ordinary second differentials and off-diagonal entries
+$$
+  U(n,s)\longrightarrow S(n-5,s-1),\qquad x\longmapsto F_0 x .
+$$
+Indeed on three layers the only map across the two blocks is
+from the initial layer to the terminal stable layer before
+looping. Reading its obstruction gives the induced primary map,
+with the same first boundaries on the two pure blocks. There is
+no entry in the reverse direction.
+
+One may keep the stable summands as a filtered subobject
+throughout the signed calculation. Here are details for that
+point. Work on the finite strip enlarged on both sides of the
+tested degrees and grades as in the finite stable replacement.
+Use the same graded cutoffs on the three filtered objects
+$\Omega L,K,U$, with the indicated shifts for the first. The
+attaching-map factorization into the decreasing truncations is
+natural, and the layers are split on this diagram. Consequently
+the fibre comparison survives the replacement, as can also be
+checked by induction on the number of layers. For the primary
+basis changes use the pure matrices on the two blocks. The
+[scalar pair cancellations](math/23-prime2-compression/compression.md#stable-layers)
+between consecutive layers are pure as well. Projecting away
+the starting summand within the stable block makes the same
+projection there and on $K$, leaving the quotient fixed.
+For a pair in the quotient use the split layer in $K$ and in
+the quotient with the same projection, leaving the stable
+block fixed. Taking the successive fibres recovers the same
+split remaining layers by the scalar isomorphisms. Equivalently,
+all interval comparisons can be made in the category of filtered
+objects with a marked subobject, with the split pairs in either
+pure block. The resulting maps induce the page-two identifications.
+
+Use the [signed sparse calculation](math/42-two-obstructions/)
+in this triangular order. Reorderings by interchanging adjacent
+incomparable cells need only be used on the underlying diagram.
+No reverse stable-to-ordinary entry is required. In the original
+order those comparisons factor through the zero map from the
+subobject to the quotient. The homotopies splitting any omitted
+reverse entries can be taken to be the given zero comparisons
+throughout. For gauge changes allow only diagonal and
+ordinary-to-stable components. The coboundary of a change in
+the mixed block remains mixed, since the primary matrix is
+diagonal. Diagonal changes preserve the indicated subobject too.
+Thus the signed equations and the gauge normalizations apply
+with the reverse entries and their changes omitted.
+
+<a id="h-mixed_scalar-the-scalar-test"></a>
+
+### The scalar test
+
+Suppose $x$ in degree $n$ starts in layer $s$ and lifts through
+$s+3$, with initial symbol $x_0$ satisfying $F_0x_0=0$. Then
+$(x_0,0)$ has zero second differential in $K$. Project its
+third obstruction to the stable summand and take the value in
+$$
+ \frac{S(n-5,s)}
+ {F_0 U(n,s+1)+d_2 S(n-4,s-2)}.                                \tag{1}
+$$
+This is the next symbol of $Fx$ after removal of its initial
+first boundary, in the same quotient.
+
+In fact work first with an accelerated representative on
+$[s,s+3]$. Its image through $s-1$ is a first boundary. Null it
+after adjoining $s-2$, using the class on that layer which
+realizes the boundary. This gives a lift on $K[s,s+2]$ with
+symbol $(x_0,0)$, since the null did not use $s-3$. Its
+obstruction in the next layer is exactly the obstruction to
+continuing that null of $Fx$, as the ordinary representative
+already extends. On passing to page two this gives the asserted
+symbol. The ambiguity in the third obstruction is a second image
+from $s+1$, whose stable projection lies in the denominator of
+(1). This also accounts for any change of the null or ordinary
+correction. The same argument with the
+[positive-gap images](math/66-hidden19/#retaining-three-layers)
+retains the input through $s+2$ and the output through $s+1$.
+Connecting changes from $s-2$ are invisible on adjoining that
+layer. In particular a bound on (1) gives an absolute bound after
+the indicated ordinary and stable changes. It gives no vanishing
+of an earlier stable coordinate without those changes.
+
+To evaluate the scalar using a sum of initial units, use the
+[third differential rule](math/23-prime2-compression/compression.md#spherical-evaluation),
+including any carries on the last $Sq^1$. When every individual
+mixed second column vanishes, no mixed carry is possible, as the
+last primary matrix is diagonal. In this case only the unshifted
+gap-three scalar entries into the stable summand need be added.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-mixed_low"></a>
+
+## The stable Hopf comparison in layers 13 through 16
+
+Use [the mixed scalar comparison](#h-mixed_scalar) with $X_s=U(200,s)$
+and $T_s=S(195,s)$. Suppose $x$ starts at $s$ and lifts through
+$s+3$. For the indicated initial symbols of $x$, its stable Hopf
+image $F x$ has a representative starting at $s+1$ after adjoining
+stable layers down to $s-2$.
+
+| $s$ | Allowed initial symbols | Mixed third column in $T_s$ |
+|---:|---|---|
+| 13 | All | In the line on 80 |
+| 14 | Span of 8 and 32 | Zero |
+| 15 | Bit 128 zero | Zero |
+| 16 | All | Zero |
+
+Here the representative can be obtained by adding connecting
+classes to a lift of the image off its initial layer. These
+changes extend over the tail, so longer lifts are preserved.
+
+The [signed tests](math/75-h/mixed_low.hpp) give zero primary comparison
+from every unit of $X_{13},\ldots,X_{17}$. They give the table of
+mixed third columns, with all the relevant intervals empty or
+direct. On a sum of units any second-column carries have zero
+mixed projection by the diagonal primary matrix. The ambiguity
+from the next ordinary layer is zero by the same primary
+comparison. At 13, the stable unit $S(196,11)[1]$ has second
+column 80. Thus the stable image is zero at the tested layer
+modulo the second images from $s-2$ in all four cases. Subtract
+these by connecting lifts. In particular for $s=16$ the image
+has an absolute representative from 17, so the
+[source bound](#h-a29low) excludes a partial lift from 16 with
+connecting symbol $Y_{29}[4]$.
+
+<a id="h-mixed_low-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/mixed_low.py
+
+The [driver](math/75-h/mixed_low.py) uses the original ordinary primary
+strip and second columns of [§45](math/45-no15/), with the sphere
+matrix in the Lin basis. It uses stems 185 through 202 and grades
+9 through 22 in the fibre indexing, primary limit 21 and widths
+13, 12, 10, 8. The sphere stem and grade have been increased by
+four and three respectively. The primary comparison uses the
+[strip extension](math/75-h/v23.py) to degree 16 in the indicated range.
+The two primary matrices are diagonal blocks. In each bidegree
+all ordinary units precede all sphere units, preserving both
+orders. All ordinary-to-sphere second scalars are imposed by
+the primary comparison with shared free parameters. No stable
+second or ordinary third columns are supplied. The triangular
+restriction on pairs is applied to the gauge changes and the
+signed equations together.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29boundary"></a>
+
+## A Moore boundary removes the stable unit 64 at 16
+
+Use the signed stable hypotheses and the notation of
+[the source bound at 29](#h-a29low). Put
+$T_s=S(195,s)$, $U_s=S(196,s)$ and $D_s=M(196,s)$, where
+$M$ is the stable mod-two Moore target. Then
+$$
+                  T_{16}[64]\quad\text{is incoming}.
+$$
+Here incoming means that a connecting class on the whole tail
+has precisely this initial symbol.
+
+<a id="h-a29boundary-a-lift-on-the-moore-target"></a>
+
+### A lift on the Moore target
+
+In the unmodified basis and window of
+[the parity calculation](math/74-global/parity.md), take
+$a=M(197,12)[4]$. The [signed check](math/75-h/a29boundary.hpp) tests
+every output in stem 196 through grade 16. The reached outputs
+are incomparable and all intervals to them are direct or empty.
+All entries through 15 are zero. The entries at 16 on masks
+$8,16,32,64,128,256$ in that order are
+$$
+                         0,1,0,0,1,0.
+$$
+Thus by [lifting in the upward closure](math/60-incoming32/#direct-columns-and-partial-lifts)
+there is a lift through 15 with connecting symbol
+$D_{16}[144+u]$, where $u$ lies in the lower copy on $1,2,4$.
+No choice of the three lower coefficients is needed.
+
+<a id="h-a29boundary-pinching-the-connecting-class"></a>
+
+### Pinching the connecting class
+
+Use the [two-cell convention](math/74-global/alpha.md).
+The retained upper coordinates of $D_{16}$ have sphere labels
+$2,4,8,16,64,128$ respectively by the [tag check](math/75-h/a29boundary.py).
+The pinch lands in the kernel of $h_0$ on $T_{16}$.
+The [primary columns](math/75-h/a29low.hpp) are
+$2,0,0,0,16,16,0,0$. Hence the omitted bit 1 is zero and
+bit 32 equals bit 16. In particular the pinch of this
+connecting symbol is exactly $T_{16}[4+64]$.
+
+For precision first take the connecting class into a tail
+starting at 16, retaining at least one layer beyond each cut
+used. The pinch commutes with connecting maps on the smashed
+tower and with its [image comparison](math/66-hidden19/#retaining-three-layers).
+Its absolute image vanishes, and its initial symbol is the
+specified primary pinch because the denominator at that cut
+comes just from layer 15. There is no first differential on the
+minimal sphere tower. Equivalently, on the absolute tower lift
+the pinched representative through 15 and take its obstruction
+at 16. A change in the last lift has zero first differential.
+
+The second columns of $U_{14}[4]$ and $U_{14}[8]$ in the
+[source bound](#h-a29low-the-relative-condition-at-16) are
+244 and 240. Their sum is 4. Adding both connecting classes to
+the pinched one proves the assertion. We do not have to decide
+on which page the direction first becomes incoming.
+
+<a id="h-a29boundary-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a29boundary.py
+    python3 -B math/75-h/a29low.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29source"></a>
+
+## The extra rank at 29 requires a source at 13 or 14
+
+Under the hypotheses of [the relative obstruction](#h-adjhopf-the-relative-obstruction-at-29)
+and [the mixed scalar test](#h-mixed_scalar), a degree-200 class
+$x$ through 28 with obstruction $Y_{29}[4]$ **cannot start at 15
+or later**. Thus if $A_{29}=1$, after the
+[early removals](math/74-outgoing/) and the subtraction of the
+[actual involution at 12](math/57-moore/first.md#counting-the-loss)
+one must use layer 13 or 14. The known direction $8$ at the target
+can be removed by $X_{27}[16]$, which does not change the early
+layers.
+
+Write $B$ for the [Moore comparison](math/74-theory/b14.md) and
+$p$ for the pinch. Use $F=pB=\sigma H_2$, with
+$D_s=M(196,s)$, $T_s=S(195,s)$ and $U_s=S(196,s)$.
+The pinch uses the [coherent lift](math/74-theory/a29.md#a-coherent-moore-lift).
+Signs do not matter on the initial symbols.
+
+<a id="h-a29source-sufficient-condition-on-the-moore-image"></a>
+
+### Sufficient condition on the Moore image
+
+Suppose that $Bx$ through 25 has an absolute representative
+from 15 with a lift through 26, and that the pinch of the
+initial $D_{15}$ symbol is zero. We claim this is impossible.
+
+In the notation of [the image comparison](math/66-hidden19/#retaining-three-layers)
+take the representative in $Q(14;15,25;26)$ and pinch.
+The sphere result has a representative $t$ from 16 lifting
+through 26. Its double is zero on $[15,25]$. Indeed on the
+smashed tower $2p=0$ on that very interval. To retain the
+lower endpoint under the comparison, double from
+$Q(14;15,24;25)$ into $Q(15;16,25;26)$ by the
+[one-step shift](#h-v). Thus the image of the double through
+$[15,25]$ vanishes also in the minimal model. Changes coming
+from the single layer 14 double to zero.
+
+Now the [relative two-torsion test](#h-a29low-the-relative-condition-at-16)
+leaves just $T_{16}[64]$ modulo incoming changes. The
+[Moore boundary](#h-a29boundary) removes this unit. These
+changes are made after using the relative doubling condition.
+The [removals at 17 through 19](#h-a29low-stable-lifts-starting-at-17)
+give an absolute representative through 25 from 20.
+But the connecting class of $\eta t$ through 25 on $[26,34]$
+is $S(195,34)[3]$, zero through 33 and nonzero at 34, by the
+[relative obstruction](#h-adjhopf-the-relative-obstruction-at-29)
+and its [source argument](#h-a29low-applying-the-comparison).
+This contradicts the [stable product test from 20](#h-eta20).
+
+<a id="h-a29source-applying-the-condition-at-15"></a>
+
+### Applying the condition at 15
+
+Take $x$ starting at 15 and use $Q(14;15,27;28)$.
+Its initial symbol belongs to the [third kernel](math/58-grade15/)
+$\langle65,2,4,8,16,32,256\rangle$. In particular bit 128 is
+zero. The [primary Moore comparison](math/74-theory/b14.py)
+is zero on this entire space. Thus $Bx$ in $Q(13;14,26;27)$
+can be represented from 15. In the minimal tower, removing
+a first boundary at 14 preserves a lift through 27.
+
+It is essential to control the initial pinch of this representative
+before making any other absolute changes. The
+[mixed comparison at 15](#h-mixed_low) makes $Fx$ zero through
+$[13,15]$. Hence the pinch symbol at 15 lies in the incoming
+image from layers 13 and 14. The first differential is zero and
+the [second columns](math/75-h/a29source.hpp) on $U_{13}$ are
+$467,466,0,0$. The pinch symbol is also killed by $h_0$, since
+it is the primary image of a Moore symbol. The $h_0$ columns
+on $T_{15}$ are $4,64,0,0,16,8,32,0,128$, so on the two
+incoming generators the images are 244 and 240. These are
+independent. The pinch symbol is therefore zero, giving the
+sufficient condition above.
+
+<a id="h-a29source-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/mixed_low.py
+    python3 -B math/75-h/a29boundary.py
+    python3 -B math/75-h/a29source.py
 
 [Back to the proof index](#proof-index)
