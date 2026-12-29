@@ -64,8 +64,8 @@ layer have to be identified between this calculation and §60.
 ## Replay
 
 The column checks passed on the saved signed calculation. The driver
-below reproduced its input byte for byte. A fresh end-to-end run of
-the packaged checker was interrupted before completion.
+below reproduced its input byte for byte and passed a fresh end-to-end
+run, including the additional grade-14 top correction.
 
     python3 -B math/67-chi/replay.py
 

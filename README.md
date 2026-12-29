@@ -8,6 +8,11 @@ $$
 
 Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The exact two-primary pair $(a,b)$ remains **open**. There are **40 candidate pairs**. The [incoming image at grade 21](math/74-global/rank-one.md) from grades 13 through 19 has rank **$r=1$**. This gives $a+b\ge25$ and $a\ge22$.
 
+**[High-rank handoff and proof index](H.md)** · [Individual checks](math/75-h/).
+The high rank $h$ is open. Applying the simultaneous pinch constraints
+and the involutive-source bound leaves 26 pairs for $h=0$ and 31 for $h>0$.
+The two lists overlap in 17 pairs.
+
 For each integer $0\le b\le5$, the surviving integers $a$ form the interval
 $$
      \max(25-b,22)\le a\le\min(33-b,34-2b,38-3b).

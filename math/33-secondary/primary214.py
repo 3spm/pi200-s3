@@ -60,8 +60,9 @@ def read(directory, grade):
             k += 1
 
 
-def recover(directory, algebra, *, first=8, last=depth, limit=width):
-    """Return generators and primary columns, including the overlap band."""
+def recover(directory, algebra, *, first=8, last=depth, limit=width, bottom=160):
+    """Read grades first+1 through last, retaining stems at least bottom."""
+    assert 0 <= first < last and 3 <= bottom <= top
     @cache
     def milnor(d, mask):
         v = 0
@@ -74,7 +75,7 @@ def recover(directory, algebra, *, first=8, last=depth, limit=width):
     for s in range(first, last+1):
         new = list(read(directory, s))
         if s == first:
-            if first == 8:
+            if first == 8 and bottom == 160:
                 assert all(n < 160 for n,i,row in new)
             old = new
             continue
@@ -88,16 +89,16 @@ def recover(directory, algebra, *, first=8, last=depth, limit=width):
                 if d <= 0:
                     break
                 size = count(d, (n+s)//2)
-                if m >= 160 and d <= limit:
+                if m >= bottom and d <= limit:
                     assert size == len(words(d))
                     result.append((d,j,p,(1<<size)-1))
                 p += size
             return result
 
         for n,i,row in new:
-            if n < 160:
+            if n < bottom:
                 continue
-            assert s > 8 and n <= top
+            assert first < s and n <= top
             terms = []
             for d,j,p,mask in blocks(n):
                 if piece := (row >> p) & mask:

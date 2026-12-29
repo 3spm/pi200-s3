@@ -105,7 +105,7 @@ $$
 $$
 The integer model also includes $z_{21}+z_{23}\le4$ by
 [§65](../65-incoming34/).
-The [certificates](../../data/duals.json) give $a\ge21$,
+The [certificates](../../data/duals_rank21.json) give $a\ge21$,
 removing $(20,3),(20,4),(20,5)$ from the
 [previous 59](../../data/duals_lambda.json). The remaining
 **56 pairs** are exactly
