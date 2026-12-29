@@ -98,7 +98,7 @@ spanned by masks 6 and 24 as an upper bound at layer 21. In the
 be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [lower filtration tests](#h-a29low) show that any degree-200 source hitting $Y_{29}[4]$ must start by 16. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
-* **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The differential itself is unknown. Even if it vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
+* **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
 * **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 32 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
 * **Class $w$.** [The involutive source](#h-w) is compulsory if $S_{30}=0$. An obstruction to that source would force $S_{30}=1$. The [Moore products](#h-wlift) and [degree-199 test](#h-adj199) give further ways to detect this. No absolute double of the required kind is known.
 
@@ -221,7 +221,11 @@ The available tests permit zero on the first term.
 
 The following are leads from finite signed calculations. They require additional checks before being used as premises. Coordinates in different signed diagrams cannot be identified from their numerical labels alone.
 
-* **Stable ninth source.** The [compatible Moore calculation](#h-ninth_moore) gives the obstruction $(b+r)S(195,34)[3]$. Here $b$ is the top obstruction bit at $S(194,30)[4]$ and $r$ is the residual bottom coefficient on $S(193,33)[5]$, in the same diagram. These two local letters do not refer to the group multiplicity or the rank fixed in §74. The last linear system in that calculation leaves a free scalar. Equality of the coefficients remains open.
+* **Stable ninth source.** The [compatible Moore calculation](#h-ninth_moore) expresses the obstruction as $(b+r)S(195,34)[3]$. Here $b$ is the top obstruction bit at $S(194,30)[4]$ and $r$ is the residual bottom coefficient on $S(193,33)[5]$. These local letters are separate from the group multiplicity and the rank fixed in §74. In an [extended signed window](#h-estables) a [new compatible construction](#h-ninth_four) fixes its bottom coefficient to one. In that same calculation the obstruction is
+  $$
+       (q_U+q_C)S(195,34)[3]=(1+\lambda+\mu)S(195,34)[3].
+  $$
+  Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
 * **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 36 pairs. That equality remains open.
@@ -316,6 +320,9 @@ PY
 - [The stable eta product at the terminal test](#h-period)
 - [Lifting the stable filtration-24 source by eta](#h-moore)
 - [A compatible Moore formula for the stable ninth source](#h-ninth_moore)
+- [A third differential detecting the possible ninth source](#h-sigma3)
+- [Signed stable window through stem 205](#h-estables)
+- [Two span-four entries for the stable ninth source](#h-ninth_four)
 - [The stable square in filtration 22](#h-early)
 - [The five-sphere source in filtration 22](#h-period22)
 - [Reducing the Hopf preimage from 23 onward](#h-hopf24)
@@ -7652,5 +7659,495 @@ already has a nonzero test $[5]$ through 32, whereas $ey$ is
 zero there. Thus a proof that $JR=eR$ on these finite images
 would exclude $y$ itself from $RQ$ in that case. It would not
 by itself decide the intersection with the coset.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-sigma3"></a>
+
+## A third differential detecting the possible ninth source
+
+Write $L[i,j]$ for the inclusive stable interval. The Lin coordinates
+have
+$$
+ d_3 S(189,24)[13]=S(188,27)[18]\ne0,\qquad
+ h_3 S(189,24)[13]=S(196,25)[2].
+$$
+The first equality also holds with input mask 5. Its $h_3$ product
+is mask 10, which agrees with 2 modulo the second image.
+In fact no second cycle with $h_3$ product congruent to 2 modulo
+the second image can lift through 27.
+
+For the last assertion one may avoid checking each alternative
+by using the signed columns. The second columns from $S(189,24)$
+and $S(189,25)$ are all zero. The $h_3$ columns at 24, in increasing
+unit order, are
+$$
+                   10,0,0,8,0,0 .
+$$
+On the third tests with output bits 2 and 4, the first input column
+has sum of coordinates one, and all other columns have sum zero.
+Here every individual second column is zero, so there is no carry.
+There is no second image at the target.
+
+Here is the more precise determination on masks 5 and 13. Let $a$
+be the third entry from $S(188,27)[4]$ to $S(187,30)[1]$.
+Its second column and all its other third entries vanish.
+On masks 5 and 13 at $S(189,24)$ the signed third column is
+$a\cdot18+(1+a)\cdot4$. In particular the same $a$ occurs
+in all these tests.
+
+To identify $a$, the two successive multiplication matrices for
+$g$ from $S(148,19)$ and $S(168,23)$ have columns $1,0,0,0$
+and $4,16$. Thus the image of $g^2$ is the line on 4 at
+$S(188,27)$. The chart has successive nonzero products on labels
+5565, 8370, 12349. It records a third differential from 12349 to
+12762. Hence $a=1$. This uses no identification of unrelated chart
+vectors with Lin coordinates.
+
+<a id="h-sigma3-the-resulting-sigma-product"></a>
+
+### The resulting sigma product
+
+Take any $y\in\pi_{189}L[24,26]$ with initial mask 13, and write
+$w\in\pi_{188}L[27,34]$ for its connecting class. Such a $y$ exists
+by the second columns. Then $w$ begins with mask 18, and its product
+with $\sigma$ satisfies
+$$
+ [\sigma w]_{[26,34]}=
+ \begin{cases}
+  z & \text{if }d_9 S(196,25)[2]=z,\\
+  0 & \text{if the prescribed symbol extends through 34}.
+ \end{cases}
+$$
+Here $z$ is the image of $S(195,34)[3]$ on $L[26,34]$, which is
+nonzero by the page-nine test. The source can be an earlier
+boundary in the second case.
+
+Indeed $\sigma y$ is zero on the initial elementary layer. Lift
+it to $L[25,26]$ using the null of its grade-24 restriction.
+Its initial symbol is the primary product above, independent of
+the null by minimality. The connecting class of this relative
+product on $L[27,34]$ is $\sigma w$ up to sign by naturality of
+the cofiber sequence. Upon adjoining layer 26, the connecting
+map factors through the restriction of the source to layer 25.
+The explicit lift of that symbol through 33 thus gives the same
+connecting class on $L[26,34]$. Its obstruction at 34 is zero
+or $z$. Both have order dividing two, so signs do not affect
+the displayed alternative.
+
+The conclusion concerns these connecting lifts. It does not
+assert the same product on every lift of mask 18.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-estables"></a>
+
+## Signed stable window through stem 205
+
+The [driver](math/75-h/estables.py) uses the signed hypotheses of
+[the sphere calculation](math/41-incoming37/stable.md).
+The window has stems 172 through 205 and grades 17 through 36.
+The three elementary basis changes are exactly those of
+[the Moore calculation](math/75-h/moore.py). Within each grade order the
+cells by stem and then by Lin index. Use primary degree through
+21, the pair algebra through degree 22 and widths
+$17,16,14,12,10,8,6,4,2$ in the
+[extended solver](math/42-two-obstructions/). No chart equations
+are inserted. All scalar and higher-operation identities compared
+within this window must use the same run.
+
+<a id="h-estables-primary-input-and-reconstruction"></a>
+
+### Primary input and reconstruction
+
+The [extra columns](math/75-h/lin-e.json.gz) extend
+[the existing resolution](data/resolutions/lin38.res)
+by 620 generators in stems 199 through 205, grades 17 through 36.
+There are 90 additional columns in stems 195 through 198 used only
+for checking the overlap.
+
+The data are a truncated re-encoding of Weinan Lin's
+[Adams resolution data](https://zenodo.org/records/7865526),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The public [sphere archive](https://zenodo.org/records/7865526/files/S0_Adams_resolution.csv.zip?download=1)
+is the source for both the low and high grades. The extraction used
+selected byte ranges of the compressed archive. The following
+description also reconstructs the columns by reading the full CSV.
+
+Each CSV row gives the generator ID, filtration $s$, internal
+degree $t$, index at fixed filtration and a differential in
+Milnor coordinates. Write $n=t-s$. In each bidegree number
+the rows from zero in CSV order, giving index $i$. Each term in
+the differential is an exponent tuple followed by the index
+of the target at filtration $s-1$. Resolve that index to a stem
+$m$ and index $j$ in its bidegree. Retain all terms with
+$d=n+1-m\le21$. For each such term use
+`Algebra(22).code(parse(exponents))` in
+[the Milnor implementation](data/resolutions/secondary/milnor.py).
+Combine masks by binary addition on each pair $(d,j)$.
+
+The gzip file contains one JSON array in increasing generator ID
+order. Each row gives that ID, index at fixed filtration,
+$n,s,i$, then the ordered triples of $d,j$ and mask.
+The 90 calibration IDs are listed in the same file. The grade-17
+columns keep terms to grade 16 for checking the primary square.
+These terms disappear when restricting to the signed window.
+
+The driver checks all 90 calibration columns against the earlier
+resolution. It also matches 320 overlapping rows in
+[the high strip](math/75-h/lin-high.json.gz), including the filtration indices.
+On that strip grade 27 has empty columns and later columns have
+only terms landing in stems at least 193. It checks continuity of
+the fixed-filtration indices and the primary square through degree
+22 on added generators of grades 18 through 36, including the join
+of the two extracts at 28. As in the other stable tests, identifying
+the resolution with the sphere resolution is an input assumption.
+
+<a id="h-estables-the-common-third-coefficient"></a>
+
+### The common third coefficient
+
+Let $q_W$ denote the coefficient of $Sq^1$ from $S(194,27)[1]$
+to $S(194,30)[4]$. The [joint check](math/75-h/ninth_four.hpp) verifies that the second column from
+$S(188,27)[4]$ is zero and its third column is $q_W$
+on $S(187,30)[1]$, with all other entries zero.
+The [multiplication test](#h-sigma3) proves that
+$S(188,27)[4]$ supports a nonzero third differential.
+Consequently $q_W=1$. This specializes the coefficient in
+this window by a page-three invariant.
+
+<a id="h-estables-replay"></a>
+
+### Replay
+
+For the input checks alone run
+
+    python3 -B math/75-h/estables.py
+
+The signed check also uses the following two runs.
+
+    python3 -B math/75-h/sigma3.py
+    python3 -B math/75-h/ninth_four.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-ninth_four"></a>
+
+## Two span-four entries for the stable ninth source
+
+Use the [signed comparison hypotheses](math/41-incoming37/stable.md)
+and the window of [the extended stable calculation](math/75-h/estables.py).
+Write $R,B,T,X$ for stable layers in stems $193,194,195,196$,
+and $L[i,j]$ for the stable interval with both endpoints retained.
+For instance $B_{24}[1]=S(194,24)[1]$. Use the same three basis
+changes in stem 195 as [the stable lift from 24](#h-moore).
+All coefficients are binary. Put $z=T_{34}[3]$.
+
+In this one signed calculation use two direct entries into
+$B_{30}[4]$.
+
+* Let $q_U$ be the $Sq^1$ coefficient from $B_{24}[1]$.
+* Let $q_C$ be the scalar from $T_{25}[2]$.
+
+There is a lift of $X_{25}[2]$ through 33 with obstruction
+$$
+                        \boxed{(q_U+q_C)z.}                    \tag{1}
+$$
+The [page-nine test](#h-v) implies that this obstruction cannot be
+altered by later corrections. Unequal entries give a nonzero ninth
+differential. Equal entries give a lift through 34, whether or not
+the source itself is an earlier incoming image.
+
+The two entries in (1) have spans six and five. Further down we
+give a second formula using just two entries of span four. Write
+$P,Q,N$ for the layers in stems $202,201,200$. Let $\lambda$ be the
+direct $Sq^1$ coefficient from $N_{25}[4]$ to $N_{29}[2]$.
+Let $\mu$ be the coefficient at index zero in the degree-seven Milnor list
+for the unshifted pair operation from $B_{24}[1]$ to $N_{28}[1]$.
+This second interval has height two. In the same diagram we have
+$$
+                     \boxed{q_U+q_C=1+\lambda+\mu.}               \tag{2}
+$$
+Here the letters $\mu,\lambda$ serve only to name these two local
+entries. Neither is assumed to describe an invariant of a separate
+tower.
+
+<a id="h-ninth_four-a-moore-map-and-its-bottom"></a>
+
+### A Moore map and its bottom
+
+Let $M=S^{194}\cup_2 e^{195}$ and take a coextension
+$f:S^{196}\to M$ of $\eta$. We will construct a Moore map
+$m:M\to L[24,29]$ whose bottom has a specified lift $F$ through 32.
+Write
+$$
+ U=B_{24}[1],\quad V=B_{26}[2],\quad W=B_{27}[1],\quad C=T_{25}[2].
+$$
+Use $U,V,W$ on the bottom and $C$ on the top. The table lists all
+nonzero outputs through 29 on $R$, through 28 on $B$, through 25 on
+$X$, then one output at 30. The entries $a,q_W$ are common across
+their occurrences.
+
+| Output | $U$ | $V$ | $W$ | $C$ |
+|---|---:|---:|---:|---:|
+| $R_{29}[1]$ | 1 | 0 | 1 | 0 |
+| $R_{29}[32]$ | $a$ | 1 | 0 | 0 |
+| $B_{27}[4]$ | 1 | 0 | 0 | 1 |
+| $B_{28}[2]$ | $a$ | 1 | 0 | 0 |
+| $B_{28}[8]$ | $a$ | 1 | 0 | 0 |
+| $X_{25}[2]$ | 1 | 0 | 0 | 0 |
+| $B_{30}[4]$ | $q_U$ | 0 | $q_W$ | $q_C$ |
+
+The [checker](math/75-h/ninth_four.hpp) verifies that the inputs and reached
+outputs are separate antichains, that no output precedes an input,
+and that all intervals across are direct or empty. The $B$ outputs
+use $Sq^1$ on the bottom and the scalar on the top. The $X$ outputs
+use the second Milnor coefficient of degree three on the bottom and
+$Sq^2$ on the top by the [Moore cone rule](#h-wlift).
+
+Prescribe coefficients $1,a,1,1$. The [upward closure construction](math/60-incoming32/)
+gives the Moore map through 28 with bottom lifting through 29.
+Its product with $f$ is zero at 24 with the zero initial auxiliary
+null and has symbol $X_{25}[2]$ at 25. Indeed first use the cone
+of $f$ through 24 and read the auxiliary obstruction at 25, then
+keep the Moore cells through 28 and the bottom through 29. The
+auxiliary cell imposes no condition on the two original cells.
+
+Extend the bottom through 32. Each successive connecting class on
+$R$ lifts on the whole remaining tail. The second columns in order
+of increasing unit are as follows.
+
+| Source | Second columns |
+|---|---|
+| $R_{30}$ | $2,48,0,0$ |
+| $R_{31}$ | $0,1,0,0,48,0$ |
+| $R_{32}$ | $0,0,0,48,0$ |
+| $R_{33}$ | $4,0,4,48$ |
+
+Use the [joint projection rule](math/42-two-obstructions/) on these
+connecting classes. Write $S$ for the layer in stem 192 here.
+
+* At 30 the test on $S_{33}[8]$ reads only bit 4.
+* At 31 the test on $S_{34}[2]$ reads bit 1. The test on $S_{35}[8]$
+  reads the sum of bits 1 and 8 plus a multiple of bit 2, already
+  zero by the second columns.
+* At 32 use the tests on $S_{35}[4]$ and $S_{36}[8]$ together.
+  The first reads the sum of bits 1 and 4 at 33. The second reads
+  the sum of bits 2 and 4 at 32 plus a common multiple of the same
+  sum at 33. Thus bits 2 and 4 at 32 agree.
+
+The intervals used are direct or empty even for all possible later
+corrections. The following second images now remove all remaining
+possibilities through 32 and bit 2 at 33.
+
+| Output grade | Corrections on $B$ | Images on $R$ |
+|---|---|---|
+| 30 | $28[2]$ | 8 |
+| 31 | $29[1],29[2]$ | $4,32$ |
+| 32 | $30[2],30[16],30[128]$ | $1,6,16$ |
+| 33 | $31[1]$ | 2 |
+
+This gives $F$ with obstruction $r\cdot5$ at 33 for some bit $r$.
+All bottom changes start at 28. A change there is terminal for
+the original Moore map and can be made on its bottom while keeping
+the earlier map.
+
+<a id="h-ninth_four-one-compatible-top-null"></a>
+
+### One compatible top null
+
+Take the Moore map through 28 with that bottom and specify $F$ as
+bottom lift through 32. Its obstruction from 29 through 32 has a
+representative supported on the top cell. Indeed null the restriction
+of the connecting class to the bottom using $F$ and take the induced
+map from the quotient cell. Thus the initial top obstruction at
+$B_{29}$ lies in the kernel of the second columns $4,32,0$. Remove
+its only possible bit 4 by adding the top input $T_{27}[4]$ with
+second column 4. The null on the top consequently extends through
+29 giving $m$ with the chosen bottom lift $F$.
+
+Let $b$ be bit 4 of the resulting top obstruction at $B_{30}$ using
+$F$ to lift the bottom there. No bottom cell from 28 through 29
+and no top cell from 26 through 29 precedes this output. Hence
+neither the top correction nor the intervening nulls change the
+direct test in the table. We have
+$$
+                       b=q_U+q_W+q_C.                        \tag{3}
+$$
+
+<a id="h-ninth_four-determining-the-bottom-obstruction"></a>
+
+### Determining the bottom obstruction
+
+Use the cone of $\eta$ on $F$, with auxiliary inputs $D=X_{23}[1]$
+and $H=X_{24}[8]$. Regard $F$ as a class on $[23,32]$ by inclusion.
+The table lists all nonzero outputs on $T$ through 27, then all at
+28 except for the output on unit 2. The bottom column uses $Sq^2$.
+
+| Output | $U$ | $V$ | $W$ | $D$ | $H$ |
+|---|---:|---:|---:|---:|---:|
+| $T_{26}[4]$ | 1 | 0 | 0 | $d$ | 1 |
+| $T_{27}[1]$ | 1 | 0 | 0 | 1 | 0 |
+| $T_{28}[4]$ | 0 | 0 | 0 | $\rho$ | 0 |
+
+Again the inputs and reached outputs are antichains and all intervals
+across are direct or empty. In the original upward closure the only
+possible additional bottom cell through 27 is $B_{27}[4]$, which
+does not precede an output through 28. Thus this test uses exactly
+the chosen bottom. Prescribe auxiliary coefficients $1,1+d$ to
+clear the product through 27. Remove any unit 2 at 28 by the
+connecting lift from $X_{26}[8]$. Thus $\eta F$ starts on
+$\rho\cdot4$ at 28.
+
+On $[33,35]$ the connecting class of $F$ starts on $r\cdot5$ at
+$R_{33}$. Its $\eta$ product is exactly the terminal class
+$r\cdot3$ at $B_{35}$. In fact both initial units have zero
+primary $Sq^2$ to $B_{34}$ and the direct $Sq^2$ columns to
+$B_{35}$ are 2 and 1. Take zero auxiliary at 33. The bottom
+already extends through 35 and every correction on $R_{34}$ has
+zero $Sq^2$ to $B_{35}$. These are direct or empty intervals.
+
+By naturality of the connecting homomorphism, $\eta F$ lifts
+through 34 with that obstruction at 35. The same null through
+27 gives the specified initial symbol at 28. By the
+[seventh differential and its target](math/60-stable29/),
+the resulting obstruction must be $\rho\cdot3$, since all later
+incoming differentials through page six miss the target line.
+This proves $r=\rho$.
+
+The signed equations in this window give
+$$
+  q_W = F_3(S(188,27)[4],S(187,30)[1]),\qquad
+  q_W(1+\rho)=0.
+$$
+The second equality uses Boolean multiplication followed by pivot
+reduction. The displayed third entry is the only possible bit of
+the third differential from that unit. Its second column vanishes,
+and its third differential is nonzero by the
+[chart product identification](#h-sigma3). Therefore
+$$
+                            q_W=r=\rho=1.                       \tag{4}
+$$
+This determines the actual obstruction of the constructed bottom
+lift. No comparison of free signed coefficients across windows is
+needed.
+
+<a id="h-ninth_four-composing-the-obstruction"></a>
+
+### Composing the obstruction
+
+Let $D'$ be the connecting map of $m$ on $[30,34]$, with source
+$\Sigma^{-1}M$. Its bottom has a representative supported on
+$[33,34]$ using $F$, starting with $r\cdot5$ at $R_{33}$.
+On that short interval either bottom unit 1 or 4 admits a Moore
+extension because its primary $Sq^1$ to grade 34 vanishes.
+An arbitrary terminal bottom change also extends. Choose such a
+Moore extension $D_0$ with this bottom. Its composite with the
+desuspended $f$ is exactly $rz$ on $[33,34]$. The two degree-three
+columns are 1 and 2, and every $Sq^2$ column from $B_{33}$ is zero.
+
+Subtract $D_0$ from $D'$, keeping the bottom identification from
+$F$. The difference factors through the top as a class $y$ in
+stem 194 on $[30,34]$. Its initial bit 4 is $b$, since the subtracted
+extension starts at 33. The [normalization of the obstruction](#h-moore-normalizing-the-obstruction-in-degree-194)
+applies to $y$. Its proof needs only a lift on $[30,34]$. It gives
+$\eta y=bz$ after adjoining grades 27 through 29.
+
+Thus the connecting class of $mf$ becomes $(b+r)z$ on $[27,34]$.
+The difference on $[30,34]$ is a connecting image from $[27,29]$.
+Change the product by the corresponding class there and lift
+through 33 with obstruction $(b+r)z$ at 34. The prescribed null
+through 24 is unchanged. Keeping it gives the required class on
+$[25,33]$. Equations (3) and (4) give (1).
+
+<a id="h-ninth_four-four-projections-on-a-permanent-cycle"></a>
+
+### Four projections on a permanent cycle
+
+Let $Z=P_{26}[4]$. This is the unique nonzero $h_3$ product
+from $T_{25}$, by the four primary columns $4,0,0,0$.
+The [stable chart](math/41-incoming37/stable.md#relation-with-the-staircase)
+records that product on labels 13313 and 14785. The latter has
+level 9000. Thus $Z$ lifts through 33. This use of permanence
+would work also for a boundary, since a connecting lift would
+then serve.
+
+Fix such a lift. First test on $Q_{29}[4]$ and $Q_{29}[16]$.
+These read precisely the bits 2 and 4 at $P_{27}$. Both are
+zero. After deleting those bits, test on $Q_{30}[4]$ and
+$Q_{30}[8]$. They read bit 8 and the sum of bits 8 and 32 at
+$P_{28}$. Thus delete bits 8 and 32 at 28 as well.
+
+Now use four outputs together,
+$$
+        Q_{31}[8],\qquad Q_{32}[1],\qquad Q_{32}[4],
+                  \qquad Q_{33}[2].
+$$
+For a remaining input $x$ write $\ell(x)$ for the sum of its
+scalar entries on these four outputs. The inputs in the test
+are $Z$ and all remaining cells of stem 202 through grade 32
+that precede any of the outputs. The signed calculation gives
+$$
+                   \ell(x)=0\qquad(x\ne Z).
+$$
+For the Boolean check, multiply each row by the scalar $\alpha$
+from $T_{33}[2]$ to $B_{36}[1]$ and reduce by the signed pivots.
+This scalar is one by the
+[third differential calculation](#h-period-identifying-the-third-scalar).
+The checker verifies in the present window that this is the only
+possible bit of the third column and that the second column is zero.
+Distribute the remaining products using the pivot equations on
+each factor, with $\alpha=q_W=\rho=1$. This gives zero identically
+for every indicated row.
+
+For each of the three successive sets of tests the relevant
+remaining inputs and outputs are separate antichains. No tested
+output precedes an input, and each interval from an input to an
+output is direct or empty. No previously deleted cell has a
+remaining input predecessor. These checks include every possible
+later correction in stem 202. Thus the
+[successive projection rule](math/27-prime2-fifth/#testing-a-lift)
+applies. In detail, when a bit is forced zero, extend the null
+of the discarded part over that bit. This is possible since its
+other stem-202 predecessors have already been discarded. Restrict
+this choice to the downward closure of the next outputs. All
+further cells discarded outside the upward closure of the active
+inputs have zero $\pi_{202}$, or are initial cells with prescribed
+zero bit. The actual lift now gives the simultaneous equations
+on the retained inputs. In particular $\ell(Z)=0$.
+
+The remaining signed identity is
+$$
+      \ell(Z)+\ell(P_{28}[2])+q_U+q_C+1+\lambda+\mu=0.
+$$
+The checker sums these entries before distributing the products
+and reducing the individual factors with the same three fixed bits.
+The left side is identically zero. Both $\ell$ terms vanish by
+the preceding argument, proving (2). Only the signed pair entry
+is used for $\mu$. No spherical evaluation rule for an isolated
+degree-seven entry is required.
+
+<a id="h-ninth_four-replay"></a>
+
+### Replay
+
+Run from the repository root with assertions enabled.
+
+    python3 -B math/60-stable29/verify.py
+    python3 -B math/75-h/period.py
+    python3 -B math/75-h/moore.py
+    python3 -B math/75-h/sigma3.py
+    python3 -B math/75-h/ninth_four.py
+
+The last checker uses the [extended driver](math/75-h/estables.py) on stems
+172 through 205, grades 17 through 36 and widths
+$17,16,14,12,10,8,6,4,2$. No chart equations are inserted in the
+signed solve. The remaining equality $q_U=q_C$ is open.
 
 [Back to the proof index](#proof-index)
