@@ -308,6 +308,8 @@ PY
 - [The ordinary sources at 13](#h-a29ordinary)
 - [No extra rank at 29](#h-a29)
 - [Long lifts in degree 201 and two symbols at 15](#h-a28z15)
+- [The inputs at 16 and 17](#h-a28x16)
+- [The right product giving mask 272 in degree 200](#h-a28nu15)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -10538,5 +10540,330 @@ obstruction at 28. For the two symbols from 16 the
 [third kernel](math/57-moore/survival.md) in $X_{16}$ is
 $\langle 2,4,8\rangle$, leaving only 8 to test modulo later starts.
 These statements concern the indicated cutoffs only.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a28x16"></a>
+
+## The inputs at 16 and 17
+
+Keep the tower, signed and finite-image hypotheses of
+[§60](math/60-targets15/), [§67](math/67-chi/) and
+[the earlier projection](math/74-rank/prefix.md#earlier-projection).
+Write $T,Y,X,Z$ for the layers in stems 198 through 201. All cutoffs
+include their final layer. We work with the two separate tests $[2]$
+and $[4]$ on the obstruction in $Y_{28}$. Their sum is the test $[6]$.
+
+<a id="h-a28x16-using-a-shorter-lift"></a>
+
+### Using a shorter lift
+
+For a degree-200 class through 27, its tested obstruction depends only
+on its $R$ image through 18, modulo the tested obstructions of classes
+starting at 19. Indeed, suppose this image vanishes through 18.
+Apply the [one-step endpoint comparison](math/74-theory/power.md#an-incoming-space-in-degree-198)
+as in §74. A lift of the image through 27 starts at least at 19.
+The two original tests are now $[4]$ and $[8]$ on its obstruction
+in $T_{28}$. The raw symbols at $Y_{19}$ through 27 are spanned by
+the incoming 8 and the primary image $23+\epsilon 8$ of $X_{19}[16]$.
+The latter lifts through 27 by [§57](math/57-moore/survival.md).
+After subtracting its image and the incoming representative as needed,
+both tests vanish by [the tests from 20](math/60-targets15/#why-grade-18-lifts-one-step-farther).
+
+If $x$ starts at 17 and lifts through 27, it therefore suffices to
+match its symbol by a class $x'$ through **22** with $R x'$ zero
+absolutely through 18. In fact the restriction of $x$ minus $x'$
+through 22 starts at least at 18 and has symbol in the third kernel
+there. Its $R$ image through 18 is zero by the
+[primary columns](math/60-targets15/upper.py). These comparisons use
+one-step images only, with spare layers beyond 18. Similarly a symbol
+at 16 matched this way can be removed modulo starts at 17. First
+subtract the shorter lift on restriction through 22. Match the
+remaining symbol at 17 by a lift through 27, which exists by
+[saturation](math/60-targets15/#saturation-through-grade-27) after the
+fifth obstruction. Subtract this longer lift on the original class.
+The difference from the shorter lift now starts at 18 through 22 as
+before. No extension of the chosen shorter lift to 27 is required.
+
+<a id="h-a28x16-two-comparisons-from-degree-201"></a>
+
+### Two comparisons from degree 201
+
+At $X_{16}$ the third kernel is $\langle2,4,8\rangle$. The direction
+4 is incoming, from $Z_{14}[16]$. Use the [long lifts](#h-a28z15)
+on $Z_{16}[4+\delta 16]$ and $Z_{16}[8+\epsilon 16]$. Their $R$
+images lift through 28 with initial symbols 2 and 4 respectively.
+For the latter subtract the connecting lift from $Z_{14}[16]$.
+In [the two-layer calculation of §44](math/44-doubling/#a-nonzero-first-symbol-at-16),
+the resulting $X_{17}$ symbol $v$ satisfies
+$$
+                [1]v=0,\qquad [10]v=[48]v=1.
+$$
+These are readings on the two-layer group of the comparison. We use
+only a lift through 28 here. The third column on bit 16 forces
+$[16]v=0$. Modulo the incoming subspace $\langle10,68\rangle$
+this gives 34 or 38. The [lift through 22](math/75-h/at21.hpp) on 98 gives
+38 modulo that subspace. The other choice differs by 4, congruent
+to 64, which fails through 22 by [§27](math/27-prime2-fifth/).
+This accounts for 98 at 17 by a lift with zero obstruction at 28.
+
+<a id="h-a28x16-a-raw-restriction-on-y18"></a>
+
+### A raw restriction on $Y_{18}$
+
+Any lift starting in $Y_{18}$ and extending through 23 has initial
+symbol $u$ satisfying
+$$
+                             [12]u=[56]u=0.
+$$
+In the [signed check](math/75-h/a28y18.hpp), project to the downward closure
+of $T_{21}[2]$ and the three units $T_{21}[4],T_{22}[4],T_{23}[4]$.
+The outputs form an antichain, as do the retained inputs of stem 199
+from 18 onward. All intervals between the two sets are direct or empty.
+The first scalar reads $[12]u$ and the sum of the other three reads
+$[56]u$, including every correction. Thus if the bits $1,2,4$ vanish
+then $u$ belongs to $\langle48,64\rangle$, which is entirely incoming
+by [§60](math/60-targets15/#saturation-through-grade-27).
+
+<a id="h-a28x16-four-incoming-corrections-in-one-diagram"></a>
+
+### Four incoming corrections in one diagram
+
+Use the original [§45](math/45-no15/) primary matrix and ordinary
+chart. Specialize the second columns as in
+[§69](math/69-incoming/replay.py) and use the same stage equations,
+including $p_{1158}=0$ from [§71](math/71-unit2/). Replace the units
+$1,16,4$ at $X_{14}$ by $67,56,68$ and unit 1 at $X_{15}$ by 65.
+These changes leave every input in the following tables unchanged.
+There are no changes on the $Y$ layers.
+
+In this diagram let $a=X_{14}[2]$, $b=X_{14}[64]$, $d=X_{15}[64]$
+and $u=X_{12}[2]$. The following are the connecting entries through
+18, computed jointly. A list inside angle brackets specifies support.
+
+| Input | $Y_{16}$ | $Y_{17}$ | $Y_{18}$ |
+|---|---:|---:|---:|
+| $a$ | 0 | 6 | 8 |
+| $b$ | 256 | 6 | 8 |
+| $d$ | 0 | 8 | 32 |
+| $u$ | $256t$ | $v$ | $\langle8,16,32,64\rangle$ |
+
+All earlier rows vanish, $v\in\langle2,4,8\rangle$ and $[6]v=1$.
+Indeed $u+t(a+b)$ lifts through 16 and $a+b$ has zero entry
+at 17. The fifth test of [§57](math/57-moore/first.md) gives
+the displayed value on $v$. This uses the rank test alone, so
+the individual entries on $u$ need not be identified.
+
+In particular a calculation of a class through 18 using these same
+coordinates can clear $Y_{16}[256]$ and all of
+$Y_{17}[2,4,8]$ without introducing a bit $1,2,4$ at $Y_{18}$.
+Use $a+b$ at 16 and $a,d,u+t(a+b)$ at 17. The inputs are
+incomparable, the reached outputs through 18 form an antichain
+and all intervals across are direct or empty by
+[the common check](math/75-h/a28x16.hpp). Thus these assertions apply
+on the joint projection, also when an individual input fails
+an earlier obstruction. Equivalently they give the initial
+coordinates of the connecting representatives, with the
+specified changes of null. Every such correction vanishes
+absolutely and extends over the tail. When the corrected class
+extends through 23, the preceding raw restriction removes
+the remaining layer at 18 as well.
+
+<a id="h-a28x16-the-two-eta-inputs"></a>
+
+### The two eta inputs
+
+In that diagram use the following antichain of input units in
+stem 199, with the two indicated combinations.
+$$
+ A=Y_{15}[192],\qquad B=Y_{15}[193]+Y_{16}[96].
+$$
+Both have zero scalar rows on all $T$ outputs through 20.
+For each take a lift in the upward closure of the input units
+by [the direct projection argument](math/54-grade23/lifts.md#the-three-inputs-through-20).
+The reached $T$ cells form an antichain and the intervals are
+direct or empty. By the [extension through 24](math/54-grade23/lifts.md#extending-each-input-through-24)
+both lifts extend through 24 after changing only layers 18 and later.
+Such a change has zero double through 18 and zero eta product through
+17, since a single layer is elementary.
+
+The joint readings in the cone of 2 and the cone of $\eta$ are
+as follows. The last row is the connecting correction on the
+auxiliary cell of the cone of $\eta$.
+
+| Input | Double through 18 | $X_{16}$ | $X_{17}$ |
+|---|---|---:|---:|
+| $A$ | $Y_{16}[256]$ | 8 | 0 |
+| $B$ | $Y_{17}[12]$ | 4 | 42 |
+| $Z_{14}[16]$ | | 4 | 102 |
+
+For the double read the $Sq^1$ entries and allow auxiliary
+inputs $u,a,b,d$. For the right product read the $Sq^2$
+entries and allow $Z_{14}[16]$. In each case the listed input
+cells, including the auxiliaries, are incomparable, and all
+reached cells in the output stem through the indicated cutoff are
+incomparable with direct or empty intervals from these inputs.
+Thus we can use the fixed lifts in their upward closures. No
+other cell above a chosen input can intervene on the projection.
+This also checks agreement of the splittings when two equal
+symbols are cancelled, as in [§44](math/44-doubling/#reading-the-two-layers).
+For the doubles, the four corrections just proved make both
+classes zero absolutely through 18, using the extension of each
+double through 23.
+
+Write $e$ for right multiplication by $\eta$. On the one-step
+images $Re$ gives the shifted double by
+[the finite identity](math/74-rank/joint.md#finite-doubles-through-27).
+Hence both products have $R$ zero absolutely through 18. They
+lift at least through 22, and $eA$ starts on $X_{16}[8]$.
+For $eB$ subtract the indicated connecting lift to start at
+$X_{17}[76]$, since $42+102=76$ in binary addition without
+carry. Modulo the incoming directions $68,10$, this is 2.
+
+<a id="h-a28x16-result-of-the-reduction"></a>
+
+### Result of the reduction
+
+The symbols $2,4,8$ at 16 have now all been accounted for.
+At 17, the symbols $10,68,98,2$ are independent and have
+zero bit 1. There is room for exactly one more symbol through
+22. Indeed the two independent losses on 16 and 64 reduce the
+dimension to at most five, and all ranks through 27
+are saturated by [§60](math/60-targets15/#saturation-through-grade-27).
+Consequently there is a lift through 27 with initial symbol
+$1+64t$ for one bit $t$. Applying the shorter-lift
+argument leaves only the test from $X_{17}[1+64t]$ modulo
+starts at 18 or later. Its primary $R$ image is $11+8t$ in
+$Y_{17}$, congruent to 1 modulo the three incoming directions.
+This congruence alone places no restriction on the next symbol.
+
+<a id="h-a28x16-replay"></a>
+
+### Replay
+
+Run `python3 -B math/75-h/a28x16.py` at the repository root.
+The [first window](math/75-h/a28x16.hpp) uses grades 9 through 22 and
+stems 182 through 212 with widths $22,20,18,16,14,12$.
+It checks the two eta inputs, the four corrections including
+the bit sum in §57, and [the adjacent nu test](math/75-h/nu_support.hpp)
+in the same coordinates. The [second window](math/75-h/a28y18.hpp)
+combines the inputs of [§54](math/54-grade23/replay.py) on grades
+11 through 24 and stems 183 through 209 with widths
+$17,16,14,12,10$. It checks the two raw restrictions at 18.
+Only leading symbols are transferred between these windows.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a28nu15"></a>
+
+## The right product giving mask 272 in degree 200
+
+Use the hypotheses on signed ordinary intervals and comparisons of
+[§57](math/57-moore/survival.md), [§60](math/60-targets15/) and
+[§66](math/66-hidden19/). Write $B,A,T,Y,X$ for stems 196 through 200,
+and use inclusive cutoffs. The test
+$[6]$ on $Y_{28}$ from $X_{15}[16]$ is accounted for by starts
+at 16 and later.
+
+<a id="h-a28nu15-a-partial-preimage"></a>
+
+### A partial preimage
+
+The following direct scalar assertions use separate incomparable input and
+output sets. Use the [upward closure construction](math/60-incoming32/)
+to prescribe the indicated inputs and zero on all other available inputs.
+
+* Take $A_{14}[3]$ with correction $A_{15}[9+r16]$, where
+  $r$ is the direct coefficient from $A_{14}[2]$ to $B_{17}[4]$.
+  Before the correction $r16$, every row through 19 except
+  $B_{19}[2]$ is $r$ times the matching entry on $A_{15}[16]$.
+  Each such entry on 16 is constant. Omit the terminal cell
+  $B_{19}[2]$ when applying the upward closure construction.
+  Cancel the remaining obstruction with $A_{16}[2]$.
+* The three columns of $A_{17}[2],A_{18}[2],A_{18}[4]$ are zero
+  through 19 and give respectively $3+q4,2,4$ at 20 for some bit $q$.
+* The column on $A_{17}[1]$ is zero through 19. At 20 it has
+  symbol $u4$ for a bit $u$. On adding $A_{18}[u4]$ the value
+  at 21 is 1, using the common direct projection. The column on
+  $A_{17}[64]$ is zero through 20 with value 2 at 21.
+
+Thus some $a$ with symbol 3 lifts through 21. Its right product
+$a\nu$ lifts through 22 starting with $X_{15}[272]$ by the primary
+columns 16 and 256. The suspension and filtration shift are as for
+[right composition by $\eta$](math/66-hidden19/#retaining-three-layers),
+now using $Sq^4$ on the cone of $\nu$.
+
+All obstructions at 23 through 27 can be canceled with corrections
+starting at 20 or later. Indeed the [saturation count](math/57-moore/survival.md)
+gives fourteen ranks from 20 through 24.
+The five ranks from 16 through 18 are already accounted for by 22
+using the [nonzero fifth differential](math/60-targets15/). They exhaust
+the ranks through 22. Hence every arrival at 23 through 27 is already
+attained from 20 and later. We can therefore choose $x$ through 27
+matching the product through 19.
+
+<a id="h-a28nu15-reading-r-through-18"></a>
+
+### Reading $R$ through 18
+
+Let $b$ represent $Ra$ through 20 on the ordinary interval starting
+at 14. Its initial symbol is $B_{14}[1]$ by the primary columns $1,0$.
+Naturality on $Q(14;15,18;19)$ identifies $Rx$ with $b\nu$ there,
+using $Q(13;14,17;18)$ as input. Thus changes from an $X_{14}$
+connecting representative are allowed. Here we compare only the
+images through 18. We still take a representative of $Rx$ through 27
+for the [test at 28](math/60-targets15/).
+
+In the [common signed calculation](#h-a28x16) the scalar on $U(195,17)[4]$
+forces $[4]B_{15}=0$. No other input contributes, and $B_{14}[1]$
+has no successor $B_{15}[4]$. To read a symbol of $b\nu$ after
+the preceding grades have been removed, use a partial extension of
+$b$ to the cone with cells 196 and 200. This makes the next symbol
+the obstruction on its top cell, exactly as for the
+[Moore null](math/74-rank/relative.md). We may start the top at 12
+to allow the incoming corrections. The only allowed top unit at 12
+is 2. All later top corrections in stem 200 are included.
+
+On the following tests the contributing inputs are incomparable
+and all intervals are direct or empty. From degree 196 use the
+coefficient of $Sq^4$ and from degree 200 the scalar. Each vanishes
+after the exclusions above. A test at a given grade is applied
+after removing everything preceding that grade.
+$$
+  Y_{15},\qquad Y_{16}\text{ except }256,\qquad
+  Y_{17}[1],\qquad Y_{18}[1,2,4]\text{ separately}.
+$$
+Remove 256 by the second column on $X_{14}$. Remove the three
+available units at 17 by the second and third images $8,6$ and
+the [fifth column on $X_{12}[2]$](math/57-moore/first.md).
+At 18 the [two raw restrictions](#h-a28x16) $[12]=[56]=0$ then leave
+$\langle48,64\rangle$. Both are [incoming](math/60-targets15/).
+The raw restrictions apply because the representative through 27
+has been changed only by connecting classes. Thus its test reduces
+to starts at 19 and later in degree 199.
+
+By the comparison at 19 this leaves at most the test from
+$X_{19}[16]$. Finally 256 in $X_{15}$ already has a lift through
+28 by the long degree-201 lift. Subtracting this lift gives the
+assertion for mask 16.
+
+<a id="h-a28nu15-replay"></a>
+
+### Replay
+
+The [initial check](math/75-h/nu_initial.hpp) is run by
+`python3 -B math/75-h/nu_initial.py` from the repository root.
+It uses the chart and primary data of §45 with the stage equations
+of §67, on stems 182 through 206 and layers 10 through 21. It replaces
+unit 1 in $U(192,15)$ and $U(193,14)$ by 11 and 3 respectively.
+These changes do not affect any input or output used here.
+For the comparison on the cone, [the second check](math/75-h/nu_support.hpp)
+uses the same signed window as [the calculation at 16](#h-a28x16).
+Run it with `python3 -B math/75-h/a28x16.py`. The initial check also
+verifies the primary $R$ columns using [§60](math/60-targets15/upper.py).
 
 [Back to the proof index](#proof-index)
