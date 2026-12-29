@@ -95,10 +95,10 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. Both have standalone checks in the repository.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. In particular a three-sphere source hitting $Y_{29}[4]$ cannot start at 19 or later. This last exclusion does not apply to every possible earlier source.
 
 
-* **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [The new comparison](#h-at21) shows that a half on $P[22,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The differential itself is unknown. Even if it vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
+* **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The differential itself is unknown. Even if it vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
 * **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 32 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
 * **Class $w$.** [The involutive source](#h-w) is compulsory if $S_{30}=0$. An obstruction to that source would force $S_{30}=1$. The [Moore products](#h-wlift) and [degree-199 test](#h-adj199) give further ways to detect this. No absolute double of the required kind is known.
 
@@ -202,7 +202,7 @@ The available tests permit zero on the first term.
 
 The following are leads from finite signed calculations. They require additional checks before being used as premises. Coordinates in different signed diagrams cannot be identified from their numerical labels alone.
 
-* **Stable ninth source.** A possible way to evaluate it is to use a Moore bottom beginning at $S(194,24)[1]$. Track the top obstruction at $S(194,30)[4]$ together with the residual bottom obstruction on $S(193,33)[5]$. The proposed formula is the sum of their two coefficients times $S(195,34)[3]$. To use it, one needs one compatible bottom lift and one compatible top null on the same diagram. Equality of those coefficients has not been proved.
+* **Stable ninth source.** The [compatible Moore calculation](#h-ninth_moore) gives the obstruction $(b+r)S(195,34)[3]$. Here $b$ is the top obstruction bit at $S(194,30)[4]$ and $r$ is the residual bottom coefficient on $S(193,33)[5]$, in the same diagram. These two local letters do not refer to the group multiplicity or the rank fixed in §74. The last linear system in that calculation leaves a free scalar. Equality of the coefficients remains open.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
 * **An absolute test at 21.** In the absence of high incoming letters, compare the early fibre boundary in $D_{33}/D_{34}$ with $Rx$ for an actual half of the filtration-32 component of $v+2a_4$. The temporary doubles in [the cut calculation](#h-cuts) begin above 21. A proof that the actual $R$ image in this quotient vanishes would remove the three zero-branch witnesses discussed above.
@@ -254,6 +254,7 @@ PY
 
 - [The boundary of a five-sphere source at 20](#h-at20)
 - [The new obstruction from filtration 21](#h-at21)
+- [A relative half can be moved from 21 to 22](#h-half21)
 - [Recovering the high rank from three Moore classes](#h-cuts)
 
 **The three-sphere rank bounds**
@@ -290,11 +291,13 @@ PY
 
 - [The stable eta product at the terminal test](#h-period)
 - [Lifting the stable filtration-24 source by eta](#h-moore)
+- [A compatible Moore formula for the stable ninth source](#h-ninth_moore)
 - [The stable square in filtration 22](#h-early)
 - [The five-sphere source in filtration 22](#h-period22)
 - [Reducing the Hopf preimage from 23 onward](#h-hopf24)
 - [An earlier stable right product](#h-eta20)
 - [An earlier starting point for the stable eta test](#h-stable19)
+- [Stable right products from filtration 18 through the test at 25](#h-eta18)
 - [The mixed correction at 25](#h-hopfmix)
 
 **The two right products**
@@ -491,7 +494,7 @@ $$
 
 ### Reduction to one Moore product
 
-For a lift from $Z_{20}$ through 28 the raw symbol is zero or 32. The [rank calculation at 20](#h-sat-restricting-farther-to-grade-19) uses only the tests through 25 for this bound. The unit 32 is the right product of $X_{19}[16]$. Take the lift $t$ of this unit of $X_{19}$ through 27 by [§57](math/57-moore/survival.md). The product $et$ lifts through 28 since its last obstruction vanishes on precomposition. Subtract it if necessary. Its stabilized Hopf image is $e\,\sigma Ht$ through 23, with $\sigma Ht$ starting at 20 by [the primary comparison](math/75-h/at21.py).
+For a lift from $Z_{20}$ through 28 the raw symbol is zero or 32. The [rank calculation at 20](#h-sat-restricting-farther-to-grade-19) uses only the tests through 25 for this bound. The unit 32 is the right product of $X_{19}[16]$. Take the lift $t$ of this unit of $X_{19}$ through 27 by [§57](math/57-moore/survival.md). The product $et$ lifts through 28 since its last obstruction vanishes on precomposition. Subtract it if necessary. Its stabilized Hopf image is $e\,\sigma Ht$ through 23, where $\sigma Ht$ starts at least at 18 and is defined through 24. Indeed retain $t$ through 26 as the image of a lift through 27, apply $H$ of shift $-1$, and stabilize. The [primary comparison](math/75-h/at21.py) kills the initial symbol at 18. To obtain a top factor starting at 20, use [the stable reduction from 18](#h-stable19). Its connecting changes preserve the absolute class. The residual symbol at 19, if present, can be subtracted through 23 by a lift with zero $\eta$ product through 23. Thus the product agrees through 23 with $e$ on a factor starting at 20.
 
 For the remainder, [the reductions at 21 and 22](#h-v27-passing-to-a-relative-hopf-preimage) remove everything up to a single possible $Z_{22}[2]$. Subtract the [fixed representative](#h-v22) $z_*$ if that bit is present. There is then a lift from 23 through 28. Its stabilized Hopf image agrees through 23 with a right product on an input starting at 21 by [the Hopf reduction](#h-hopf24-the-stable-projection). In particular
 $$
@@ -6395,5 +6398,432 @@ Run both commands from the repository root.
 
     python3 -B math/75-h/right.py
     python3 -B math/75-h/right_stable.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-eta18"></a>
+
+## Stable right products from filtration 18 through the test at 25
+
+Write $L$ for the stable sphere tower in the conventions of
+[the terminal test](#h-v) and $S(n,s)$ for its second page.
+Assume the signed hypotheses of [the lift at 24](#h-moore).
+Suppose that $t$ is a stem-195 class on $L[18,25]$ and that the
+absolute restriction of $\eta t$ through 25 extends through 33.
+Then
+$$
+              \boxed{\eta t|_{25}\text{ extends absolutely through }34.}
+$$
+In particular the
+[stable obstruction at 29](#h-adjhopf-the-relative-obstruction-at-29)
+cannot arise from a degree-200 source starting at 19 or later.
+
+<a id="h-eta18-a-relative-moore-lift-of-a-partial-double"></a>
+
+### A relative Moore lift of a partial double
+
+We give the argument for spectra. Let $F\to E\to B$ be a fibre
+sequence, $M=S^{194}\cup_2 e^{195}$, $p:M\to S^{195}$ the pinch
+and $f:S^{196}\to M$ any coextension of $\eta$. Suppose
+$t\in\pi_{195} E$ maps to $2x$ in $\pi_{195} B$. There is a map
+$m:M\to F$ such that
+$$
+       m|_{S^{194}}=\pm\partial x,\qquad
+       (M\xrightarrow m F\longrightarrow E)=t p .
+$$
+In fact null the image of $t p$ in $B$ by the standard null
+of $2p$ followed by $x$, using the given homotopy to $2x$.
+In the cofiber sequence this null, restricted to the bottom
+sphere, represents a loop of degree one up to sign. This follows
+also by writing the pinch as the collapse of the target of
+$2:S^{194}\to S^{194}$ and using the cone coordinate to move
+across the two successive maps. The restriction of the homotopy
+to $2x$ is constant there. This gives the stated bottom in the
+homotopy fibre. In particular $m f$ maps to $\eta t$.
+
+By [the earlier reduction](#h-stable19) we may take $t$ to start
+at 19 with symbol zero or 4. The connecting changes used there
+preserve the absolute class and extend over the whole tail.
+Use
+$$
+             L[20,25]\longrightarrow L[18,25]\longrightarrow L[18,19].
+$$
+Take $x$ zero or the lift of $S(195,18)[1]$ in its upward closure
+through 19. Its double through 19 has symbol 4 by the primary
+$Sq^1$ column. The lift exists by minimality.
+The bottom $b$ of the resulting Moore map starts with zero or
+$S(194,20)[8]$, by the second differential. Moreover
+$$
+                         b_{24,1}=0 .                         \tag{1}
+$$
+Here subscripts give filtration and unit mask in the signed
+diagram of [the checker](math/75-h/eta18.hpp). There is no path from
+$S(195,18)[1]$ to $S(194,24)[1]$. Take the connecting representative
+in the same upward closure, which therefore misses this cell.
+We may keep that bottom map fixed by the homotopy extension property.
+
+<a id="h-eta18-the-extended-cone-test"></a>
+
+### The extended cone test
+
+In addition to the inputs of [the stable cone test](#h-eta20)
+allow $S(194,20)[8]$ on the bottom. Write $c$ for the Moore top
+in stem 195 and $a$ for the auxiliary input in stem 197 in the
+cone on $f$. The only nonzero tests on all outputs through 22,
+on $S(196,23)[4]$ and on $S(196,25)[2]$ are
+$$
+\begin{array}{c|l}
+22[1]&b_{20,8}+b_{21,8}+c_{20,8}\\
+22[2]&b_{21,4}+c_{20,2}+c_{21,4}+a_{20,1}\\
+22[8]&a_{20,8}\\
+25[2]&b_{24,1}.
+\end{array}
+$$
+The contributing inputs and reached outputs form separate
+antichains and the intervals across are direct or empty.
+No allowed input precedes the bit in (1). As in the
+[ordinary coextension](#h-wlift-computing-the-two-products),
+the columns use the second Milnor coefficient in degree three,
+the $Sq^2$ coefficient and the scalar, respectively.
+
+Add the pinched connecting class from $S(196,16)[1]$ to the
+Moore top if necessary. Its bit 8 at 20 is one by
+[the fourth image](#h-eta20-removing-the-fourth-image-before-composing).
+This clears the first row without changing the absolute product.
+Use the auxiliary bits to clear the next two. No stem-196 cell
+from grade 22 on precedes either later tested output. Thus the
+test at 23 and the last row remain zero during the
+[removals at 23 through 25](#h-eta20-the-cone-test).
+In particular the correction of a possible unit 4 at 24 comes
+from an ordinary right product on the Moore top, leaving the
+bottom unchanged. The remaining symbol at 25, modulo second
+images and subject to the lift through 33, can only be 2.
+It is excluded by (1), proving the claim.
+
+<a id="h-eta18-applying-the-test-at-29"></a>
+
+### Applying the test at 29
+
+Suppose that $x$ on the three-sphere tower through 28 starts
+at 19 or later with obstruction $Y_{29}[4]$. Its stabilized
+Hopf image $t=\sigma Hx$ is defined through 25 with start at
+least 18. For the comparison first retain $x$ through 27 as
+the image of a lift through 28, then apply $H$ with shift $-1$.
+By [stabilization of the finite operation](#h-adjhopf),
+$\eta t$ agrees through 25 with the stabilized $R$ image.
+Its stable connecting class on $[26,34]$ is
+$S(195,34)[3]$ by the relative obstruction computation there.
+Thus the class through 25 extends through 33 but fails through
+34, contrary to the test just proved.
+
+<a id="h-eta18-replay"></a>
+
+### Replay
+
+Run the signed check in the same primary basis, window and
+widths as [the lift of mask 4](#h-moore).
+
+    python3 -B math/75-h/eta18.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-half21"></a>
+
+## A relative half can be moved from 21 to 22
+
+Use the hypotheses of [the finite power identity](math/74-rank/correction.md),
+the [low right-product calculation](math/74-theory/r21.md), and
+[the grade-21 calculation](math/64-eta21/). Write $Y,X,Z$ for the ordinary
+three-sphere layers in degrees 199 through 201. For the terminal
+class $v=X_{35}[21]$ we have
+$$
+ \boxed{v\in 2\pi_{200}P[21,35]\quad\Longleftrightarrow\quad
+        v\in 2\pi_{200}P[22,35].}
+$$
+Thus already a half on $P[21,35]$ forces the
+[stable ninth differential](#h-at21)
+$d_9 S(196,25)[2]=S(195,34)[3]$.
+The argument applies to every class supported at 25 or later
+in place of $v$ in the displayed equivalence.
+
+<a id="h-half21-reading-a-double-through-23"></a>
+
+### Reading a double through 23
+
+In [the relative image notation](math/66-hidden19/#retaining-three-layers)
+use
+$$
+ Q_{200}(20;21,30;31)\xrightarrow{R}Q_{199}(20;21,30;31)
+         \xrightarrow{e}Q_{200}(21;22,31;32).
+$$
+The composite is shifted doubling. Indeed on the accelerated
+towers choose a representative through $[21,31]$ and apply the
+finite identity on this fibre. Use the zero-shift comparison $c$
+back to the three-sphere as in [the product argument](math/74-theory/matching.md#products-on-the-image-groups).
+Through $[21,31]$ a connecting change from the single layer at 20
+is killed by either doubling or the right product. So is a change
+on the last layer at 31. Both results lift off 21 and through 32
+since single layers are elementary and $e$ kills them. This proves
+the equality on image groups and transfers it to the ordinary tower.
+
+For any $x$ on $P[21,31]$, the initial symbol is zero or 18
+by the grade-21 calculation. Its primary $R$ image is respectively
+zero or 20 by [the Moore comparison](math/55-joint21/power.md).
+For a representative $y$ of this $R$ image on $P[21,31]$ the
+[low table](math/74-theory/r21.md#the-early-columns-and-the-right-product)
+with zero auxiliary input gives
+$$
+       [16](math/75-h/ey)_{23}=[2]y_{21}+[16]y_{21}.
+$$
+Here $ey$ vanishes through 22 and the table uses the same tested
+bit in both bases. The bit is well defined on the group through
+$[21,23]$ because $d_2 Z_{21}=0$. Hence $2x$ vanishes through
+$[21,23]$ only if $x_{21}=0$.
+
+<a id="h-half21-keeping-the-terminal-equality"></a>
+
+### Keeping the terminal equality
+
+Take $2x=v$ on $P[21,35]$. By the preceding test $x$ lifts to
+$x'$ on $P[22,35]$. Its initial symbol there is zero or 4 by
+[the third kernel and sixth test](math/44-doubling/through28.md#the-next-obstruction).
+The [short signed check](math/75-h/half21.hpp) gives a Moore extension on
+$X_{22}[4]$ through 24. Indeed all intervals from this input to
+the obstruction cells in stems 199 and 200 through 24 are direct
+or empty. Both scalar and $Sq^1$ entries, respectively, are zero.
+Work in the upward closure of this input. The reached obstruction
+cells are incomparable by the direct-interval check and all other
+cells have zero obstruction group, so the one prescribed input
+suffices, as in [the relative lift at 22](math/44-doubling/through28.md#a-lift-through-27).
+Any difference from this lift starts at 23, where all primary
+doubling columns vanish. Thus $2x'=0$ through $[22,24]$.
+
+The difference $v-2x'$ on $P[22,35]$ is connecting from a
+single layer $Z_{21}$. Its restriction through 24 vanishes, so its
+source lifts through $[21,24]$. The [third test and incoming
+calculation](math/60-incoming32/#remaining-possibilities-at-grades-21-through-23)
+exclude bit 1 on this source and give a connecting lift on
+$Z_{21}[2]$ over the whole tail. Consequently the difference is
+zero on $P[22,35]$ as required. Inclusion proves the converse.
+
+<a id="h-half21-replay"></a>
+
+### Replay
+
+Run from the repository root.
+
+    python3 -B math/75-h/half21.py
+
+The [driver](math/75-h/half21.py) uses the 771 columns and ordinary chart of
+[the boundary test at 20](#h-at20-reproduction) in original coordinates.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-ninth_moore"></a>
+
+## A compatible Moore formula for the stable ninth source
+
+Use the [signed stable hypotheses](math/41-incoming37/stable.md) and
+the single basis and window of [the lift from 24](#h-moore).
+Write $R,B,T,X$ for stable layers in stems $193,194,195,196$,
+and $L[i,j]$ for the stable interval with both endpoints retained.
+For instance $B_{24}[1]=S(194,24)[1]$. All coefficients are binary.
+Put $z=T_{34}[3]$.
+
+Let $M=S^{194}\cup_2 e^{195}$ and take a coextension
+$f:S^{196}\to M$ of $\eta$. We will construct one Moore map
+$m:M\to L[21,29]$ and a lift $F$ of its bottom to $L[21,32]$.
+Use the same bottom identification throughout. Define
+
+* $b$ as the bit 4 of the top obstruction at $B_{30}$, using $F$
+  to lift the bottom through 30,
+* $r$ as the bit 1 of the obstruction of $F$ at $R_{33}$.
+
+Then the obstruction of a lift of $X_{25}[2]$ through 33 is
+$$
+                      \boxed{(b+r)z.}                         \tag{1}
+$$
+By the [page-nine result](#h-v), this is independent of later
+corrections. If $b+r=1$, the source survives to page nine and hits
+$z$. If $b+r=0$, the symbol lifts through 34, whether or not it is
+itself an earlier incoming image.
+
+<a id="h-ninth_moore-the-common-initial-data"></a>
+
+### The common initial data
+
+Use the following inputs, with $K$ on the auxiliary cell of the
+cone of $f$. In the table, $a,t,c,p,v$ are entries or sums of
+entries in the same signed diagram.
+$$
+\begin{array}{ll}
+ U=B_{24}[1],& V=B_{26}[2],\qquad W=B_{27}[1],\\
+ C=T_{25}[2],& E=T_{25}[1],\qquad J=T_{21}[2],\qquad A=T_{23}[8],\\
+ K=S(197,22)[1].&
+\end{array}
+$$
+
+| Output | $U$ | $V$ | $W$ | $C$ | $E$ | $J$ | $A$ | $K$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $R_{29}[1]$ | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| $R_{29}[32]$ | $a$ | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| $B_{26}[4]$ | 0 | 0 | 0 | 0 | 0 | $p$ | 1 | 0 |
+| $B_{27}[4]$ | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| $B_{28}[1]$ and $B_{28}[4]$ each | $t$ | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| $B_{28}[2]$ | $a$ | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| $B_{28}[8]$ | $a+c$ | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| $X_{24}[1]$ | 0 | 0 | 0 | 0 | 0 | $v$ | 0 | 1 |
+| $X_{25}[2]$ | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| $X_{25}[4]$ | 0 | 0 | 0 | 0 | 0 | $p$ | 1 | 0 |
+| $B_{30}[4]$ | $q_U$ | 0 | $q_W$ | $q_C$ | $q_E$ | 0 | 0 | 0 |
+
+All unlisted outputs through 29 on $R$, through 28 on $B$ and
+through 25 on $X$ vanish. The [checker](math/75-h/ninth_moore.hpp) verifies
+that the inputs and reached outputs are separate antichains,
+that no output precedes an input and that all intervals across
+are direct or empty. The $B$ outputs use $Sq^1$ on the bottom
+and the scalar on the top. The $X$ outputs use the second Milnor
+coefficient of degree three on the bottom, $Sq^2$ on the top and
+the scalar on $K$, by the [Moore cone rule](#h-wlift).
+
+Prescribe the coefficients
+$$
+                   1,\ a,\ 1,\ 1,\ t,\ c,\ cp,\ cv.
+$$
+The [upward closure construction](math/60-incoming32/) gives the
+Moore map through 28, with bottom lifting through 29. The same
+prescription gives a null of its $f$ product through 24 with
+remaining symbol exactly $X_{25}[2]$. Indeed work on the cone
+through 24, then retain the Moore cells through 28, and finally
+extend the bottom through 29. On the cone the auxiliary cell
+imposes no condition on the two original cells. The two late
+bottom inputs at 26 and 27 can therefore be prescribed unchanged.
+
+<a id="h-ninth_moore-extending-the-bottom-and-the-null"></a>
+
+### Extending the bottom and the null
+
+Extend this bottom through 32. At each step use the fact that a
+connecting class lifts on the entire remaining tail. All kernels
+needed below follow from the second columns in increasing bit order.
+
+| Source | Second columns |
+|---|---|
+| $R_{30}$ | $2,48,0,0$ |
+| $R_{31}$ | $0,1,0,0,48,0$ |
+| $R_{32}$ | $0,0,0,48,0$ |
+| $R_{33}$ | $4,0,4,48$ |
+
+At 30 the test on $S(192,33)[8]$ reads only bit 4. At 31 the
+tests on $S(192,34)[2]$ and $S(192,35)[8]$ read bit 1 and the
+sum of bits 1 and 8. At 32 the test on $S(192,36)[8]$ reads the
+sum of bits 2 and 4. These are direct or empty intervals including
+all later corrections, so the [projection rule](math/42-two-obstructions/)
+applies. The following corrections have the indicated second images,
+exhausting the remaining possibilities.
+
+| Output grade | Corrections on $B$ | Images on $R$ |
+|---|---|---|
+| 30 | $28[2]$ | 8 |
+| 31 | $29[1],29[2]$ | $4,32$ |
+| 32 | $30[2],30[16],30[128]$ | $1,6,16$ |
+| 33 | $31[1]$ | 2 |
+
+Use the last correction as well. This gives $F$ with obstruction
+$r\cdot5$ at 33. All bottom changes start at 28. Any change there
+is terminal for the original Moore map and can be made on its
+bottom, keeping the earlier map.
+
+To check compatibility, take the Moore map through 28 with this
+new bottom and specify $F$ as bottom lift through 32. Its obstruction
+from 29 through 32 now has a representative supported on the top
+cell. Equivalently, null the restriction of the connecting class
+to the bottom using $F$ and take the induced map from the quotient
+cell. Thus the initial top obstruction at $B_{29}$ is in the kernel
+of the second columns $4,32,0$. Remove its only possible bit 4 by
+adding the top input $T_{27}[4]$ with second column 4. This changes
+no bottom data. The null on the top consequently extends through
+29, giving $m$ with the chosen lift $F$.
+
+In the projection to $B_{30}[4]$ no bottom cell from 28 through
+29 and no top cell from 26 through 29 precedes the output. Thus
+neither this correction nor the intervening nulls change the direct
+test. In the signed coordinates we obtain
+$$
+                      b=q_U+q_W+q_C+tq_E.                    \tag{2}
+$$
+
+To read $r$, write $r_U,r_V,r_W$ for the scalar entries from
+$U,V,W$ to $R_{33}[1]$, using the unshifted pair entry for $U$.
+There are no predecessors among bottom inputs from 28 through
+32. The intervals from $V,W$ are direct or empty. From $U$ the
+only middle cells are $R_{29}[2]$ and $R_{30}[4]$. The first
+arrow to each is zero on $U$, and neither has a predecessor
+among $V,W$. Both intermediate nulls are unique in this spherical
+evaluation. The [compressed pair rule](math/27-prime2-fifth/)
+therefore has no section or carry contribution and gives
+$$
+                      r=r_U+a r_V+r_W.                       \tag{3}
+$$
+Here $F$ can be taken in the bottom upward closure of $U,V,W$
+through 27. The antichain prescription ensures this by restricting
+the initial map to the bottom, or by building the bottom first
+and imposing the listed top nulls. All changes to the bottom
+thereafter start at 28. Restricting to the predecessors of the
+output thus preserves the chosen three inputs.
+
+<a id="h-ninth_moore-composing-the-obstruction"></a>
+
+### Composing the obstruction
+
+Let $D$ be the connecting map of $m$ on $L[30,34]$, with source
+$\Sigma^{-1}M$. Its bottom has a representative supported on
+$[33,34]$, using $F$, and starting with $r\cdot5$ at $R_{33}$.
+On that short interval either bottom unit 1 or 4 admits a Moore
+extension because its primary $Sq^1$ to grade 34 vanishes.
+An arbitrary terminal bottom change also extends. Choose such a
+Moore extension $D_0$ with this bottom. Its composite with the
+desuspended $f$ is exactly $rz$ on $[33,34]$. The two degree-three
+columns are 1 and 2, and every $Sq^2$ column from $B_{33}$ is zero.
+
+Subtract $D_0$ from $D$, keeping the same identification of the
+bottom from $F$. This difference factors through the top as a
+class $y$ in stem 194 on $[30,34]$. Its initial bit 4 is $b$,
+since the subtracted extension starts at 33. The product formula
+of [the lift from 24](#h-moore-normalizing-the-obstruction-in-degree-194)
+applies to this $y$. Its proof needs only a lift on $[30,34]$.
+It gives $\eta y=bz$ after adjoining grades 27 through 29.
+
+Consequently the connecting class of $m f$ becomes $(b+r)z$ on
+$[27,34]$. The difference on $[30,34]$ is a connecting image
+from $[27,29]$. Change the product by the corresponding class
+there and lift through 33 with obstruction $(b+r)z$ at 34.
+The prescribed null through 24 is unchanged. Keeping it gives
+the required class on $[25,33]$ and proves (1).
+
+<a id="h-ninth_moore-scope-and-replay"></a>
+
+### Scope and replay
+
+Run from the repository root with assertions enabled.
+
+    python3 -B math/75-h/period.py
+    python3 -B math/75-h/moore.py
+    python3 -B math/75-h/ninth_moore.py
+
+The last checker also verifies a limitation of this particular
+signed calculation. The entry $r_U$ is a free scalar in the final
+linear solve for the span-nine operations. All other entries in
+(2) and (3) occur at strictly smaller spans. For fixed lower data,
+varying this free variable and the corresponding dependent
+span-nine entries preserves the equations of this solve. This
+does not assert that either assignment is topologically realizable.
+The equality $b=r$ is still open.
 
 [Back to the proof index](#proof-index)
