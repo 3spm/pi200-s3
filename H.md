@@ -95,7 +95,7 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. These two starts remain open. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The other directions at 14 and the start at 13 remain open. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
@@ -294,6 +294,7 @@ PY
 - [The stable Hopf comparison in layers 13 through 16](#h-mixed_low)
 - [A Moore boundary removes the stable unit 64 at 16](#h-a29boundary)
 - [The extra rank at 29 requires a source at 13 or 14](#h-a29source)
+- [Two filtration-14 directions that contribute nothing at 29](#h-a29sigma)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -9349,5 +9350,120 @@ sufficient condition above.
     python3 -B math/75-h/mixed_low.py
     python3 -B math/75-h/a29boundary.py
     python3 -B math/75-h/a29source.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29sigma"></a>
+
+## Two filtration-14 directions that contribute nothing at 29
+
+Use the hypotheses and notation of the
+[source test at 29](#h-a29source), with $U(n,s)$ for an
+ordinary group in the original basis and $M(n,s)$ for the
+stable Moore target. In this calculation $\sigma$ is the stable
+Hopf element acting on the right. There are lifts of
+$X_{14}[8]$ and $X_{14}[32]$ through **18** whose images under
+$B$ vanish absolutely through **15**.
+
+<a id="h-a29sigma-a-criterion-for-subtracting-short-lifts"></a>
+
+### A criterion for subtracting short lifts
+
+For any initial segment of a degree-200 class through 18, take
+its Moore image through 15 using an ordinary representative through
+16 with a lift through 17. Work modulo absolute agreement through
+15 with a Moore class starting at 15 whose initial symbol has
+zero pinch. Those images form a subgroup. A sum of representatives
+with these properties still has the properties, and all changes
+by earlier connecting classes are allowed.
+
+If an input through 28 with obstruction $Y_{29}[4]$ had zero
+image in this quotient, we could apply the
+[sufficient condition](#h-a29source-sufficient-condition-on-the-moore-image).
+In detail, compare its Moore representative through 26 to the
+indicated class on the single layer 15. The restriction through 14
+is zero absolutely, so choose a lift of the representative to
+the tail from 15. The difference of its initial symbol and the
+indicated one is incoming from layers before 15. Subtract the
+corresponding connecting class on the whole tail, preserving the
+lift through 26. The new initial symbol has zero pinch, as required.
+
+All ordinary classes from 15 defined through 18 have zero image
+in this quotient by [the intersection at 15](#h-a29source-applying-the-condition-at-15).
+That calculation through 15 only uses the third kernel, the primary
+comparison and the mixed third obstruction, so it only needs the
+ordinary lift through 18. Consequently one may subtract the two
+short lifts below to clear their leading bits. There is no
+assumption that either short lift extends through 28.
+
+<a id="h-a29sigma-producing-the-two-inputs"></a>
+
+### Producing the two inputs
+
+Use the [mixed fibre calculation](#h-mixed_scalar) for the
+[Moore comparison](math/74-theory/b14.md). Its degree shift is four
+in place of five. Thus in the fibre indexing the stable cells
+$M(n,s)$ occur in degree $n+3$ at layer $s+3$. All the diagonal
+and triangular comparison arguments apply with the Moore
+resolution in the stable block.
+
+For either initial unit 1 or 2 at $U(186,12)$ use zero stable
+input. Consider also the ordinary correction $U(186,13)[4]$.
+The [joint test](math/75-h/a29sigma.hpp) on both blocks through 15 gives
+incomparable inputs and incomparable reached obstruction cells,
+with direct or empty intervals across. Only $U(185,15)[16]$
+can have a nonzero entry, and the correction has entry one
+there. This gives a lift through 15 for either input in the
+fibre. In particular the ordinary projection $u$ lifts through
+15, and $Bu$ vanishes absolutely through 12. Equivalently the
+mixed third obstruction vanishes, since the ordinary correction
+has zero primary Moore image.
+
+<a id="h-a29sigma-the-ordinary-and-moore-products"></a>
+
+### The ordinary and Moore products
+
+Start with $u$ in $Q(11;12,14;15)$ in the
+[positive-gap convention](math/66-hidden19/#retaining-three-layers).
+Two right products by $\sigma$ give a representative through 16
+lifting through 17, starting at 14. The
+[primary columns](math/75-h/a29sigma.py) from 186 at 12 to 193 at 13
+are $1,2,0,0$, and the next columns to 200 at 14 are $8,32$.
+Thus the two symbols are as claimed.
+
+The obstruction of $u$ at 16 has a connecting lift on the tail.
+Apply the two right products to it. At 17 the first product is
+in $U(192,17)$ and the primary $\sigma$ column on that whole
+group is zero. Thus the product lifts through 18. For the upper
+endpoint, at each step the obstruction of the product is the
+product of the connecting class by naturality. The leading term
+one layer later reads the primary $Sq^8$ column. The choice in
+the preceding layer can only add a first differential, zero on
+the minimal sphere-source tower. In particular this extension
+keeps the product through 16.
+
+On applying $B$ first, the input is retained through 13 with
+a lift through 14. Its absolute vanishing through 12 allows
+a representative from $M(182,13)$. The primary $\sigma$ columns
+are $16,0,0,0$ into $M(189,14)$ and all zero from there to
+$M(196,15)$. Therefore the composite is zero through 15.
+The comparison commutes with the two products on the retained
+images by naturality in the suspended source. This proves
+the two asserted vanishings at the same cutoffs.
+
+<a id="h-a29sigma-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a29sigma.py
+
+The [driver](math/75-h/mixed_low.py) uses the ordinary primary strip and
+second columns of [§69](math/69-incoming/), the Moore resolution
+and the [primary comparison](data/resolutions/cmp44w14.txt).
+The signed fibre window is 174 through 193 and layers 9 through
+20, with widths 13, 12, 10, 8, 6. The primary product check uses
+the same files in the larger stem interval 174 through 201.
 
 [Back to the proof index](#proof-index)

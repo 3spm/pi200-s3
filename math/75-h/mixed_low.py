@@ -38,10 +38,14 @@ def compare(tmp):
     return v23.upper.comparison.read(out)
 
 
-def columns(stems,grades):
+def columns(stems,grades,moore=False):
     (lo,hi),(a,b)=stems,grades
-    assert 183<=lo<hi<=202 and 9<=a<b<=28
-    raw=json.loads(gzip.decompress((math/'45-no15/primary.json.gz').read_bytes()))
+    if moore:
+        assert 163<=lo<hi<=201 and 9<=a<b<=20
+    else:
+        assert 183<=lo<hi<=202 and 9<=a<b<=28
+    folder='69-incoming' if moore else '45-no15'
+    raw=json.loads(gzip.decompress((math/folder/'primary.json.gz').read_bytes()))
     if b>22:
         extra=json.loads(gzip.decompress((math/'44-doubling/primary28.json.gz').read_bytes()))
         def shared(rows):
@@ -52,31 +56,33 @@ def columns(stems,grades):
         raw.extend(r for r in extra if r[1]>=23)
     U=[(n,s,i,[(d,j,c) for d,j,c in terms if d<=21 and n+1-d>=lo and s>a])
        for n,s,i,terms in raw if lo<=n<=hi and a<=s<=b]
-    _,ids,L=v23.rows(v23.data/'lin38.res')
+    shift=3 if moore else 4
+    _,ids,L=v23.rows(v23.data/('q198.res' if moore else 'lin38.res'))
     S=[]
     for (n,t,i),col in L.items():
-        if not (lo<=n+4<=hi and a<=t+3<=b):
+        if not (lo<=n+shift<=hi and a<=t+3<=b):
             continue
         terms=[]
         for k,c in col.items():
             m,r,j=ids[k]
             assert r+1==t and n>=m
-            if m+4>=lo and t+3>a and n+1-m<=21:
+            if m+shift>=lo and t+3>a and n+1-m<=21:
                 terms.append((n+1-m,j,c))
-        S.append((n+4,t+3,i,terms))
+        S.append((n+shift,t+3,i,terms))
     return U,S
 
 
-def build(tmp,stems,grades,widths,F):
+def build(tmp,stems,grades,widths,F,moore=False):
     (lo,hi),(a,b)=stems,grades
-    U,S=columns(stems,grades)
+    U,S=columns(stems,grades,moore)
     N=Counter((n,s) for n,s,i,col in U)
     T=Counter((n,s) for n,s,i,col in S)
     # In each group put the ordinary cells first, preserving both orders.
     cells=U+[(n,s,i+N[n,s],[(d,j+N[n+1-d,s-1],q) for d,j,q in col])
              for n,s,i,col in S]
     cells.sort(key=lambda x:(x[1],x[0],x[2]))
-    chart=(math/'45-no15/ordinary.txt').read_text().split('\n-1')[0].splitlines()
+    folder='69-incoming' if moore else '45-no15'
+    chart=(math/folder/'ordinary.txt').read_text().split('\n-1')[0].splitlines()
     known={}
     for line in chart:
         n,s,i,r,*terms=map(int,line.split())
@@ -93,6 +99,12 @@ def build(tmp,stems,grades,widths,F):
             # The ordinary second column is unrestricted away from §45.
             col={1000000+len(second)*100+j:1<<j for j in range(N[n-1,s+2])}
         for j in range(T[n-1,s+2]):
+            if moore and (n,s,j,i) not in F:
+                # Each omitted comparison entry remains independent.
+                key=3000000+len(second)*100+j
+                assert j<100
+                col[key]=1<<(j+N[n-1,s+2])
+                continue
             v=F[n,s,j,i]
             while v:
                 u=v&-v
@@ -145,11 +157,12 @@ def patch(tmp):
     rewrite('linear.hpp',[])
 
 
-def run(inc,stems=(185,202),grades=(9,22),widths=(13,12,10,8)):
+def run(inc,stems=(185,202),grades=(9,22),widths=(13,12,10,8),moore=False):
     with TemporaryDirectory() as d:
         tmp=Path(d)
-        F=compare(tmp)
-        build(tmp,stems,grades,widths,F)
+        F=(v23.upper.comparison.read(v23.data/'cmp44w14.txt')
+           if moore else compare(tmp))
+        build(tmp,stems,grades,widths,F,moore)
         patch(tmp)
         subprocess.run(['c++','-std=c++20','-O2','-DPI200_WINDOW','-DPI200_EXTENDED',
                         f'-DPI200_CHECK="{inc.resolve()}"','-I',tmp,tmp/'test.cpp',
