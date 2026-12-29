@@ -8,6 +8,11 @@ $$
 
 Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The two-primary pair $(a,b)$ remains open. There are **36 candidate pairs**. The [rank at 21](math/74-global/rank-one.md) is one, and the [extra rank at 29](math/75-h/a29.md) vanishes. Together they give $a+b\ge26$ and $a\ge22$.
 
+**[Roadmap for deciding $b$](B.md)** · [Grade-18 sphere calculation](math/76-grade18/lift.md) · [Lifting tables and checker](math/77-decision/).
+The first open row tests eight incoming classes at grade 18. The final
+calculation tests doubles at 18, 21, 30, 32 and 34 on the image of the
+stage through 36 in the stage through 34. Both $b=0$ and $b>0$ remain possible.
+
 **[High-rank handoff and proof index](H.md)** · [Individual checks](math/75-h/).
 The high rank $h$ is open. Applying the simultaneous pinch constraints
 and the involutive-source bound leaves 22 pairs for $h=0$ and 28 for $h>0$.
@@ -30,7 +35,7 @@ The [Moore comparisons](math/57-moore/) determine a [fifth differential from gra
 
 The [seventh differential from grade 29](math/60-stable29/) uses the last available rank at grade 36 and leaves 69 pairs. [Restrictions on the remaining targets](math/60-targets15/), [common tests in grades 18 and 19](math/60-grade18/) and [a double or loss from grade 13](math/61-unit32/) reduce this to 62. The [nonzero third differential from grade 33](math/62-lambda/) rules out any extra rank at grade 31 and leaves 59 pairs. A [rank bound for two late doubles](math/68-rank21/) raises the minimum of $a$ to 21, leaving 56 pairs. A [forced incoming boundary at 18 or 19](math/69-incoming/) rules out $b=6$ and leaves **49 pairs**.
 
-The [grade-15 calculation](math/58-grade15/) gives 64 choices for a half with the same double through grade 18. Each [lifts through grade 27](math/57-moore/survival.md). Survival to the limit and nonvanishing of the double remain open. The [test for incoming boundaries](math/60-grade18/#the-incoming-ranks) has eight columns. At $b=0$ the nine cases $25\le a\le33$ remain.
+The [grade-15 calculation](math/58-grade15/) gives 64 choices for a half with the same double through grade 18. Each [lifts through grade 27](math/57-moore/survival.md). Survival to the limit and nonvanishing of the double remain open. The [test for incoming boundaries](math/60-grade18/#the-incoming-ranks) has eight columns. At $b=0$ the eight cases $26\le a\le33$ remain.
 
 [Two vanishing ninth differentials](math/70-grade21/) give $z_{21}=3$ and force any extra incoming boundary at grade 32 to start at grade 22 or earlier. The [last coefficient of the fifth differential at 13](math/71-unit2/) is $p_{1158}=0$, so the lost direction is detected by bit 8. The [product from grade 13](math/72-incoming19/) gives $i_{19}=3$ and $c_{19}=0$. No nonzero double first appears at grade 19.
 

@@ -4,6 +4,8 @@
 
 The [current list](../data/allowed.csv) has **36 pairs**. The new calculations start at 406 pairs.
 
+[Decision roadmap for $b$](../B.md) · [First eight missing entries](../B.md#1-decide-whether-the-line-at-18-is-hit) · [Finite calculation and checker](77-decision/)
+
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
 | 42 | [Two obstructions through grade 27](42-two-obstructions/) | $z_{20}\ge3$ and $z_{21}\ge2$ | 406 → 369 → 365 |
@@ -51,6 +53,8 @@ The [current list](../data/allowed.csv) has **36 pairs**. The new calculations s
 | 74 | [One incoming line at 21](74-global/rank-one.md) · [Integer witnesses](74-global/count40.md) | $r=1$ gives $a+b\ge25$ and $a\ge22$ | **40** |
 | 74 | [The full stage through 20](74-outgoing/finite20.md) · [The last incoming condition](74-theory/a29.md) | 32 generators through 20 and 27 for the image from the stage through 27. The [981 joint refinements](74-global/late_signatures.csv) retain every pair. | 40 |
 | 75 | [No extra rank at 29](75-h/a29.md) · [Enumeration](75-h/a29.py) | The Moore comparison excludes both early starts, giving $A_{29}=0$ and $a+b\ge26$ | **36** |
+| 76 | [Lower product](76-grade18/) · [Fourth-page source and target](76-grade18/lift.md) | A sphere comparison for the incoming row at 18. Its fourth differential remains open | 36 |
+| 77 | [Finite decision procedure](77-decision/) · [Starting tables](77-decision/through17.json) | Exact lifting algorithm and at most 124 final double tests, conditional on the geometric columns | 36 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 
