@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **40 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **36 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -50,6 +50,7 @@ The [current list](../data/allowed.csv) has **40 pairs**. The new calculations s
 | 74 | [High rank and generator count](74-rank/) · [Finite EHP and Moore tests](74-theory/) | [Three classes](74-theory/cuts.md) span a space of rank $h$. [Two relative groups](74-rank/relative.md) constrain equality | 46 |
 | 74 | [One incoming line at 21](74-global/rank-one.md) · [Integer witnesses](74-global/count40.md) | $r=1$ gives $a+b\ge25$ and $a\ge22$ | **40** |
 | 74 | [The full stage through 20](74-outgoing/finite20.md) · [The last incoming condition](74-theory/a29.md) | 32 generators through 20 and 27 for the image from the stage through 27. The [981 joint refinements](74-global/late_signatures.csv) retain every pair. | 40 |
+| 75 | [No extra rank at 29](75-h/a29.md) · [Enumeration](75-h/a29.py) | The Moore comparison excludes both early starts, giving $A_{29}=0$ and $a+b\ge26$ | **36** |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

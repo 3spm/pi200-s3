@@ -17,34 +17,35 @@ images is $h$. The value of $h$ remains open.
 
 ## Consequences for pairs
 
-The [count](count.py) uses all 981 refinements in
+The [count](count.py) uses the 837 rows with [$A_{29}=0$](a29.md) among the 981 refinements in
 [the late table](../74-global/late_signatures.csv).
 Each row below projects separately. Different conditions can
 have overlapping projections to pairs.
 
 | Condition | Pairs |
 |---|---:|
-| Current unconditional constraints | 40 |
-| $h=0$ before the involutive-source restriction | 30 |
-| $h=0$ after refinement | 26 |
-| $h>0$ | 31 |
+| Current unconditional constraints | 36 |
+| $h=0$ before the involutive-source restriction | 26 |
+| $h=0$ after refinement | 22 |
+| $h>0$ | 28 |
 | $\pi u$ or $\pi v$ nonzero | 27 |
 | $\pi u\ne0$ | 23 |
-| $S_{30}=1$ | 31 |
-| $i_{34}=1$ | 32 |
+| $S_{30}=1$ | 28 |
+| $i_{34}=1$ | 28 |
 | $i_{34}=0$ | 30 |
 
 A proof of $h>0$ would remove exactly
 $$
- (22,3),(22,4),(22,5),(23,2),(23,3),(23,4),(23,5),(24,1),(25,0).
+ (22,4),(22,5),(23,3),(23,4),(23,5),(24,2),(25,1),(26,0).
 $$
-These nine pairs still have witnesses. Run the following from
+These eight pairs still have witnesses. Run the following from
 the repository root.
 
+    python3 -B math/75-h/a29.py
     python3 -B math/75-h/count.py
     python3 -B math/75-h/w.py
 
-On the 1,366 refinements the bound $a+b\le27+\tau+S_{30}$ from
+On the 1,086 refinements the bound $a+b\le27+\tau+S_{30}$ from
 [the involutive source](w.md) combines with $\tau\le2+h$ to give
 $a+b\le29+h+S_{30}$. The four cases with $a+b=30$ and $h=0$
 drop out. Each pair still has a witness for positive $h$.
@@ -117,13 +118,13 @@ give independent restrictions on the class at 34.
 
 ## The class at 30
 
-The [involutive source](w.md) improves the count of possible
+Before the reduction at 29, the [involutive source](w.md) improves the count of possible
 intermediate ranks from 1,650 to 1,366 without changing the
 pair projection. The [Moore products](wlift.md) give a common
 source for two of the late tests.
 The [degree-199](adj199.md) and [degree-201](adj201.md) results
 bound the surrounding doubles. In particular, a nonzero double
 in filtration at least 19 of the degree-199 group through 35
-would force $S_{30}=1$ and leave 26 pairs under the additional
-conditions of the degree-199 calculation. No such double is
+would force $S_{30}=1$. The 26-pair projection in the degree-199
+calculation uses the earlier 40-pair checkpoint. No such double is
 asserted here.

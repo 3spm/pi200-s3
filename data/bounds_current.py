@@ -70,7 +70,8 @@ LAMBDA = {**UNIT32, (-1, 3): -3, (-1, 1): -15, (-1, 0): -20}
 RANK21 = {**LAMBDA, (-1, 0): -21}
 INCOMING19 = {**RANK21, (1, 2): 34, (1, 3): 38, (-1, 3): -6, (-1, 1): -16, (0, 1): 5}
 PRODUCTS = {**INCOMING19, (-1, -1): -24}
-BOUNDS = {**PRODUCTS, (-1, -1): -25, (-1, 0): -22, (-1, 1): -17, (-1, 3): -7}
+RANK_ONE = {**PRODUCTS, (-1, -1): -25, (-1, 0): -22, (-1, 1): -17, (-1, 3): -7}
+BOUNDS = {**RANK_ONE, (-1, -1): -26}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -530,12 +531,21 @@ def product_restrictions():
     return rows
 
 
-def current_restrictions():
+def rank_one_restrictions():
     rows = product_restrictions()
     # The remaining sphere product vanishes in the quotient at 21.
     # Thus r=1 in the same target count, giving U <= 2+i32+i34.
     model['extra'](rows, 'single incoming line at 21', 19,
                    model['acc']('z', 13, 35), (-1, ['i32', 'i34']))
+    return rows
+
+
+def current_restrictions():
+    rows = rank_one_restrictions()
+    # Section 75 excludes A29. With r=1 this gives U <= 2+i34.
+    # The sum from 13 through 35 counts 17 original losses plus U.
+    model['extra'](rows, 'no extra rank at 29', 19,
+                   model['acc']('z', 13, 35), (-1, ['i34']))
     return rows
 
 
@@ -792,7 +802,8 @@ def check(generate=False):
             ('duals_rank21.json', rank21_restrictions(), RANK21, 56),
             ('duals_incoming19.json', incoming19_restrictions(), INCOMING19, 49),
             ('duals_products.json', product_restrictions(), PRODUCTS, 46),
-            ('duals.json', current_restrictions(), BOUNDS, 40)]:
+            ('duals_rank_one.json', rank_one_restrictions(), RANK_ONE, 40),
+            ('duals.json', current_restrictions(), BOUNDS, 36)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -804,11 +815,11 @@ def check(generate=False):
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
     assert remaining == {(a, b) for b in range(6)
-                         for a in range(max(25-b, 22), min(33-b, 34-2*b, 38-3*b)+1)}
+                         for a in range(max(26-b, 22), min(33-b, 34-2*b, 38-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 40 and len(excluded) == 747
+    assert len(allowed) == 36 and len(excluded) == 751
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

@@ -311,7 +311,7 @@
  },
  "-1,-1": {
   "den": 1,
-  "numerator": -24,
+  "numerator": -25,
   "rows": {
    "grade 13 reverse": 1,
    "grade 14 reverse": 1,
@@ -321,7 +321,6 @@
    "grade 18 reverse": 1,
    "grade 19 reverse": 1,
    "grade 23 reverse": 1,
-   "grade 32": 1,
    "grade 34": 1,
    "split 12": 1,
    "zero at 12 through 14": 1,
@@ -340,7 +339,7 @@
    "no extra incoming or double at grade 23": 1,
    "seventh differential out of grade 29": 1,
    "Moore comparison at 21": 1,
-   "single incoming line at 21": 1
+   "no extra rank at 29": 1
   }
  },
  "-1,0": {

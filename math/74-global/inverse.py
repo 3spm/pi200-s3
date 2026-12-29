@@ -197,7 +197,7 @@ def main(generate=False):
 
     # The simultaneous comparison forces r=1, removing the other
     # product rank. Verify both the projected ranges and full lifts.
-    final_rows = bounds['current_restrictions']()
+    final_rows = bounds['rank_one_restrictions']()
     assert len(final_rows) == 515
     assert final_rows.keys()-new_rows.keys() == {'single incoming line at 21'}
     final = defaultdict(list)
@@ -215,8 +215,6 @@ def main(generate=False):
     current = sorted(final, key=lambda ab: ab[::-1])
     assert current == [(a,b) for b in range(6)
                        for a in range(max(25-b,22),min(33-b,34-2*b,38-3*b)+1)]
-    with (DATA / 'allowed.csv').open() as f:
-        assert current == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
     reduced, filtered = summarize(current, final)
     assert len(filtered) == 1126 and sum(r[2] for r in reduced[1:]) == 702
     emit('remaining.csv', reduced, generate)
@@ -242,6 +240,28 @@ def main(generate=False):
     emit('late.csv', tightened, generate)
     emit('late_signatures.csv', rows, generate)
     print('PASS 40 pairs, 648 pair/state choices, 981 lifts after A29 <= i34')
+
+    # Section 75 excludes the extra rank at 29. The late refinements
+    # are kept above as the input to the historical conditional tests.
+    no29 = bounds['current_restrictions']()
+    assert no29.keys()-final_rows.keys() == {'no extra rank at 29'}
+    witnesses = defaultdict(list)
+    for pair, values in late.items():
+        for sig in values:
+            w, r, first, A29, third, last, U, _, S = sig
+            if A29:
+                continue
+            assert r == 1 and U == first+third+last <= 2+(w[4]=='I')
+            assert sum(pair) >= 26+S
+            verify_witness(no29, pair, sig)
+            witnesses[pair].append(sig)
+    present = sorted(witnesses, key=lambda ab: ab[::-1])
+    assert set(current)-set(present) == {(22,3),(23,2),(24,1),(25,0)}
+    with (DATA / 'allowed.csv').open() as f:
+        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    summary, rows = summarize(present, witnesses)
+    assert len(rows) == 838 and sum(r[2] for r in summary[1:]) == 621
+    print('PASS 36 pairs, 621 pair/state choices, 837 checked lifts with A29 = 0')
 
 
 if __name__ == '__main__':

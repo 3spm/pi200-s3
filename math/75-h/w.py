@@ -6,12 +6,14 @@ if not __debug__:
     raise RuntimeError('Run with assertions enabled')
 
 
-def possibilities():
+def possibilities(*, historical=False):
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
         for row in csv.DictReader(f):
             a,b,r,A28,A29,A30,A32 = (
                 int(row[k]) for k in ('a','b','r','A28','A29','A30','A32'))
+            if A29 and not historical:
+                continue
             state = row['state']
             S30 = int(state[2]=='S')
             assert r==1 and A29<=(state[4]=='I') and S30+A30>=1
@@ -40,9 +42,12 @@ def possibilities():
 
 if __name__=='__main__':
     rows = list(possibilities())
-    assert len(rows)==1366 and len({r[0] for r in rows})==40
-    for i, expected in [(1,[21,28,27]), (3,[13,18,19,17,11,8])]:
+    old = list(possibilities(historical=True))
+    assert len(old)==1366 and len({r[0] for r in old})==40
+    assert len(rows)==1086 and len({r[0] for r in rows})==36
+    assert all(sum(p)>=26+t[3] for p,t,_,_ in rows)
+    for i, expected in [(1,[17,24,24]), (3,[9,14,15,14,11,8])]:
         counts = [len({p for p,t,h,s in rows if t[i]==k}) for k in range(len(expected))]
         assert counts==expected
         print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
-    print('PASS 1366 refined rows, projection to 40 pairs')
+    print('PASS 1086 refined rows, projection to 36 pairs with A29 = 0')

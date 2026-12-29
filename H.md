@@ -1,10 +1,10 @@
 # The high rank $h$ in $\pi_{200}(S^3)_{(2)}$
 
-**Status.** Both $h=0$ and $h>0$ are open. The current integer constraints retain **40 pairs** $(a,b)$. The refined calculation leaves **26** if $h=0$ and **31** if $h>0$. Four pairs previously compatible with $h=0$ now require $h>0$. They are $(27,3),(28,2),(29,1),(30,0)$. Each still has a witness with $h>0$.
+**Status.** The [extra rank at 29 vanishes](#h-a29), so $a+b\ge26$. This excludes $(22,3),(23,2),(24,1),(25,0)$ and leaves **36 pairs**. Both $h=0$ and $h>0$ remain open. Their refined projections contain 22 and 28 pairs respectively, with 14 in common.
 
-[All 40 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
+[Proof of $A_{29}=0$](#h-a29) · [All 36 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
 
-All results use the [standing comparison and convergence hypotheses](math/74-global/). Paths to the checks are relative to the repository root. The calculation starts from the 40-pair result at commit `40ebd2182dfd`.
+All results use the [standing comparison and convergence hypotheses](math/74-global/). Paths to the checks are relative to the repository root. The calculation starts from the 40-pair result at commit `40ebd2182dfd`. Counts in earlier proof notes refer to their stated checkpoints. The tables and replays at the top of this file include $A_{29}=0$.
 
 ## What decides the question
 
@@ -24,18 +24,18 @@ Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A n
 
 ## A sharper rank bound
 
-Put $s=S_{30}$. The [simultaneous pinch bounds](math/74-rank/joint.md) give $t_{27}\le1$, $t_{31}\le1+s$, and $t_{35}=h-s$. Hence $\tau=t_{27}+t_{31}+t_{35}\le2+h$. The [involutive source](#h-w) gives $g\le27+\tau+s$. Combining this with the [lower rank bound](math/74-global/) gives
+Put $s=S_{30}$. The [simultaneous pinch bounds](math/74-rank/joint.md) give $t_{27}\le1$, $t_{31}\le1+s$, and $t_{35}=h-s$. Hence $\tau=t_{27}+t_{31}+t_{35}\le2+h$. The [involutive source](#h-w) gives $g\le27+\tau+s$. Combine the [previous lower rank bound](math/74-global/) with $g\ge26+S\ge26+h$ from the [calculation at 29](#h-a29-integer-projection). The resulting bounds are
 $$
-                 \boxed{25+2h-s\le g\le29+h+s.}
+                 \boxed{\max(26+h,25+2h-s)\le g\le29+h+s.}
 $$
 In particular $g\ge30$ forces $h>0$, $g\ge32$ forces $h\ge2$, and $g=33$ forces $h=3$. If $h=0$ then $g\le29$, eliminating every $g=30$ witness on that branch. This argument uses no choice of an unknown differential.
 
-The following is an exact description of the **integer projection** of the 1,366 refinements onto $(a,b,h,s)$. It does not assert the existence of a homotopy group for each integer point. In addition to the boxed bounds, impose
+The following is an exact description of the **integer projection** of the 1,086 refinements onto $(a,b,h,s)$. It does not assert the existence of a homotopy group for each integer point. In addition to the boxed bounds, impose
 $$
  s\in\{0,1\},\qquad 0\le h-s\le2,\qquad
  a\ge22+2h,\qquad 0\le b\le5-h,\qquad a+2b\le33+s .
 $$
-There are 110 quadruples, 81 triples $(a,b,h)$ and 40 pairs. Fixing $h$ to $0,1,2,3$ gives $26,26,18,11$ pairs respectively. The two branches overlap in 17 pairs. The [rank checker](math/75-h/count.py) reports both the 981-row projection, which gives 30 on the zero branch, and the refined count of 26. The replay below tests the finer projection.
+There are 103 quadruples, 74 triples $(a,b,h)$ and 36 pairs. Fixing $h$ to $0,1,2,3$ gives $22,23,18,11$ pairs respectively. The two branches overlap in 14 pairs. The [rank checker](math/75-h/count.py) uses the 837 surviving rows from [the earlier table](math/74-global/late_signatures.csv). On the zero branch the refinement reduces 26 to 22. The replay below tests the finer projection.
 
 <a id="pairs-by-rank"></a>
 
@@ -45,11 +45,11 @@ A cell lists every $h$ with a witness at its row $a$ and column $b$. A dash mean
 
 | $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ | $b=4$ | $b=5$ |
 |---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 22 | — | — | — | 0 | 0 | 0 |
-| 23 | — | — | 0 | 0 | 0 | 0 |
-| 24 | — | 0 | 0, 1 | 0, 1 | 0, 1 | — |
-| 25 | 0 | 0, 1 | 0, 1 | 0, 1 | 0, 1 | — |
-| 26 | 0, 1 | 0, 1 | 0, 1, 2 | 0, 1, 2 | 1 | — |
+| 22 | — | — | — | — | 0 | 0 |
+| 23 | — | — | — | 0 | 0 | 0 |
+| 24 | — | — | 0 | 0, 1 | 0, 1 | — |
+| 25 | — | 0 | 0, 1 | 0, 1 | 0, 1 | — |
+| 26 | 0 | 0, 1 | 0, 1, 2 | 0, 1, 2 | 1 | — |
 | 27 | 0, 1 | 0, 1, 2 | 0, 1, 2 | 1, 2 | — | — |
 | 28 | 0, 1, 2 | 0, 1, 2 | 1, 2, 3 | 1, 2 | — | — |
 | 29 | 0, 1, 2 | 1, 2, 3 | 1, 2, 3 | — | — | — |
@@ -72,20 +72,20 @@ sys.path.insert(0, "math/75-h")
 from w import possibilities
 
 rows = list(possibilities())
-assert len(rows) == 1366
+assert len(rows) == 1086
 found = {(a, b, h, s) for (a, b), _, h, s in rows}
 formula = {
     (a, b, h, s)
     for s in range(2) for h in range(s, s+3)
     for a in range(22+2*h, 34) for b in range(6-h)
-    if 25+2*h-s <= a+b <= 29+h+s and a+2*b <= 33+s
+    if max(26+h, 25+2*h-s) <= a+b <= 29+h+s and a+2*b <= 33+s
 }
-assert found == formula and len(found) == 110
+assert found == formula and len(found) == 103
 triples = {(a, b, h) for a, b, h, s in found}
-assert Counter(h for a, b, h in triples) == {0:26, 1:26, 2:18, 3:11}
+assert Counter(h for a, b, h in triples) == {0:22, 1:23, 2:18, 3:11}
 zero = {(a, b) for a, b, h in triples if h == 0}
 positive = {(a, b) for a, b, h in triples if h > 0}
-assert len(zero | positive) == 40 and len(zero & positive) == 17
+assert len(zero | positive) == 36 and len(zero & positive) == 14
 print(len(triples), len(zero), len(positive))
 PY
 ~~~
@@ -95,12 +95,11 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The [cone comparison](#h-a29cone) gives five more short lifts. The [calculation at 14](#h-a29x14) removes $115,124$ and the [joint obstruction](#h-betay) clears $68$. The [double comparison](#h-alpha15) and [three products at 13](#h-a29ordinary) complete the list of early inputs for the short lift criterion. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
-
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) restrict the putative extra rank at 29 to starts at 13 and 14. The [short lifts and joint tests](#h-a29-exhaustion-of-the-symbols) now exclude both starts.
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
 * **Degree-180 test for $S_{32}$.** A [correction by an involution](#h-right_pinch-adjustment-through-grade-29) makes the sphere source lift through 29 without changing its double. Its [obstruction scalar](#h-right_lambda) factors through stage 21. The [relative half test](#h-right_eta) excludes a half of $\theta_L$ in $Q(18;22,28;29)$, and $\theta_L\in2F^{22}A$ implies $i_{32}=1$. For any of the indicated lifts through 32, the [stabilized Hopf image](#h-gtheta) through 29 is $10366$. Its [hidden product](#h-gk) by $\bar\kappa$ detects $z$ on $[27,34]$. The class $10366$ is [nonzero on $[20,29]$](#h-garrival). An earlier source could still kill it.
-* **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 32 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
+* **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 28 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
 * **Class $w$.** [The involutive source](#h-w) is compulsory if $S_{30}=0$. An obstruction to that source would force $S_{30}=1$. The [Moore products](#h-wlift) and [degree-199 test](#h-adj199) give further ways to detect this. No absolute double of the required kind is known.
 
 The nearby proof uses signed coordinates. Bracketed masks label binary sums, and a mask preceding a vector denotes the binary dot product. Coordinates changed for a particular calculation are local to that calculation. Always retain the specified interval endpoints. A result on a relative interval can be lost when earlier layers are admitted.
@@ -149,7 +148,7 @@ First consider the $R$ images through 21 of degree-200 classes through 27. The d
 
 All these $R$ images are killed by two. It remains to impose the $e$ test through 26. On these images $e$ computes the finite double. The [projection bound through 23](math/74-rank/joint.md#finite-doubles-through-27) gives rank at most $(1-i_{18})+(1-i_{21})$, and its kernel is terminal at 27, zero through 26. Actual doubles already account for $c_{18}+c_{21}$ dimensions there. Subtracting their actual $R$ preimages changes nothing modulo $L$. Thus imposing zero through 26 costs at most $S_{18}+S_{21}$ dimensions, as asserted.
 
-In particular $g=25$ requires three independent elements of this adjacent quotient. A bound $d_*\le2$ would eliminate $(22,3),(23,2),(24,1),(25,0)$, and $d_*\le1$ would eliminate all nine pairs on totals 25 and 26. No such upper bound is known.
+The [exclusion at 29](#h-a29) already rules out $g=25$. In the updated projection a bound $d_*\le2$ would leave the pair list unchanged, and $d_*\le1$ would eliminate the five pairs of total 26. No such upper bound is used.
 
 ### An equivalent order test for the ninth differential
 
@@ -229,7 +228,7 @@ The following are leads from finite signed calculations. They require additional
   Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 36 pairs. That equality remains open.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 32 pairs after imposing $A_{29}=0$. That equality remains open.
 
 ### Replaying the conditional exclusions
 
@@ -242,10 +241,13 @@ from pathlib import Path
 with Path("math/74-global/late_signatures.csv").open() as f:
     rows = list(csv.DictReader(f))
 assert len(rows) == 981
+rows = [r for r in rows if int(r["A29"]) == 0]
+assert len(rows) == 837
 pairs = set()
 early = set()
 zero = set()
 adjacent = {1:set(), 2:set()}
+absolute = set()
 for row in rows:
     a, b = int(row["a"]), int(row["b"])
     state = row["state"]
@@ -254,6 +256,8 @@ for row in rows:
     if a+b > 29+h+s:
         continue
     pairs.add((a,b))
+    if state[3:] not in ("CC","CI"):
+        absolute.add((a,b))
     if h == 0:
         zero.add((a,b))
         if "I" in state[2:]:
@@ -263,10 +267,11 @@ for row in rows:
     for bound in adjacent:
         if lower <= bound:
             adjacent[bound].add((a,b))
-assert len(zero)==26 and zero-early=={(22,5),(23,5),(25,4)}
+assert len(pairs)==36 and len(zero)==22 and zero-early=={(22,5),(23,5),(25,4)}
 for bound in adjacent:
     assert pairs-adjacent[bound]=={p for p in pairs if sum(p)<28-bound}
-print(len(early),len(adjacent[2]),len(adjacent[1]))
+assert len(absolute) == 32
+print(len(early),len(adjacent[2]),len(adjacent[1]),len(absolute))
 PY
 ~~~
 
@@ -301,6 +306,7 @@ PY
 - [Removing the filtration-14 symbol of the eta source on 68](#h-betay)
 - [A second Moore extension excludes both pinch bits of the alpha input](#h-alpha15)
 - [The ordinary sources at 13](#h-a29ordinary)
+- [No extra rank at 29](#h-a29)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -10258,5 +10264,141 @@ The stable Moore tests use stems 164 through 190 and layers
 8 through 20 with widths $16,15,13,11,9$. The $Sq^1$
 comparison is computed with the primary solver and output
 ordering of the [simultaneous lift](math/74-global/lift.py).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29"></a>
+
+## No extra rank at 29
+
+Under the [standing hypotheses](math/74-global/) on the towers,
+signed diagrams and comparisons, the incoming image in $Y_{29}$
+is exactly $\langle8\rangle$. Equivalently,
+$$
+                    \boxed{A_{29}=0.}
+$$
+It follows that $a+b\ge26$. This removes exactly
+$(22,3),(23,2),(24,1),(25,0)$ from the 40-pair projection.
+
+<a id="h-a29-reduction-to-a-short-calculation"></a>
+
+### Reduction to a short calculation
+
+Write $X_s=U(200,s)$ and $Y_s=U(199,s)$ in the ordinary tower,
+$B$ for the comparison to the stable Moore target and $p$ for
+its pinch. The [two cycle tests](math/52-middle/#passing-to-the-grade-model)
+put every incoming symbol at 29 in $\langle4,8\rangle$. The
+containment uses just the tests on 1 and 2 and the lift of 4
+through those tests, independently of the rank at 32.
+The [second column](math/60-targets15/#reading-the-signed-rows)
+on $X_{27}[16]$ gives 8. If the image were larger, we could
+therefore choose a degree-200 class $x$ through 28 with
+connecting symbol exactly $Y_{29}[4]$.
+
+The [early counts](math/74-outgoing/#counting-the-dimensions)
+and [test at 12](math/57-moore/first.md#counting-the-loss) allow
+$x$ to start at 13 on subtracting an actual involution.
+Also subtract the [actual involution at 13](math/prime2-dec20/no16.md#a-first-restriction)
+to clear bit 1. These subtractions preserve the connecting symbol.
+
+Now restrict $x$ through **18**. Consider $Bx$ through **15**
+modulo absolute agreement with classes supported at 15 whose
+initial symbol is killed by $p$. This condition is additive by
+the [short lift criterion](#h-a29sigma-a-criterion-for-subtracting-short-lifts).
+That criterion and [the obstruction at 29](#h-a29source)
+say the image of $x$ in this quotient must be nonzero.
+Only the original normalized $x$ has to be defined through 28.
+All the following subtractions are made on the restriction.
+
+<a id="h-a29-exhaustion-of-the-symbols"></a>
+
+### Exhaustion of the symbols
+
+1. At 13, the [symbols lifting through 27](math/74-outgoing/finite20.md#length-and-the-low-symbols)
+   are the kernel of bit 8. With bit 1 cleared, a basis is
+   $32,38,20,4$. On 32 choose the [specific lift through 20](math/74-global/lift.md)
+   whose [Moore image starts at 16](math/74-global/rank-one.md#proof).
+   The [three coextensions](#h-a29ordinary) give the other
+   three short lifts with zero image in the quotient. Subtract
+   a sum of these four lifts. Exactness now gives a representative
+   from 14 through 18.
+2. At 14, the second and third tests at 16 and 17 require
+   $[69]=[70]=0$. The [basis](#h-a29x14) is $8,32,115,124,68$.
+   For $8,32$ use the [two square products](#h-a29sigma).
+   For $115,124$ use the [Moore coextensions](#h-a29x14-taking-the-product).
+   For $68$ use the product of $Y_{12}[2]$ with $\eta$.
+   The [mixed pinch test](#h-eta68) and the [two tests on
+   the same Moore lift](#h-betay) leave at most the bottom
+   unit $M(196,15)[2]$. All five images vanish in the quotient.
+   Subtracting the lifts leaves a representative from 15 through 18.
+3. The [third kernel and pinch intersection](#h-a29source-applying-the-condition-at-15)
+   give zero image for this remainder as well.
+
+Thus $Bx$ has zero image in the quotient, a contradiction.
+In this last inference one lifts the original $Bx$ off 14
+and changes its symbol at 15 by a connecting class on the full
+tail. This preserves the longer lift needed for the stable test.
+No conclusion about survival of the short lifts is used.
+
+<a id="h-a29-integer-projection"></a>
+
+### Integer projection
+
+Use $U$ for the total extra loss in the
+[rank-one count](math/74-global/count40.md#necessary-bounds),
+and $S$ for the number of unused positions at $18,21,30,32,34$.
+By $r=1$ and the result above,
+$$
+   U=A_{28}+A_{30}+A_{32}\le2+i_{34}\le3,
+   \qquad a+b=29+S-U\ge26+S.
+$$
+In the grade ledger $\sum_{s=13}^{35}z_s=17+U$.
+Thus the new certificate row is
+$\sum_{s=13}^{35}z_s-i_{34}\le19$.
+It replaces the need to use the capacity at 32 when certifying
+the lower bound on $a+b$.
+
+Every old pair of sum 25 required all four extra ranks.
+For sufficiency in the integer projection, the
+[signature check](math/74-global/inverse.py) retains exactly 837
+of the 981 rows, checks each full witness against the strengthened
+grade ledger, and gives 621 distinct pair and state choices.
+The [independent enumeration](math/75-h/a29.py) constructs the signatures
+directly with $A_{29}=0$ and checks both the source bases and
+the pair list. There are **36** pairs satisfying
+$$
+ 0\le b\le5,\qquad
+ \max(26-b,22)\le a\le\min(33-b,34-2b,38-3b).
+$$
+These are witnesses to the necessary integer constraints only.
+
+| $b$ | Inclusive values of $a$ | Count |
+|---:|---:|---:|
+| 0 | 26–33 | 8 |
+| 1 | 25–32 | 8 |
+| 2 | 24–30 | 7 |
+| 3 | 23–28 | 6 |
+| 4 | 22–26 | 5 |
+| 5 | 22–23 | 2 |
+
+<a id="h-a29-replay"></a>
+
+### Replay
+
+Run the signed checks successively to limit memory use.
+The [source checker](math/75-h/a29source.hpp) includes the earlier
+stable tests at 16 through 19.
+
+    for name in mixed_low a29boundary a29source eta20 a29sigma a29cone a29x14 eta68 betay alpha15 a29ordinary
+    do
+        python3 -B "math/75-h/$name.py" || exit 1
+    done
+    python3 -B data/bounds_current.py
+    python3 -B math/74-global/inverse.py
+    python3 -B math/75-h/a29.py
+    python3 -B math/75-h/count.py
+    python3 -B math/75-h/w.py
 
 [Back to the proof index](#proof-index)
