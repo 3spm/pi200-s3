@@ -28,6 +28,21 @@ void check(const Computation& c){
         assert(t.entry(x,y)==(bit?one:zero));
     }
     cout<<"PASS common projections through 37 with Moore top through 35"<<endl;
+    // Add the top null for the equality eta x = 2z.  Inputs from
+    // stem 211 are independent for the null of 2x and for z.
+    int H=cell(211,36,4), R=cell(210,35,4), r=cell(211,33,8);
+    O.push_back(H);
+    O.push_back(R);
+    append(I,211,35,35);
+    append(I,212,33,35);
+    direct(I,O);
+    ac(O);
+    for(int x:I){
+        if(x!=r)assert(t.entry(x,H)==(x==w?one:zero));
+        if(P.cells[x].n==211)assert(t.entry(x,R)==(x==r?one:zero));
+    }
+    assert(t.entry(r,H)==t.entry(a,B));
+    cout<<"PASS eta x has no half on [33,36] for a fourth source of kappa"<<endl;
     second(216,35,{16,640,0,640,32,0,0,0,0});
     second(216,36,{0,0,0,0,0,48,0,0});
     t.column(cell(216,35,128),215,38,5);
