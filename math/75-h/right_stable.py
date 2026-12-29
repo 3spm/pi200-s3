@@ -64,6 +64,16 @@ def arrows():
     print("PASS the stable rows in (174,30) and (174,31)")
 
 
+def products():
+    p = st.Product.__new__(st.Product)
+    p.S = p.M = st.Resolution(st.res/'lin38.res')
+    p.A = st.Algebra(21)
+    for n,s,w,r,cols in [(195,31,1,1,[0,0,0,0]),(175,32,20,4,[1,2,4,8,0])]:
+        assert len(p.S.rows[w,r]) == 1
+        assert [p.multiply(n,s,1<<i,w,r) for i in range(len(p.S.rows[n,s]))] == cols
+    print("PASS eta on S(195,31) and g on S(175,32)")
+
+
 def signed():
     st.stems,st.grades = (166,198),(24,37)
     with TemporaryDirectory() as wd:
@@ -78,4 +88,5 @@ def signed():
 if __name__ == '__main__':
     pinch()
     arrows()
+    products()
     signed()

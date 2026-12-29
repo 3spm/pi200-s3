@@ -99,6 +99,7 @@ be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary 
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
+* **Degree-180 test for $S_{32}$.** A [correction by an involution](#h-right_pinch-adjustment-through-grade-29) makes the sphere source lift through 29 without changing its double. Its [obstruction scalar](#h-right_lambda) factors through stage 21. The [relative half test](#h-right_eta) excludes a half of $\theta_L$ in $Q(18;22,28;29)$, and $\theta_L\in2F^{22}A$ implies $i_{32}=1$. For any of the indicated lifts through 32, the [stabilized Hopf image](#h-gtheta) through 29 is $10366$. Its [hidden product](#h-gk) by $\bar\kappa$ detects $z$ on $[27,34]$. The class $10366$ is [nonzero on $[20,29]$](#h-garrival). An earlier source could still kill it.
 * **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 32 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
 * **Class $w$.** [The involutive source](#h-w) is compulsory if $S_{30}=0$. An obstruction to that source would force $S_{30}=1$. The [Moore products](#h-wlift) and [degree-199 test](#h-adj199) give further ways to detect this. No absolute double of the required kind is known.
 
@@ -335,6 +336,11 @@ PY
 
 - [Two finite right products for the grade-32 test](#h-right)
 - [A single scalar on the degree-180 source](#h-right_pinch)
+- [Right products and the temporary class in grade 29](#h-right_eta)
+- [The exact obstruction for the sphere product through 31](#h-right_lambda)
+- [A hidden product by $\kappa\bar\kappa$ at the terminal test](#h-gk)
+- [The hidden stable Hopf image in degree 180](#h-gtheta)
+- [Excluding a ninth incoming arrow to 10366](#h-garrival)
 
 ---
 
@@ -6263,23 +6269,25 @@ columns on the cone in a signed window of 828 primary generators.
 ## A single scalar on the degree-180 source
 
 Use the [finite right products](#h-right) and the [stable
-comparison of §60](math/60-stable29) on the relative image groups
-of [§66](math/66-hidden19#retaining-three-layers). For
-$A=\pi_{180}P_{28}$ lift any $x\in A$ through 29, possible by
-minimality. Write $y$ for the connecting lift starting at $U(179,30)$.
+comparison of §60](math/60-stable29/) on the relative image groups
+of [§66](math/66-hidden19/#retaining-three-layers). For
+$A=\pi_{180}P_{28}$ write $A'$ for the image from stage 29.
+For $x\in A$ first choose $x'\in A'$ differing from $x$ by an
+involution in $F^{26}A$, allowing zero. The adjustment below
+proves existence. Write $y$ for the connecting lift starting at
+$U(179,30)$ of a lift of $x'$ through 29.
 Define
 $$
  \lambda(x)=[5]y_{30},\qquad D=\ker(\lambda:A\to\mathbb F_2).
 $$
-This is well defined since changing the lift at 29 adds a first
-scalar differential. In particular $D$ contains the group $D_L$
+The formula is independent of both choices, as proved below. In particular $D$ contains the group $D_L$
 of the preceding note. In fact any raw final cycle $v$ at $U(179,30)$ satisfies
 $$
            [16]v=0,\qquad [5]v=[32]v.
 $$
 So $\lambda(x)$ can be read on the single bit 32.
 
-For $x\in D$ the shifted product $x\bar\kappa$ through 32 agrees
+For $x\in D$ the shifted product $x'\bar\kappa$ through 32 agrees
 **through 31** with an actual class in $G$. Its double through 32
 is therefore an actual double. In particular, with $\theta_L$
 represented by $U(180,28)[2]$,
@@ -6293,9 +6301,44 @@ Equivalently $S_{32}=1$ requires $\theta_L$ to generate a split
 order-two summand of $D$, which has index at most two in $A$.
 If $S_{32}=1$ and $\theta_L\in2A$, every half has $\lambda=1$
 and every involution of $A$ has $\lambda=0$. In that case the
-connecting lift of every half has initial symbol in
+connecting lift after adjustment of every half has initial symbol in
 $36+\langle2,8\rangle$. These conditions leave open the value
 of the rank.
+
+<a id="h-right_pinch-adjustment-through-grade-29"></a>
+
+### Adjustment through grade 29
+
+There is a splitting $A=A'\oplus E$ with $E\subset F^{26}A$
+elementary of rank three. Indeed the obstruction at $U(179,29)$
+is a raw final cycle. The $g$ columns are $1,2,4,8,32,0$ at
+$Y_{33}$, where the [raw cycle space](math/60-targets15/#the-possible-targets-from-23)
+is $\langle 2,8\rangle$. Thus the obstruction belongs to
+$\langle2,8,32\rangle$. By the [ordinary chart](math/70-grade21/ordinary.txt)
+the units $1,2$ at $U(180,27)$ have second columns $8,40$, and
+unit 1 at $U(180,26)$ has zero second column and third column 2
+modulo $8,40$. Take lifts in the relative interval through 28 of
+these three symbols. They double to zero there. Indeed out of
+each of these inputs all intervals into stem 180 through grade 28
+are direct or empty, with zero $Sq^1$ coefficient in the
+[signed check](math/75-h/right_eta.hpp). Use a null in the Moore extension
+test with zero auxiliary input, as in the
+[direct double argument](math/74-theory/cuts.md#two-kinds-of-temporary-doubles).
+For the lift from 26 the second obstruction on the bottom is
+zero, and every change at 27 has zero primary double. These
+three lifts give the asserted splitting by their independent
+obstructions. The same argument works on any relative interval
+starting at or before 26, and preserves twice the given class.
+
+Changing the adjusted element $x'$ changes the lift through 29
+by a class starting at 26. From degree-180 inputs in grades 26
+to 29 all intervals to $U(179,30)[32]$ are direct or empty, with
+zero scalar by the same check. Thus the bit 32 of its obstruction vanishes by the
+upward closure argument. This also covers changes of the last
+layer alone. By the raw bound below, $[5]$ equals this bit, so
+$\lambda$ is well defined and additive. In fact it factors through
+restriction to stage 25. In what follows use the adjusted half
+whenever a lift through 29 is taken.
 
 <a id="h-right_pinch-the-stable-test-in-stem-174"></a>
 
@@ -6311,7 +6354,7 @@ direct or empty. All entries are zero except possibly the fourth
 entries on 4 and 8. For input 4 these two entries coincide respectively with
 the second entries on 1 and 4 from $S(193,33)[1]$ to $S(192,35)$.
 Those values are zero and one by the
-[known second column](math/60-stable29#the-stable-source-one-stem-lower).
+[known second column](math/60-stable29/#the-stable-source-one-stem-lower).
 Thus a lift in the upward closure gives exactly 8.
 
 For input 1 the fourth column differs from the corresponding
@@ -6355,7 +6398,7 @@ $v_{29523}=1+v_{29522}=0$ over the binary field.
 
 The $g$ columns from the same input to $Y_{34}$ are
 $13,1,4,8,16,0$. Their span intersects the
-[raw cycle bound](math/52-high#targets-through-grade-36) in
+[raw cycle bound](math/52-high/#targets-through-grade-36) in
 $\langle1,4,8\rangle$. Indeed the raw cycles are generated by
 $1,4,72,64$ and a vector with bit 32 set. Thus bit 16 of
 $y_{30}$ must be zero. The pinch then has only coordinates 1
@@ -6363,7 +6406,7 @@ and 4, which must agree by the fourth differential above. This
 argument applies to every raw final cycle. In particular
 $\chi(y_{30})=0$ for $x\in D$.
 
-If $2x=\theta_L$ then $2x$ extends through 31, so the grade-31
+If $2x=\theta_L$ then $2x=2x'$ extends through 31, so the grade-31
 symbol of $2y$ lies in the second image from $U(180,29)$.
 Indeed compare twice the chosen lift through 29 with the restriction
 of that extension. Their difference is supported at 29. This
@@ -6386,7 +6429,7 @@ table. The corrections disappear on enlarging to start at 28.
 
 The comparison commutes with right composition on these image
 groups. At the accelerated stages it is natural on suspended
-sources, and the one-step rule of [§66](math/66-hidden19#retaining-three-layers)
+sources, and the one-step rule of [§66](math/66-hidden19/#retaining-three-layers)
 applies before and after the comparison. For a shift by four
 iterate the rule on finite skeleta as in [the preceding note](#h-right-filtration-shift-and-the-last-obstruction).
 Consequently $\chi(y\bar\kappa)$ is zero on the stable interval
@@ -6401,11 +6444,11 @@ connecting images vanish on enlarging the ordinary interval to
 $[32,36]$, so their stable pinches vanish on $[31,35]$.
 The remaining obstruction at $Y_{36}$ thus pinches to a stable
 incoming direction at $S(194,35)$ from grades at least 31.
-By [§60](math/60-stable29#the-stable-target-at-35) this cannot have
+By [§60](math/60-stable29/#the-stable-target-at-35) this cannot have
 bit 2. Since the pinch reads bits 8 and 16 at $Y_{36}$, which
 agree on the second kernel, the remaining obstruction misses bit 8.
 It can be removed by changes at 33 and 34. Now apply the
-[projection theorem](math/51-tail#consequences).
+[projection theorem](math/51-tail/#consequences).
 
 For clarity, the comparison here only needs image groups.
 A class on a relative interval starting at 34 which extends over
@@ -6419,18 +6462,20 @@ finite stages across those comparisons.
 
 Finally the difference at 32 belongs to the elementary terminal
 layer, so doubles agree there. The product through 32 is additive
-on $A$ using one extra layer through 29. If $x\in F^{20}D$ the
+on $A'$ using one extra layer through 29, and $2x'=2x$.
+If $x\in F^{20}D$ then $x'\in F^{20}A'$ as well, so the
 actual class obtained above starts at least at 24 and doubles to
-zero by [§73](math/73-doubles). This proves the two implications.
+zero by [§73](math/73-doubles/). This proves the two implications.
 
 <a id="h-right_pinch-verification"></a>
 
 ### Verification
 
-Run both commands from the repository root.
+Run the three commands from the repository root.
 
     python3 -B math/75-h/right.py
     python3 -B math/75-h/right_stable.py
+    python3 -B math/75-h/right_eta.py
 
 [Back to the proof index](#proof-index)
 
@@ -8149,5 +8194,811 @@ The last checker uses the [extended driver](math/75-h/estables.py) on stems
 172 through 205, grades 17 through 36 and widths
 $17,16,14,12,10,8,6,4,2$. No chart equations are inserted in the
 signed solve. The remaining equality $q_U=q_C$ is open.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-right_eta"></a>
+
+## Right products and the temporary class in grade 29
+
+Use the hypotheses and notation of [the two right products](#h-right)
+and [the stable pinch comparison](#h-right_pinch). Write $P[i,j]$
+for the ordinary three-sphere tower on the indicated inclusive
+interval and $L[i,j]$ for its stable sphere counterpart. Use $X,Z,W$
+for the ordinary layers in degrees $200,201,202$, $e$ for the
+right product with $\eta$, and $\chi=\sigma H$ for the stabilized
+Hopf comparison. Set $A=\pi_{180}P_{\le28}$, let $A'$ be the
+image from stage 29 and put $\theta_L=U(180,28)[2]$.
+
+There is an additional test for a half of $\theta_L$,
+$$
+        \boxed{\theta_L\in2F^{22}A\quad\Longrightarrow\quad i_{32}=1.}
+$$
+In particular this test needs no condition on the scalar
+$\lambda$ of the half. In the relative group one has
+$$
+         \boxed{\theta_L\notin 2Q(18;22,28;29;S^{180}).}
+$$
+In particular the relative symbol is nonzero even on $P[18,28]$.
+We also construct a relative lift $\theta$ of $\theta_L$ through
+32 for the [stable product test](#h-gtheta).
+
+<a id="h-right_eta-detecting-the-temporary-half"></a>
+
+### Detecting the temporary half
+
+For a degree-200 class $a$ on $P[29,31]$ with initial symbol
+$X_{29}[4]$, the product $ea$ on $P[25,31]$ cannot be represented
+by a terminal symbol missing bit 2.
+
+Indeed use the cone of $\eta$ with bottom $a$ enlarged to start at
+25, allowing every auxiliary input in degree 202 from grade 25.
+The [signed check](math/75-h/right_eta.hpp) gives the following complete
+projection. All non-listed columns are zero. The asterisk is unused.
+
+| Input | $Z_{28}[2]$ | $Z_{30}[16]$ | $Z_{31}[2]$ |
+|---|---|---|---|
+| $X_{29}[4]$ | 0 | 1 | 0 |
+| $W_{26}[1]$ | 0 | 1 | 1 |
+| $W_{26}[2]$ | 1 | * | 0 |
+
+Here we use $Sq^2$ from the bottom and scalars from the auxiliary
+inputs. As in [the prescribed-bottom calculation](math/73-doubles/#the-test-for-every-lift-from-28),
+project to the predecessors of the three outputs. After excluding the
+zero initial coordinates the contributing inputs form an antichain,
+as do the outputs, and all intervals across are direct or empty.
+If the product is terminal, its null through 30 gives an auxiliary
+lift through 30, with terminal obstruction equal to the prescribed
+representative by the cofiber and cutoff exact sequences. The first
+two tests force coefficient zero on the last input and one on the
+middle input, giving the claim.
+
+<a id="h-right_eta-a-half-from-22"></a>
+
+### A half from 22
+
+By [the adjustment](#h-right_pinch-adjustment-through-grade-29)
+any half from $F^{22}A$ can be replaced by one in $F^{22}A'$.
+Take $x\in F^{22}A'$ and choose its representative on $P[22,29]$
+by exactness. We first show that $ex$ can be represented starting
+at 27 on the interval from 22. On the bottom the following are
+the only contributing inputs to the three tests shown, with all
+bottom changes allowed from 22 onward.
+
+| Input | $U(179,25)[2]$ | $U(179,27)[2]$ | $U(179,28)[2]$ |
+|---|---|---|---|
+| $U(180,22)[4]$ | 1 | 0 | 0 |
+| $U(180,23)[4]$ | 0 | 1 | * |
+| $U(180,23)[8]$ | 0 | 0 | 1 |
+
+These direct tests force all three coordinates zero. Every
+degree-181 output through 26 in the cone of $\eta$ is now outside
+the upward closure of the allowed bottom inputs. Thus a top null
+through 26 exists for the prescribed bottom, by taking auxiliary
+coordinates zero in this closure. Retain it to represent $ex$
+from 27.
+
+Let $b=x\bar\kappa$ through 33, starting at 26. It can be changed
+from grade 32 on to lift through 35. Indeed its connecting class
+at 34 lies in $\langle1,4,8\rangle$ by the
+[raw cycle and product bound](#h-right_pinch-moving-the-stable-test-to-the-ordinary-tower).
+It can be cleared by changes at 32, and every raw obstruction at 35
+can be cleared from 33. Before these changes, the interchange in
+[the finite product proof](#h-right-lowering-the-sphere-cutoff-to-30)
+gives
+$$
+             eb=(ex)\bar\kappa\quad\text{on }P[25,31].
+$$
+Use $Q(20;22,26;27)$ before both shifts. In particular this
+calculation is unchanged by the corrections just made. The right
+side has a representative at grade 31 missing bit 2, since the
+$g$ columns out of $U(181,27)$ are $1,4,16$.
+
+The primary $g$ columns at $U(180,22)$ are $1,0,0,0$. To remove
+the initial grade of $b$ use the third differential of $Z_{23}[1]$
+into $X_{26}$, equal to 1. This does not change $eb$ on
+$P[25,31]$. In fact take a lift $z$ through 25 starting at that
+unit of $Z_{23}$. Its product $ez$ starts at 25 since its
+primary $h_1$ column is zero. The obstruction to extending $z$
+over the tail is the connecting representative being subtracted.
+Its $e$ product on $[26,31]$ is connecting from $[23,25]$, with
+source $ez$, by naturality. Choosing a lift off 23 and 24
+therefore makes the product connecting from grade 25, hence zero
+on $[25,31]$.
+
+Now the [removals from 24 onward](math/70-grade21/#the-same-coefficient-at-the-incoming-test-at-30)
+at grades 27 and 28 use only sources from 24 or later. Their
+products lift off the initial layer, so these removals likewise
+preserve $eb$ on $[25,31]$. At 29 the second and third images
+remove 8 and 16, leaving only the possible unit 4. Its occurrence
+would contradict the preceding terminal test. Thus $b$ through 31
+has a representative from 30 lifting through 35. This statement
+holds on $P[23,31]$ since all connecting changes used grades
+23 or later. The corrections at 32 do not affect the double
+through 32 since the last layer is elementary. The
+[change-of-lift calculation](math/52-middle/#removing-the-boundary-and-allowing-all-corrections)
+gives a terminal representative of the double with test zero
+for every such lift. The second kernel applies since this double
+extends through 34, so it is removed from 29 and 30.
+In particular $2b=0$ on $P[23,32]$.
+
+The shifted product through 32 is additive on $A'$ by
+[the one-layer rule](#h-right_pinch). If $2x=\theta_L$ absolutely,
+the product through 32 of $\theta_L$ is therefore zero. It has
+test $[5]=1$ by [the primary columns](#h-right), forcing $i_{32}=1$.
+
+<a id="h-right_eta-the-relative-obstruction"></a>
+
+### The relative obstruction
+
+Suppose instead that $x$ on $P[22,29]$ satisfies
+$2x=\theta_L$ on $P[18,28]$. The difference on $P[22,28]$
+comes from a connecting class of a degree-181 element $r$ on
+$P[18,21]$. Apply the shifted $g$ product to the equality with
+this connecting class, in
+$$
+ Q(19;22,28;29)\longrightarrow Q(23;26,32;33).
+$$
+The product of the connecting class is connecting from a lift
+$r'$ on $P[22,25]$ with initial symbol $g r_{18}$. Indeed at
+each step pull back $r$ along the suspended factor and lift off
+its initial layer. Extend over one more layer by the null of
+the pulled back obstruction. Taking the connecting lift is
+equivalent to lifting the old connecting class off its own
+first layer using that same null, by the
+[shifted obstruction rule](#h-right-filtration-shift-and-the-last-obstruction).
+The lift off the initial layer of $r$ does not affect this
+description by naturality of the connecting map. The choices
+disappear in the indicated image groups.
+
+The $g$ columns on $U(181,18)$ are $4,4,0$. The unit $Z_{22}[4]$
+is a [connecting symbol](math/60-incoming32/#remaining-possibilities-at-grades-21-through-23)
+from grades 19 and 20. Subtract such a connecting representative
+through 25 from $r'$ if required. This preserves its connecting
+class into the remaining tail and moves $r'$ to grade 23.
+The product of the original difference is therefore zero on
+$P[23,32]$. But $2b=0$ there, and $\theta_L\bar\kappa$ at
+$X_{32}[4]$ is nonzero there by
+[the incoming calculation](math/70-grade21/#the-incoming-test-at-32).
+This contradiction proves relative nondivisibility.
+
+<a id="h-right_eta-a-lift-with-zero-nu-product"></a>
+
+### A lift with zero nu product
+
+Take a lift $\theta$ on $P[28,32]$ of $\theta_L$. Such lifts
+exist by [the sphere calculation](#h-right-the-sphere-input-and-a-further-extension).
+In fact for every such lift
+$$
+                       \theta\nu=0\quad\text{on }P[28,31].
+$$
+The scalar tests into $U(179,31)[4]$ and $U(179,32)[32]$ have
+only two nonzero input columns, with all changes of lift allowed.
+
+| Input | $U(179,31)[4]$ | $U(179,32)[32]$ |
+|---|---|---|
+| $U(180,29)[4]$ | 1 | * |
+| $U(180,29)[32]$ | 0 | 1 |
+
+All intervals from allowed inputs are direct or empty. In
+particular neither of the two inputs has a predecessor among
+the allowed inputs at 28. The asterisk is unused. Both input
+coefficients must vanish.
+
+Use the cone of $\nu$ with this prescribed bottom, omitting the
+two excluded inputs. All intervals from the remaining bottom
+inputs to $U(183,t)$ for $t\le31$ are direct or empty, with zero
+$Sq^4$ coefficient, except possibly for the two units 2 and 8
+at 31. This is the coefficient against the primitive $\xi_1^4$.
+As in the [joint projection argument](math/73-doubles/#the-test-for-every-lift-from-28)
+we can set the contributing auxiliary inputs to zero and extend
+the top null through 30. The terminal obstruction lies in
+$\langle 2,8\rangle$. It vanishes on $[28,31]$ since the
+[ordinary chart](math/70-grade21/ordinary.txt) gives the third
+column 2 modulo 8 from $U(184,28)[2]$ and the second column 8
+from $U(184,29)[2]$. This also gives the zero shifted image in
+$Q(28;29,31;32)$.
+
+<a id="h-right_eta-the-stable-comparison"></a>
+
+### The stable comparison
+
+Let $p=\theta\bar\kappa$ on $P[32,36]$, using the shifted
+product and any of its indicated extensions via the four steps.
+Write $z=S(195,34)[3]$. Then for some $\alpha\in\mathbb F_2$
+$$
+        \boxed{\chi p=z+\alpha S(195,34)[1]
+                         \quad\text{on }L[26,34].}               \tag{1}
+$$
+In particular $\chi p$ is nonzero, since $z$ is
+[nonzero](#h-v) there and has zero second differential, whereas
+the other unit has nonzero second differential.
+
+To see this, retain the relative interval $P[28,35]$ throughout
+the following comparison. Write $a_4$ for the lift of $X_{29}[4]$
+through 35, $v=X_{35}[21]$, and $u$ for the relative lift of
+$X_{34}[6]$ through 37 used in [the early boundary calculation](#h-early_boundary).
+The connecting map $\partial$ to degrees $Y_{36},Y_{37}$ together
+satisfies
+$$
+                 \partial(2a_4)=\partial v=Y_{37}[128]
+$$
+by [the two-layer calculation](math/74-theory/cuts.md#two-kinds-of-temporary-doubles).
+This is the same map on the relative interval by naturality.
+The obstruction $\partial p$ lies at 37 and misses bit 128. Indeed
+the [shifted obstruction calculation](#h-right-filtration-shift-and-the-last-obstruction)
+applied to $\theta$ gives the $g$ product of its obstruction at
+$U(179,33)$. The columns are $1,2,4,16,32$. The first scalar
+differential vanishes, so changing just the last layer at 36 has
+no effect.
+
+Now $d=p-2a_4-v$ extends through 36. Its projection through
+32 is supported at 32 with test $[5]=0$. For $p$ the symbol
+is 4. For $2a_4$ the [double calculation](math/52-middle/#removing-the-boundary-and-allowing-all-corrections)
+gives test one already on $[28,32]$, since the connecting class
+used there is from $Z_{28}[8]$ and the remaining changes need
+only grades from 29 on. Remove the symbol of $d$ by the
+[second and third images](math/52-middle/#passing-to-the-grade-model)
+from 29 and 30 spanning $13,8,64,256$. These and all subsequent
+connecting changes extend over the tail, preserving $\partial d$.
+
+At 33 the second kernel is spanned by $2,8,32,64,128$. The
+extension through 36 excludes $2,128$ by their independent third
+images modulo the second images. The units $32,64$ are second
+images, and the remaining bit 8 is removed by the
+[fourth image from 29](math/74-theory/a29.md#retaining-the-correction).
+At 34 the second kernel is $\langle1,12,6\rangle$ with $1,12$
+second images. Removing these and subtracting a multiple of $u$
+gives the relative equality
+$$
+                    p=2a_4+v+cu+t,
+$$
+where $t$ is terminal at 35. Its second differential misses
+bit 128. Modulo the second images $2,8,64$ from 33 the remaining
+units $1,4,16,32$ have columns $20,4,144,0$ at 37, respectively.
+Thus $t$ is represented by a combination of $1,4,32$.
+
+All terms extend over 36 and are supported from 28, so the
+equality passes to $Q(27;28,35;36)$ and the comparison applies.
+The [finite sign calculation](#h-v-stable-image-and-the-relative-comparison)
+kills $2a_4$. The [stable vanishing for the lift from 34](#h-early_boundary-a-criterion-using-only-the-incoming-rank-at-32)
+kills $u$ on $L[26,34]$. The [terminal columns](#h-early_boundary-the-relevant-quotient)
+on $1,4,32$ are $1,0,0$ respectively, and $\chi v=z$.
+This proves (1).
+
+Run **python3 -B math/75-h/right_eta.py** in addition to the checks
+in the linked notes. The [signed projections](math/75-h/right_eta.hpp)
+use two windows in the ordinary chart, one around each product.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-right_lambda"></a>
+
+## The exact obstruction for the sphere product through 31
+
+Use the [adjustment and scalar](#h-right_pinch) and the symbols of
+[the relative calculation](#h-right_eta). Write $I_{31}$ for the
+image of $G$ through 31. For $x\in A'$ take the shifted product
+$b=x\bar\kappa$ through 33, using a lift through 29. Then
+$$
+        \boxed{b\equiv \lambda(x)a_4\pmod {I_{31}}
+                         \quad\text{through grade 31}.}
+$$
+Here $a_4$ is the temporary class starting at $X_{29}[4]$, which
+does not lie in $I_{31}$ through that cutoff. Consequently the
+scalar on $A$ factors through restriction to **stage 21**.
+
+The product can be changed from grade 32 on to extend over 35 by
+[the raw obstruction calculation](#h-right_pinch-moving-the-stable-test-to-the-ordinary-tower).
+The [decomposition at 35](math/74-theory/cuts.md#two-kinds-of-temporary-doubles)
+shows that its restriction to 31 lies in $I_{31}+\langle a_4\rangle$.
+The second summand is independent since an actual lift through 31
+of $a_4$ would leave the obstruction with bit 8 set at $Y_{36}$
+on a class starting at 32, impossible by that decomposition.
+The case $\lambda(x)=0$ was proved in the scalar calculation.
+We show that the other value prevents any agreement with the
+actual image through 31.
+
+<a id="h-right_lambda-one-extra-relative-layer-for-interchange"></a>
+
+### One extra relative layer for interchange
+
+The [interchange of shifted products](#h-right-lowering-the-sphere-cutoff-to-30)
+between a suspended $\eta$ and the four factors of $\bar\kappa$
+also works with $c=a-1$ on the stable sphere tower. At one
+interchange start in $Q(a-1;a,b;d)$ with $d=b+1$. Compare after
+the two products in the image on $L[a+1,d+1]$. This relative
+stage is the homotopy fibre of the pair of maps from $L[a,d]$
+to the layer at $a$ and the classifying GEM of the next layer at
+$d+1$. Indeed one first takes the fibre of the second map to
+extend at the top and then the fibre over the initial layer.
+
+For a representative through $[a,d]$ the data for its shifted
+product by the first factor consist of the pullback and two nulls,
+for these two maps. Through $[a+1,d+1]$ the second product is
+ordinary pullback of those data. In the argument of the linked
+note, take the external-product square of nulls separately for
+each coordinate of **both** GEMs. The squares have the same
+underlying commuting pullbacks, since the two suspended factors
+act on distinct smash coordinates. They give a homotopy of the
+two lifts to the homotopy fibre. In either order one may use the
+specified nulls since a change pulls back trivially after the
+second factor. Thus both orders give the same image on this
+interval. Iterating compares the two products with the required
+lower cutoff.
+
+<a id="h-right_lambda-the-stable-test"></a>
+
+### The stable test
+
+Take $y$ as in the scalar calculation, the connecting lift of $x$
+starting at 30. Its stable pinch $t=\chi y$ has initial symbol
+$S(174,29)[5]$ if $\lambda(x)=1$. We have
+$$
+        (t\eta)\bar\kappa\ne0
+         \quad\text{in }Q(33;34,36;37),
+         \qquad t\in Q(28;29,31;32).                         \tag{1}
+$$
+To see this, keep the prescribed bottom in the cone of $\eta$
+and choose the auxiliary input zero. The [joint signed check](math/75-h/right_stable.hpp)
+gives zero first columns to $S(175,30)$. The second columns on
+units 1 and 4 at $S(174,29)$ both give 4 in $S(175,31)$.
+There is no contribution there from grade 30. The test on bit 1
+at $S(175,32)$ gives respectively zero and one, with no contributions
+from bottom changes in grades 30 and 31. All the tested intervals
+are direct or empty, so one can construct the top null through 31
+with this terminal test by the
+[prescribed-bottom argument](math/73-doubles/#the-test-for-every-lift-from-28).
+
+Here are details of the identification of coefficients. The
+second column on unit 4 can reach only 1 and 4. Its entries there
+are equal, in the same signed system, to the second scalar entries
+from $S(196,33)[1]$ on the corresponding units at $S(195,35)$.
+These are zero and one by [the stable calculation](math/41-incoming37/stable.md#the-third-page-image).
+The third test on unit 4 equals the scalar from $S(196,33)[1]$
+to bit 1 at $S(195,36)$. The latter equals one since the third
+differential on $S(196,33)[5]$ has bit 1 set. Indeed the test
+from its unit 4 and all corrections at 34 is zero with direct or
+empty intervals. Thus the cited differential fixes this value
+without identifying any gauge coordinates between systems.
+
+Consequently $t\eta$ on $[29,32]$ has a representative starting
+at 32 with bit 1 set. It lifts through 33 by the one-step rule.
+The $g$ columns from $S(175,32)$ are $1,2,4,8,0$. The resulting
+terminal symbol at $S(195,36)$ has bit 1 set and bit 16 zero.
+This is nonzero modulo the incoming second and third images
+$\langle 4,17\rangle$, proving (1).
+
+<a id="h-right_lambda-returning-to-the-ordinary-product"></a>
+
+### Returning to the ordinary product
+
+Suppose $b$ agrees with an actual class through 31. The
+connecting class $y\bar\kappa$ of its lift through 33 then
+vanishes on $P[32,36]$, by subtracting the restriction of the
+actual class. This uses the shifted connecting construction of
+[the sphere product](#h-right-filtration-shift-and-the-last-obstruction).
+Apply the comparison to the image group from $[34,37]$ through
+$[32,36]$. It follows that $t\bar\kappa$ vanishes on $L[31,35]$.
+
+As a class on $L[33,35]$ it is therefore connecting from a
+degree-195 element of $L[31,32]$. Applying shifted $\eta$ gives
+a connecting representative from $L[32,33]$ by the
+[same null construction](#h-right_eta-the-relative-obstruction).
+Its source at grade 32 is zero since all $h_1$ columns on
+$S(195,31)$ vanish. Thus the connecting representative is zero
+on $L[33,36]$. But interchange gives
+$(t\bar\kappa)\eta=(t\eta)\bar\kappa$ in that very image
+group, contradicting (1).
+
+Finally for $x\in F^{22}A'$ the
+[ordinary eta test](#h-right_eta-a-half-from-22) removes the
+temporary symbol at 29. The resulting representative from 30
+through 35 agrees through 31 with an actual class, by the same
+decomposition. Hence $\lambda(x)=0$. The adjustment from $A$
+to $A'$ preserves filtration 22, giving the asserted factorization.
+
+Use the commands of [the scalar calculation](#h-right_pinch-verification)
+for the additional signed and primary column checks.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-gk"></a>
+
+## A hidden product by $\kappa\bar\kappa$ at the terminal test
+
+Use the stable sphere and chart hypotheses of [the terminal test](#h-v).
+Every decimal number denoting a class below is a **staircase label**,
+except for bracketed masks in the Lin resolution. The intervals
+$L[a,b]$ include both endpoints. Write $z$ for the terminal class
+$S(195,34)[3]$ and $K=\kappa\bar\kappa$ for the stable class
+detected by $d_0g$.
+
+The following two products equal $z$ on $L[27,34]$.
+
+| Initial symbol | Lift needed | Right factor |
+|---|---|---|
+| $10366$ in $S(175,29)$ | through 32 | $\bar\kappa$ |
+| $7777$ in $S(161,25)$ | through 28 | $K$ |
+
+Both conclusions hold for **every** lift through the indicated
+cutoff. Each of these symbols has a connecting or permanent lift
+through all later grades by the staircase. In particular the image of
+$K$ times a lift of $7777$ at the absolute cutoff 34 is the absolute
+image of $z$. The products are hidden because $g\cdot10366=14821$
+is the second image of $14600$.
+
+Neither $10366$ nor $7777$ can be hit through lengths eight and ten,
+respectively. There are also restrictions on divisibility at the
+corresponding finite stages, given below. These statements leave
+open the absolute nonvanishing of $z$.
+
+<a id="h-gk-the-finite-products"></a>
+
+### The finite products
+
+Use $Q(c;a,b;d)$ for the image from $[a,d]$ in $[c,b]$, with
+$c<a\le b<d$, as in [§66](math/66-hidden19/#retaining-three-layers).
+A stable factor written as $j$ maps trivial on mod-two cohomology
+acts on $Q$ by adding $j$ to all four indices. Use the
+[four-step construction](#h-right-filtration-shift-and-the-last-obstruction)
+for $\kappa$ and $\bar\kappa$. This shifted operation commutes with
+ordinary **unshifted** composition by a stable sphere class. In
+fact at each step the choices of lifts of the composite off the
+first grade and through one more grade are still valid choices
+after precomposition by the sphere class smashed with the relevant
+source. This follows by naturality of that precomposition for all the
+maps between the intermediate spectra. Signs will not matter in the
+terminal group of order two.
+
+Take $y$ with initial symbol $9688$ in $S(174,26)$ and lift it
+through 31. Its level is $9994$. Its product with $\bar\kappa$ has
+symbol $14035+14036$ in $S(194,30)$ and lifts through 35. The
+[$\eta$ test](#h-period) gives
+$$
+                    \eta(\bar\kappa y)=z\quad\text{on }[27,34].
+$$
+Here is the basis check. In the Lin resolution the $g$ columns from
+$S(174,26)$ are $2,4,4,8,32,0$. The product does not lie in the
+second image in $S(194,30)$, which in the chart is spanned by
+$14033,14034$. In the Lin basis the second image is spanned by
+$8,256$. By the [normalization](#h-moore-normalizing-the-obstruction-in-degree-194)
+the coefficient on 2 must vanish and the coefficients on 4 and 32
+must agree for a lift in this $g$ image. Indeed the third image 96
+removes the bit 32 by toggling bit 64, and the direct test on
+$S(193,34)[8]$ then imposes that equality. Therefore the coefficient
+on 4 is one. No identification of individual staircase vectors with
+Lin masks is required.
+
+<a id="h-gk-computing-eta-y"></a>
+
+### Computing $\eta y$
+
+Composition with $\eta$ on $[26,31]$ lifts off grade 26 and through
+32. The grade-27 product is zero, by $h_1\cdot9688=0$. Thus take a
+representative from grade 28 through 32. We retain its unshifted
+image on $[25,30]$. At every following step, incoming symbols
+from grades at least 25 can be removed by connecting representatives
+through 32 without changing that image.
+
+* At $S(175,28)$ the second images are $10177,10178$, and the third
+  image from $9840$ is $10178+10179$. The last two directions
+  $10181,10180$ have nonzero second and third differentials,
+  respectively. The third target $10569$ has no second incoming
+  because all second columns from $S(175,29)$ vanish.
+* At $S(175,29)$ remove the second images $10364,10365$. The third
+  differential on $10368$ is $10743$, independent of the only
+  second image $10742$. Thus the lift through 32 leaves only
+  $10366,10367$.
+* The $\nu$ column on $10366$ vanishes and on $10367$ it is $11085$.
+  This last symbol is nonzero on $[25,30]$. Indeed, in stem 179
+  the only second image from grade 28 is $11084$. The grade-27
+  source $10724$ has nonzero second differential, and the other
+  three have zero third differential. At 26 there is a permanent
+  cycle and a class with nonzero second differential. At 25 the
+  only class is permanent. These exhaust the possible incoming
+  images. But $\nu(\eta y)=0$ on this interval since $\eta\nu=0$.
+  Composing the grade-29 representative with $\nu$ and lifting off
+  its initial layer reads precisely this primary column at 30.
+  Hence $10367$ cannot occur.
+* The only grade-30 symbol $10568$ has nonzero second differential
+  to $10742$. Thus any difference starting at 30 and lifting through
+  32 has zero image through 30.
+
+For any representative $B$ of $10366$ through 32 we now have
+$\eta y=\epsilon B$ on $[25,30]$, with $\epsilon\in\mathbb F_2$.
+Apply the shifted $\bar\kappa$ operation
+$$
+                 Q(25;26,30;31)\longrightarrow Q(29;30,34;35).
+$$
+The commutation noted above and enlargement to $[27,34]$ give
+$z=\epsilon\bar\kappa B$. Since $z$ is nonzero even on $[26,34]$,
+$\epsilon=1$. Finally $d_0\cdot7777=10366$. The shifted $\kappa$
+product of any lift of $7777$ through 28 supplies exactly such a
+$B$, proving the second formula too.
+
+<a id="h-gk-short-arrivals"></a>
+
+### Short arrivals
+
+We use the connecting version of the same filtration shift.
+For a partial lift on $[p,s-1]$ and its connecting class on
+$[s,d]$, a product of filtration $j$ gives a partial lift on
+$[p+j,s-1+j]$ whose connecting class agrees with the shifted
+product on $[s-1+j,d-1+j]$. For one step, pull the partial lift
+back along the cohomologically trivial factor, lift off $p$ and
+extend through $s$. Naturality gives the pulled back connecting
+class with the chosen null at $s$. Any ambiguity in lifting off
+$s$ disappears on adjoining $s$. Iterate this construction, or use
+the shifted operation on $Q(s-1;s,d-1;d)$.
+
+If $10366$ were incoming from grade 21 or later, choose a corresponding
+connecting $B$ through 32. The initial $g$ column on any second cycle
+in $S(176,21)$ is zero, since $9186,9187$ have independent second
+images and $9184,9185$ have zero $g$ column. Thus the shifted partial
+lift through 32 can start at 26, even if its original start was 21.
+Its connecting class agrees with $\bar\kappa B$ after adjoining 32
+and restricting through 34. That would make $z$ zero on $[26,34]$.
+
+If $7777$ were incoming from grade 15 or later, choose a corresponding
+connecting lift through 28. At $S(162,15)$ only second and third
+images can lift through 24, as the remaining direction $6679$
+has nonzero second differential. Remove those images by connecting
+representatives, which have no further obstruction. On all three
+directions in $S(162,16)$ the $d_0$ product vanishes. The shifted
+partial lift through 28 can therefore start at 21, yet its
+obstruction at 29 is $10366$. This contradicts the first test.
+
+<a id="h-gk-annihilators-at-finite-cutoffs"></a>
+
+### Annihilators at finite cutoffs
+
+For a fixed lift $\xi$ of $7777$ through 28, the following classes
+are nonzero, even modulo the sum of the indicated ordinary product
+images. For each factor the source stem is reduced by its degree
+and the four $Q$ indices are unchanged.
+
+| Class in stem 161 | Factors excluded in sum |
+|---|---|
+| $\xi\in Q(18;19,26;27)$ | $\eta^2,\sigma$ |
+| $\xi\in Q(19;20,27;28)$ | $2,\eta^2,\nu,\sigma$ |
+
+To see this, use a universal stable Adams resolution $F^i S$ of
+the sphere. The eight-step representative of $K$ lifts to a map
+$k:S^{34}\to F^8 S$. The shifted operation is given by pulling
+back along the eight resolution maps, then along $k$ without a
+shift. For example, factor the chosen eight-step composite through
+this tower inductively. Each square lifts because the next map
+kills cohomology and the obstruction is a map into a generalized
+Eilenberg–Mac Lane spectrum. Naturality of the one-step operation
+along these squares gives the asserted formula on $Q$.
+
+The map $k$ kills $\eta^2,\sigma$ already in $F^8 S$, and its
+projection to $F^7 S$ also kills $2,\nu$.
+Here are details of the tail checks.
+
+* Absolutely $\eta^2\kappa=2\kappa=0$ by the
+  [low-stem calculation](#h-right).
+  Also $\sigma\kappa=0$, since $h_3d_0=0$ and there is no higher
+  group in stem 21. For the $\eta^2,\sigma$ products the absolute
+  maps on stems 36 and 41 are injective from the tail starting at
+  eight. Indeed in stems 37 and 42 through seven every class is
+  permanent or already incoming. Likewise in stem 35 through six,
+  which proves the required injection for doubling from the tail
+  starting at seven in stem 34.
+* The $\nu$ composite lifts off grade eight by triviality of
+  $\nu$ in cohomology. In stem 37 at grades nine and higher, all
+  entries die even in the tail starting at seven. Labels
+  $227,234$ are second images from $215,226$, labels $246,253$
+  have nonzero second differentials, and $262$ is the fourth image
+  from $233$.
+
+Apply eight shifts to the first row of the table or seven to the
+second. On the latter use $k$ projected to step seven. For both rows use the same
+representative starting at 25 through 28. Its seven-step pullback
+starts at 32 through 35. At the eighth step one can use the
+unshifted pullback of this representative before lifting off its
+initial layer and extending one grade. Forgetting this last shift
+recovers the original pullback through 34. Thus the two operations
+give the same class on $[26,34]$, namely the image there of the
+product computed on $[27,34]$. It equals $z$ and is nonzero.
+Precomposing by any of the listed factors
+commutes with the shifted resolution maps, then vanishes on the
+final unshifted map by the tail checks. This proves the exclusions.
+
+Run **python3 -B math/75-h/gk.py** for the
+[chart and product checks](math/75-h/gk.py).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-gtheta"></a>
+
+## The hidden stable Hopf image in degree 180
+
+Use the lift $\theta$ of $U(180,28)[2]$ through 32 from
+[the finite sphere calculation](#h-right_eta). Let
+$\chi=\sigma H$ and let $\alpha$ be the coefficient in
+[its stable comparison](#h-right_eta-the-stable-comparison),
+so that on the stable interval $[26,34]$
+$$
+                 \chi(\theta\bar\kappa)=z+\alpha S(195,34)[1].
+$$
+Use [the two product formulas](#h-gk), with the same staircase
+labels, and take any lift $\xi$ of $7777$ through 28. For every
+such $\theta$ the [$\nu$ product vanishes](#h-right_eta-a-lift-with-zero-nu-product), and
+we have on $[25,30]$
+$$
+          \boxed{\chi\theta=\kappa\xi+\alpha S(175,30)[1].}
+$$
+In particular the restriction through 29 is the class of $10366$,
+and is nonzero even after [adjoining grades down to 20](#h-garrival). It can also
+be written as $\eta y$, for any lift $y$ of $9688$ through 31.
+The formula computes only the indicated relative image.
+
+<a id="h-gtheta-recovering-grade-29"></a>
+
+### Recovering grade 29
+
+From $\theta\in Q(27;28,31;32)$ the comparison gives
+$\chi\theta\in Q(26;27,30;31)$, using
+[the image convention](math/66-hidden19/#retaining-three-layers).
+Its initial symbol is zero by the [primary pinch check](math/75-h/gtheta.py).
+Take a representative on $[28,31]$. As in
+[the computation of $\eta y$](#h-gk), remove the grade-28 symbols
+by connecting representatives from grades at least 25, then remove
+the two second images at grade 29. The test from grade 28 needs
+a lift only through 31. The remaining symbol at 29 is a combination
+of $10366,10367,10368$.
+
+The unshifted $\nu$ product of $\chi\theta$ is zero on $[25,30]$.
+Indeed on the three-sphere the product vanishes on $[28,31]$,
+and its lift off the first layer through 32 gives the zero image
+in $Q(28;29,31;32)$. The shifted right product commutes with the
+comparison, so the result on $[27,30]$ and hence on $[25,30]$ is
+zero. The connecting changes just made vanish on the latter
+interval. As $10368$ has zero $h_2$ product, the same
+$\nu$ test as in [the two product formulas](#h-gk) excludes
+$10367$.
+
+We have not yet used a lift through 32 of the stable class, so the
+third differential on $10368$ does not by itself exclude that
+coefficient. Instead apply $\bar\kappa$ to
+$Q(25;27,30;31)$, obtaining a class on $[29,34]$.
+Naturality of the shifted product and enlargement to $[26,34]$
+give exactly $z+\alpha S(195,34)[1]$. The product of the
+grade-29 symbol is the corresponding combination of $14821$ and
+$14825$ at grade 33. Its image on $[26,33]$ vanishes. It must
+therefore be an incoming symbol from grade 26 or later and hence
+lift over every further layer. But $14821$ is a second image and
+$14825$ has nonzero third differential to $15234$ by
+[the stable test](#h-period-identifying-the-third-scalar).
+Thus the coefficient on $10368$ is zero.
+
+<a id="h-gtheta-recovering-grade-30"></a>
+
+### Recovering grade 30
+
+The result so far is $\chi\theta=b\kappa\xi+cS(175,30)[1]$
+on $[25,30]$, since there is only one unit at 30. Apply the
+same shifted product once more to this expression. Its value
+on $[26,34]$ is $bz+cS(195,34)[1]$. Indeed the first term uses
+[the hidden product](#h-gk), and on a terminal input the product
+is the primary column, equal to 1 in the Lin basis. These two
+directions are independent there. The unit 1 has nonzero second
+differential and $z$ has zero second differential but is
+[nonzero on that interval](#h-v). Comparison gives $b=1$ and
+$c=\alpha$, as claimed.
+
+Run **python3 -B math/75-h/gtheta.py** in addition to the checks
+in the linked notes.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-garrival"></a>
+
+## Excluding a ninth incoming arrow to 10366
+
+In the notation and under the hypotheses of
+[the hidden product](#h-gk), the class of $10366$ in $S(175,29)$
+is nonzero on $L[20,29]$. Thus
+[the stable Hopf image of the degree-180 class](#h-gtheta)
+is nonzero even on this enlarged interval. This concerns a different
+ninth differential from [the one into $z$](#h-ninth_four).
+
+Suppose there is a source $t$ of degree 176 on $[20,28]$ whose
+connecting symbol is $10366$. It suffices to allow that exact
+symbol, since a change by a shorter image can be made by adding
+the corresponding source on the shorter interval.
+
+<a id="h-garrival-transferring-a-third-differential"></a>
+
+### Transferring a third differential
+
+Use one signed window for all the entries in this paragraph.
+Let $q$ be the direct scalar from $S(185,25)[2]$ to
+$S(184,28)[16]$. The second kernel at $S(185,25)$ is spanned by
+1 and 2, and the third columns on these two units are zero and
+$q\cdot16$ modulo the second image. Indeed the only extra bit is
+32, the second image from $S(185,26)[2]$. The intervals from these
+two units to the third outputs are direct or empty. The chart has the nonzero third differential
+$11410\mapsto11785$, so $q=1$. No identification of the chart
+basis with the Lin basis is used.
+
+Now the second columns at $S(176,20)$ are $0,0,0,3,2$. Test the
+projection of a lift to the single bit $S(175,25)[2]$.
+From grade 20 its entries are
+$$
+                           0,\ 0,\ q,\ q,\ q,
+$$
+and from **every** later grade through 24 they vanish. All source
+cells reaching this test form an antichain and the intervals are
+direct. Thus the [joint projection](math/42-two-obstructions/#why-the-tests-apply-to-a-lift)
+applies. In particular the last two input bits vanish by the
+second test, and then bit 4 vanishes by this fifth test.
+
+The $\eta$ columns at $S(176,20)$ are $0,0,4,0,0$. Thus our initial
+symbol belongs to the second kernel and is killed by $h_1$.
+In the staircase these two conditions give the span of
+$9057,9058$. Indeed $9060,9061$ have independent second images,
+and only $9059$ of the other three has nonzero $h_1$ product.
+Remove $9057$ by a connecting lift from $8881$ with no further
+obstruction.
+
+<a id="h-garrival-the-product-source"></a>
+
+### The product source
+
+The remaining possible initial symbol is $9058=h_2\cdot8482$.
+Take $x$ in stem 173 starting with $8482$ at grade 19 through 22,
+possible since its level is 9995. If the initial symbol is zero
+take $x=0$. A shifted product $\nu x$ on $[20,23]$ has exactly
+the required initial symbol. Thus $t-\nu x$ through 23 comes
+from $[21,23]$. Its leading symbol is a second cycle.
+Every such cycle in $S(176,21)$ has zero $g$ product, by the
+[short arrival calculation](#h-gk-short-arrivals).
+
+Apply the shifted $\bar\kappa$ operation
+$$
+              Q(18;19,21;22)\longrightarrow Q(22;23,25;26).
+$$
+Under enlargement and restriction to these cutoffs, the difference
+just described has zero product through 25. On the same source
+interval the shifted $\nu x$ agrees with ordinary composition
+by $\nu$ on $x$. The shifted $\bar\kappa$ operation commutes with
+that ordinary composition. Hence the shifted product of $t$ on
+$[22,25]$ equals $\nu(\bar\kappa x)$.
+
+The $g$ columns from $S(173,19)$ are $1,0,0,0,0$.
+Every lift starting on the unit 1 of $S(193,23)$ has zero
+$\nu$ product through 25. To see this, extend over the cone of
+$\nu$ with zero auxiliary input. At that unit all the scalar
+columns to stem 192 and the $Sq^4$ columns to stem 196 through 25
+are zero on direct or empty intervals. This constructs one such
+lift by the [upward closure argument](#h-period-simultaneous-cone-lifts).
+Any difference starts at 24, where every primary $\nu$ column
+vanishes. The same argument covers zero initial symbol.
+
+Consequently $\bar\kappa t$ through 32, viewed on $[22,32]$,
+has zero restriction through 25. Lift it off those grades to
+$[26,32]$. Its connecting class through 34 agrees after adjoining
+32 with the shifted $\bar\kappa$ product of a connecting lift
+of $10366$, by [the connecting product rule](#h-gk-short-arrivals).
+The latter product equals $z$ upon adjoining down to 27. Now
+adjoin down to 26. The connecting class becomes zero whereas
+$z$ is [nonzero there](#h-v), a contradiction.
+
+Run **python3 -B math/75-h/garrival.py** for the
+[chart and product tests](math/75-h/garrival.py) and the
+[two signed windows](math/75-h/garrival.hpp).
 
 [Back to the proof index](#proof-index)

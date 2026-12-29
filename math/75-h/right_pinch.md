@@ -3,21 +3,23 @@
 Use the [finite right products](right.md) and the [stable
 comparison of §60](../60-stable29/) on the relative image groups
 of [§66](../66-hidden19/#retaining-three-layers). For
-$A=\pi_{180}P_{28}$ lift any $x\in A$ through 29, possible by
-minimality. Write $y$ for the connecting lift starting at $U(179,30)$.
+$A=\pi_{180}P_{28}$ write $A'$ for the image from stage 29.
+For $x\in A$ first choose $x'\in A'$ differing from $x$ by an
+involution in $F^{26}A$, allowing zero. The adjustment below
+proves existence. Write $y$ for the connecting lift starting at
+$U(179,30)$ of a lift of $x'$ through 29.
 Define
 $$
  \lambda(x)=[5]y_{30},\qquad D=\ker(\lambda:A\to\mathbb F_2).
 $$
-This is well defined since changing the lift at 29 adds a first
-scalar differential. In particular $D$ contains the group $D_L$
+The formula is independent of both choices, as proved below. In particular $D$ contains the group $D_L$
 of the preceding note. In fact any raw final cycle $v$ at $U(179,30)$ satisfies
 $$
            [16]v=0,\qquad [5]v=[32]v.
 $$
 So $\lambda(x)$ can be read on the single bit 32.
 
-For $x\in D$ the shifted product $x\bar\kappa$ through 32 agrees
+For $x\in D$ the shifted product $x'\bar\kappa$ through 32 agrees
 **through 31** with an actual class in $G$. Its double through 32
 is therefore an actual double. In particular, with $\theta_L$
 represented by $U(180,28)[2]$,
@@ -31,9 +33,42 @@ Equivalently $S_{32}=1$ requires $\theta_L$ to generate a split
 order-two summand of $D$, which has index at most two in $A$.
 If $S_{32}=1$ and $\theta_L\in2A$, every half has $\lambda=1$
 and every involution of $A$ has $\lambda=0$. In that case the
-connecting lift of every half has initial symbol in
+connecting lift after adjustment of every half has initial symbol in
 $36+\langle2,8\rangle$. These conditions leave open the value
 of the rank.
+
+## Adjustment through grade 29
+
+There is a splitting $A=A'\oplus E$ with $E\subset F^{26}A$
+elementary of rank three. Indeed the obstruction at $U(179,29)$
+is a raw final cycle. The $g$ columns are $1,2,4,8,32,0$ at
+$Y_{33}$, where the [raw cycle space](../60-targets15/#the-possible-targets-from-23)
+is $\langle 2,8\rangle$. Thus the obstruction belongs to
+$\langle2,8,32\rangle$. By the [ordinary chart](../70-grade21/ordinary.txt)
+the units $1,2$ at $U(180,27)$ have second columns $8,40$, and
+unit 1 at $U(180,26)$ has zero second column and third column 2
+modulo $8,40$. Take lifts in the relative interval through 28 of
+these three symbols. They double to zero there. Indeed out of
+each of these inputs all intervals into stem 180 through grade 28
+are direct or empty, with zero $Sq^1$ coefficient in the
+[signed check](right_eta.hpp). Use a null in the Moore extension
+test with zero auxiliary input, as in the
+[direct double argument](../74-theory/cuts.md#two-kinds-of-temporary-doubles).
+For the lift from 26 the second obstruction on the bottom is
+zero, and every change at 27 has zero primary double. These
+three lifts give the asserted splitting by their independent
+obstructions. The same argument works on any relative interval
+starting at or before 26, and preserves twice the given class.
+
+Changing the adjusted element $x'$ changes the lift through 29
+by a class starting at 26. From degree-180 inputs in grades 26
+to 29 all intervals to $U(179,30)[32]$ are direct or empty, with
+zero scalar by the same check. Thus the bit 32 of its obstruction vanishes by the
+upward closure argument. This also covers changes of the last
+layer alone. By the raw bound below, $[5]$ equals this bit, so
+$\lambda$ is well defined and additive. In fact it factors through
+restriction to stage 25. In what follows use the adjusted half
+whenever a lift through 29 is taken.
 
 ## The stable test in stem 174
 
@@ -97,7 +132,7 @@ and 4, which must agree by the fourth differential above. This
 argument applies to every raw final cycle. In particular
 $\chi(y_{30})=0$ for $x\in D$.
 
-If $2x=\theta_L$ then $2x$ extends through 31, so the grade-31
+If $2x=\theta_L$ then $2x=2x'$ extends through 31, so the grade-31
 symbol of $2y$ lies in the second image from $U(180,29)$.
 Indeed compare twice the chosen lift through 29 with the restriction
 of that extension. Their difference is supported at 29. This
@@ -153,13 +188,15 @@ finite stages across those comparisons.
 
 Finally the difference at 32 belongs to the elementary terminal
 layer, so doubles agree there. The product through 32 is additive
-on $A$ using one extra layer through 29. If $x\in F^{20}D$ the
+on $A'$ using one extra layer through 29, and $2x'=2x$.
+If $x\in F^{20}D$ then $x'\in F^{20}A'$ as well, so the
 actual class obtained above starts at least at 24 and doubles to
 zero by [§73](../73-doubles/). This proves the two implications.
 
 ## Verification
 
-Run both commands from the repository root.
+Run the three commands from the repository root.
 
     python3 -B math/75-h/right.py
     python3 -B math/75-h/right_stable.py
+    python3 -B math/75-h/right_eta.py
