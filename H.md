@@ -95,7 +95,7 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The [cone comparison](#h-a29cone) gives five more short lifts. The [calculation at 14](#h-a29x14) removes $115,124$, leaving $68$ and the start at 13. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The [cone comparison](#h-a29cone) gives five more short lifts. The [calculation at 14](#h-a29x14) removes $115,124$ and the [joint obstruction](#h-betay) clears $68$. The [double comparison](#h-alpha15) and [three products at 13](#h-a29ordinary) complete the list of early inputs for the short lift criterion. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
@@ -297,6 +297,10 @@ PY
 - [Two filtration-14 directions that contribute nothing at 29](#h-a29sigma)
 - [Five short lifts and their simultaneous Moore comparisons](#h-a29cone)
 - [The three remaining directions at 14](#h-a29x14)
+- [The eta source on 68 does not supply the last pinch bit](#h-eta68)
+- [Removing the filtration-14 symbol of the eta source on 68](#h-betay)
+- [A second Moore extension excludes both pinch bits of the alpha input](#h-alpha15)
+- [The ordinary sources at 13](#h-a29ordinary)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -9763,5 +9767,476 @@ additional correction at 15.
 
 The second check uses the same signed fibre window as the
 [two $\sigma^2$ products](#h-a29sigma-replay).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-eta68"></a>
+
+## The eta source on 68 does not supply the last pinch bit
+
+Write $Y_s=U(199,s)$ and $D_s=M(196,s)$. Suppose $y$ on $Y_{12}[2]$
+lifts through 16. Use the coherent lift $B$ of $F=\sigma H_2$ and
+the right product $e$ with $\eta$. In the
+[image groups](math/66-hidden19/#retaining-three-layers), use $y$ in
+$Q(11;12,15;16)$ and $m=By$ in $Q(10;11,14;15)$.
+Then in $em=B(ey)$ through grade 15 the joint Moore symbols at
+14 and 15 can be taken as
+$$
+          (D_{14}[8t+64r],\ D_{15}[2v+8r]), \qquad t,r,v\in\mathbb F_2,
+$$
+after adjoining 11. In particular if $r=0$ this source contributes
+no top label at 15. As in [the eta restriction](math/74-theory/b14.md),
+these are symbols of the specified component, prior to any separate
+correction of the ordinary source.
+
+<a id="h-eta68-a-mixed-test-in-degree-199"></a>
+
+### A mixed test in degree 199
+
+The primary comparison of $Y_{12}[2]$ lies on $M(195,11)[4]$.
+This is a bottom inclusion. Subtract the bottom of a lift of
+$S(195,11)[4]$ through 15 as in
+[the first two grades](math/74-theory/b14.md#removing-the-first-two-grades).
+Its product vanishes through 15 and its pinch vanishes identically.
+The changed $m$ starts at 12.
+
+The [mixed scalar test](#h-mixed_scalar) on $Y_{12}[2]$ shows that
+$Fy$ has no bit 2 at $S(194,12)$. In detail the primary sphere
+comparison of this input is zero. The third scalar at bit 2 is
+zero on a direct or empty interval. Every primary comparison of
+$Y_{13}$ is zero and the three second columns from $S(195,10)$
+each have zero at the tested bit. Both ambiguities therefore vanish
+at this bit. This applies on adjoining layer 10, the same lower
+cutoff as for $m$. A representative beginning at 12 has this bit
+unchanged by any connecting change from 10 or 11, since only that
+second image and a first boundary can enter.
+
+The retained top labels at $M(195,12)$ are $1,2,4$ in the sphere
+on units $8,16,32$ respectively. The pinch of $m$ is $Fy$, so
+**unit 16 of $M(195,12)$ is zero**.
+
+<a id="h-eta68-using-the-product"></a>
+
+### Using the product
+
+Apply the [joint product rows](math/74-theory/b14.md#the-right-product)
+with the same lift through 15. The earlier scalar tests exclude
+$M(195,12)[1,8]$ and $M(195,13)[64]$. Remove the coefficient on
+$M(195,13)[4]$ by the indicated bottom lift. This gives a change
+from $M(197,12)[1]$ and at most bit 2 at 15. Unit 16 of
+$M(195,12)$ was the only possible remaining input to units 1 and
+16 of $D_{15}$. Unit 4 there is zero and unit 8 reads the same
+$r$ as unit 64 at 14. Here $r$ and $t$ are respectively the
+coefficients of units 8 and 16 of $M(195,13)$.
+This proves the formula. When this is the only contribution at
+14 apart from units 8 and 16, the test at $M(195,17)[2]$ on a
+lift through 17 forces $r=0$, including all corrections at 15 and 16.
+
+Run the [checker](math/75-h/eta68.py) with the sphere window and conventions
+of [the mixed comparison](#h-mixed_low).
+
+    python3 -B math/75-h/eta68.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-betay"></a>
+
+## Removing the filtration-14 symbol of the eta source on 68
+
+Use $Y_s=U(199,s)$, $T_s=U(198,s)$, $D_s=M(196,s)$ and
+$N_s=M(195,s)$. Let $y$ be the [lift of $Y_{12}[2]$](#h-a29x14)
+through 16 with obstruction supported on $T_{17}[4]$.
+Then **the class $B(ey)$ through 15 is represented absolutely
+by a class from $D_{15}[2]$ or by zero**. In particular its
+filtration-14 symbol can be removed.
+
+The point is that $m=By$ can be taken through **16**. Indeed use
+$Q(11;12,15;16)$ for $y$, so that $m$ is in $Q(10;11,14;15)$.
+The obstruction of the chosen lift at 17, read using its connecting
+representative in $Q(16;17,17;18)$, maps to zero since
+$B(T_{17}[4])=0$ by the [primary check](math/75-h/betay.py).
+By naturality, as in [the finite comparison](math/74-theory/b14.md#the-finite-comparison),
+one can choose the last layer of the lift of $m$ so that it
+extends through 16. This preserves $em=B(ey)$ through 15.
+
+Subtract the bottom inclusion of the lift of $S(195,11)[4]$
+if the initial symbol of $m$ is nonzero. Here the [signed
+columns](math/75-h/betay.hpp) give zero scalar obstructions through 16
+and zero $Sq^2$ columns through 15, all direct or empty.
+Thus the subtraction preserves the longer lift and does not
+change the product through 15. For the adjusted $m$ starting
+at 12, the [mixed pinch test](#h-eta68-a-mixed-test-in-degree-199)
+excludes $N_{12}[16]$. Indeed the primary double columns on
+$S(194,12)$ are $0,0,0,16,32$, so the retained top labels
+$1,2,4$ give the literal pinch of $N_{12}[8,16,32]$.
+Incoming columns from $S(195,10)$ are $8,16,0$ and do not
+change bit 2. The [earlier scalar tests](math/74-theory/b14.md#removing-the-first-two-grades)
+also exclude $N_{12}[1,8]$ and $N_{13}[64]$.
+
+Before changing anything at 13 let $r,t$ be the bits of
+$N_{13}[8,16]$ respectively. On these remaining inputs, including
+all corrections at 14 and 15, the simultaneous scalar tests in
+$M(194,16)$ at units 2 and 1024 are
+$$
+                         r,\qquad t+p r
+$$
+for some $p$. Every measured interval is direct or empty,
+and the contributing inputs are pairwise incomparable. Thus
+the two tests on the lift through 16 force $r=t=0$.
+Applying [the joint product calculation](#h-eta68-using-the-product)
+now gives the claim. The subsequent bottom subtraction at 13
+requires only a lift through 15 and is made after using these tests.
+
+The [checker](math/75-h/betay.py) uses the sphere window of
+[the original eta calculation](math/74-theory/b14.md#replay)
+and the Moore window of [the parity test](math/74-global/parity.py)
+through span five. It checks all the earlier signed rows again in
+these windows, so the grade-13 coordinates refer to the same choices
+in the obstruction and product calculations.
+
+    python3 -B math/75-h/eta68.py
+    python3 -B math/75-h/betay.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-alpha15"></a>
+
+## A second Moore extension excludes both pinch bits of the alpha input
+
+Use the [simultaneous comparison](#h-a29cone) for one of the three
+inputs in $U(185,12)$, with ordinary bottom $b$ through 17.
+Write $m$ for the **bottom restriction** of its Moore-target class
+on the Moore source. Suppose that class has been lifted off 11
+through 15 and that the initial symbol of $m$ at 12 lies in
+$M(181,12)\langle1,4\rangle$. These are the two initial conditions
+used here. Write $c=pm$ for the sphere pinch and put
+$$
+ C_j=S(180,j),\qquad D_j=S(181,j),\qquad E_j=S(182,j).
+$$
+
+Then the initial symbol of $m$ has zero bit 4. Moreover if $c$
+is represented from 14 after adjoining 11, then the initial symbol
+there has zero **bits 1 and 2**. These are the retained labels for
+the two contributions from $M(181,14)[4,8]$ to the pinch at 15
+after applying $\alpha$.
+
+<a id="h-alpha15-the-two-doubles"></a>
+
+### The two doubles
+
+Use $m$ in $Q(11;12,14;15)$ with the
+[positive-gap convention](math/66-hidden19/#retaining-three-layers).
+On $[12,15]$ in the minimal Moore tower its double vanishes
+because it is the bottom restriction of a Moore-source map.
+In particular $2m=0$ in $Q(12;13,15;16)$ by the
+[one-step shift](#h-v-stable-image-and-the-relative-comparison).
+
+Transfer this equality to the sphere tower smashed with the
+Moore spectrum. The [Moore identity](math/prime2-dec20/identities/structure.md)
+$2_M=i\eta p$ gives $i\eta c=0$ on $[12,15]$ itself, since the
+shifted group is an image in that interval. By exactness for
+the smashed Moore sequence there is a sphere class $s$ in
+degree 181 on $[12,15]$ with
+$$
+                       \eta c=2s.
+$$
+Take $s$ in $Q(11;12,14;15)$ and transfer this equality back to
+the minimal sphere model in $Q(12;13,15;16)$. Thus it holds on
+$[12,15]$ there, with $s$ lifting through 15. The lower endpoint
+matters in this step.
+
+Next choose a longer lift of $m$ itself. Take $b$ in
+$Q(11;12,16;17)$, so $Bb$ is in $Q(10;11,15;16)$.
+By the matching of the bottom, its representative through 16
+agrees with $m$ through 14 on adjoining 10. The difference
+through 14 on the interval beginning at 11 is therefore
+connecting from 10. Correct this by a connecting lift over the
+whole tail. Now lift off 11, choosing the agreement with $m$
+through 14. The last choice can be adjusted by a connecting
+class from 11, again lifting over the whole tail. This gives
+$m$ in $Q(11;12,15;16)$ without changing its image in
+$Q(11;12,14;15)$. In particular the preceding equality
+$\eta c=2s$ is preserved on $[12,15]$.
+
+Pinching this longer lift gives $2c=0$ on $[12,16]$ by $2p=0$
+on the smashed tower and the one-step comparison from
+$Q(11;12,15;16)$ to $Q(12;13,16;17)$. The connecting map at 17
+to $Q(16;17,17;18)$ reads the primary comparison of the
+obstruction of $b$ at 18 by naturality. All changes above are
+connecting lifts and preserve this obstruction.
+The [primary columns](math/75-h/alpha15.py) of $B$ on $U(184,18)$ are
+$96,0,0,0,0,0$. The first pinch is 38 by the retained top labels
+$1,2,4,8$ on units $16,32,64,128$ and the $h_0$ columns
+$0,0,16,24,8,16$. In particular the obstruction is zero at
+$S(179,17)[1]$.
+
+<a id="h-alpha15-joint-tests-in-the-sphere"></a>
+
+### Joint tests in the sphere
+
+The $h_0$ columns at $C_{12}$ are $0,2,0$, with retained top
+labels $1,4$ on $M(181,12)[4,8]$. Thus $c$ starts at $C_{12}$
+with at most bit 1. Denote its signed coordinates by $c_{j,k}$
+on the unit $k$ at $C_j$, and similarly use $s_{j,k}$ for $s$.
+The scalar tests at $S(179,16)[2]$ and $S(179,17)[1]$ give
+$$
+                   c_{13,1}=c_{14,2}=0.
+$$
+
+Use a null of the double of $c$, with auxiliary $D$ coordinates
+$d_{j,k}$ starting at 12. At
+$C_{16}[8,16]$ the tests, after the preceding vanishings, give
+$d_{12,1}+d_{13,1}=d_{13,1}=0$. The test at $C_{16}[32]$
+therefore gives $c_{12,1}=c_{14,1}$.
+
+Finally use a null of $\eta c-2s$ on $[12,15]$, with auxiliary
+$E$ inputs starting at 12. Its tests at $D_{15}[8,32]$ read
+$$
+                s_{12,1}+e_{13,1}=c_{14,1}+e_{13,1}=0 .
+$$
+The lift of $s$ through 15 gives $s_{12,1}=0$ at $C_{15}[2]$.
+This proves $c_{14,1}=c_{12,1}=0$.
+
+The [signed checks](math/75-h/alpha15.hpp) include all corrections on these
+tests. The contributing inputs are incomparable and so are the
+reached outputs, with direct or empty intervals across. Hence
+the [joint projection](math/42-two-obstructions/#why-the-tests-apply-to-a-lift)
+applies to the scalar and cone tests with the same $c$ coordinates.
+For the last cone, use the attaching map to the wedge of the two
+input spheres with components $\eta$ and $-2$. Its entries on the
+top are the $Sq^2$ and $Sq^1$ entries respectively. In particular
+the auxiliary $D$ coordinates for the first cone and the $D$
+coordinates of $s$ are independent.
+
+The argument applies again to a representative from 14 whenever
+one is available in $Q(11;12,14;15)$. All equations remain valid
+because the shifted products agree on $[12,15]$ and the longer
+lift can again be matched as above. In addition no cell in
+$D_{10},\ldots,D_{13}$ precedes either $C_{14}[1]$ or $C_{14}[2]$.
+Thus these two tests are insensitive to any incoming changes
+from those layers. The $h_0$ columns from $C_{14}$ are
+$0,0,2,0,4$ with retained labels $1,2,8$ on
+$M(181,14)[4,8,16]$. The second columns of $D_{13}$ are $5,0,4$.
+
+<a id="h-alpha15-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/alpha15.py
+
+The sphere window uses stems 169 through 198 and grades 7 through
+20, with widths $16,15,13,11,9$. The signed computation uses
+no chart constraints.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29ordinary"></a>
+
+## The ordinary sources at 13
+
+Use the [short lift criterion](#h-a29sigma-a-criterion-for-subtracting-short-lifts)
+with $B$ the stable Moore comparison and $p$ the stable pinch.
+Put $D_j=M(196,j)$ and $T_j=S(195,j)$. We prove that the
+three [short lifts](#h-a29cone) with initial symbols
+$$
+                        X_{13}[38,20,4]
+$$
+each have a Moore image through 15 represented by a class starting
+at 15 whose symbol has zero pinch. Here the three masks denote
+separate inputs.
+
+Consequently we can clear all initial symbols at 13. Indeed the
+[symbols lifting through 27](math/74-outgoing/finite20.md#length-and-the-low-symbols) form
+the kernel of bit 8. First subtract the
+[actual involution](math/prime2-dec20/no16.md#a-first-restriction)
+with symbol 1, preserving the given obstruction at 29. In the
+remaining space a basis is $32,38,20,4$. On 32 use the particular
+[lift through 20](math/74-global/lift.md) whose Moore image
+[starts at 16](math/74-global/rank-one.md#proof). These four
+short lifts suffice on restricting the ordinary class through 18.
+After their subtraction the difference starts at 14 with a lift
+through 18. The removed terms contribute zero in the quotient
+of the short lift criterion.
+
+<a id="h-a29ordinary-the-first-two-stable-layers"></a>
+
+### The first two stable layers
+
+For any of the three products, use the simultaneous comparison of
+[the cone](#h-a29cone) with $a=12$. Write $b$ for the ordinary
+bottom in stem 185, extending through 17. Write $m$ for the stable
+Moore-target map on the two-cell source, through 15. Its bottom
+$w$ is in stem 181. Its product with $\alpha$ agrees with the
+Moore image of the chosen ordinary lift through 15, after adjoining
+layers down to 10.
+
+One may take $m$ to start at 12. On the initial two-cell input
+at ordinary 12 the top is zero, and both the scalar and $Sq^1$
+parts of the [primary comparison](math/75-h/a29ordinary.py) vanish on
+the bottom units $2,4,8$. This computes the Moore-source value
+through 11 modulo first boundaries. Since $m$ agrees with that
+comparison through 13 on adjoining 10, its value through 11
+vanishes there. Lift it off those layers. Any discrepancy on
+adjoining them again is a connecting class extending over the
+tail.
+
+The initial symbol of $w$ lies in $M(181,12)\langle1,4\rangle$.
+Indeed the [mixed third test](math/75-h/a29ordinary.hpp) for the
+[Moore fibre](#h-a29sigma-producing-the-two-inputs) has zero
+projection to bits 2 and 8 on each input. The primary comparison
+from $U(185,13)$ is zero. There is no earlier stable second
+change since $M(182,10)=0$, and the sphere-source first
+differential is zero. This also explains why a choice of earlier
+null does not change the stated bound.
+
+<a id="h-a29ordinary-the-right-eta-test"></a>
+
+### The right eta test
+
+We first remove bit 1 of $w$ at 12. By the
+[ordinary product calculation](math/prime2-dec20/transport17.md#bounding-the-ordinary-product)
+$b\eta$ can be represented from $U(186,15)$ with bit 8 zero,
+after adjoining 12. The primary product vanishes, and the
+possible symbol 3 at 14 is removed by the second column on
+$U(187,12)[1]$. We have the required lift through 17 of $b$.
+The primary comparison on the indicated subspace of $U(186,15)$
+is zero. At $M(182,15)[1]$ both the
+[mixed third columns](math/75-h/a29ordinary.hpp) on that subspace and
+the primary columns on $U(186,16)$ vanish.
+
+On the other hand the [Moore test](math/75-h/a29ordinary_q.hpp) reads
+the first bit of $w$ at 12 on this same factor of $w\eta$.
+Indeed the $Sq^2$ entry from unit 1 is one, the entry from
+unit 4 is zero and every correction at 13 or 14 gives zero.
+There are no predecessors from $M(183,10)$ through $M(183,13)$
+to this factor. Thus the test survives all changes of null.
+One can project onto its downward closure in the cone of
+$\eta$. There is no possible intervening input on the auxiliary
+cell leading to the tested factor, and the contributing interval
+is direct.
+
+For the comparison take $b$ in $Q(11;12,15;16)$ in the
+[image notation](math/66-hidden19/#retaining-three-layers).
+Right multiplication by $\eta$ and applying $B$ commute into
+$Q(11;12,15;16)$ in the stable tower. The bottom $w$ agrees with
+$Bb$ through 14 on adjoining 10, with a lift through 15, so its
+product computes the same test. The two evaluations force bit 1
+to vanish.
+
+<a id="h-a29ordinary-the-other-bottom-bit"></a>
+
+### The other bottom bit
+
+The remaining unit 4 at $M(181,12)$ pinches to $S(180,12)[1]$.
+The retained top labels are $1,4$ and the primary double on
+$S(180,12)$ has columns $0,2,0$. Apply the
+[simultaneous sphere tests](#h-alpha15) to $w$ and $c=pw$.
+Here $w$ extends on the Moore source through 15 starting at 12.
+The bottom $Bb$ has a lift through 16 and its next obstruction
+is the comparison of the ordinary obstruction at 18.
+This follows by applying $B$ to the connecting lift as in
+[the finite comparison](math/74-theory/b14.md#the-finite-comparison).
+The equality with $w$ through 15 on adjoining 10 permits the
+same extension and obstruction on the relative representative.
+Indeed the difference is a connecting class from layers 10 and
+11, which lifts over the tail. Thus all hypotheses of the
+sphere tests hold. They give
+$$
+              c_{12}[1]=0,\qquad c_{14}[1]=c_{14}[2]=0.
+$$
+The latter two equations hold on moving the bottom to 14.
+In particular $w$ is zero on layer 12.
+
+<a id="h-a29ordinary-the-top-at-12-and-the-bottom-at-13"></a>
+
+### The top at 12 and the bottom at 13
+
+For the two-cell source through 15 use the
+[stable Moore obstruction tests](math/75-h/a29ordinary_q.hpp).
+On the bottom, bit 1 at $M(180,15)$ reads bit 1 of $M(181,13)$.
+On the top, bit 4 at $M(181,15)$ reads bit 4 of $M(181,13)$,
+and bit 32 reads bit 2 of $M(182,12)$ once the bottom at 12
+has vanished. These tests include all corrections at 13 and 14.
+Each is direct with just the indicated nonzero predecessor.
+Therefore the top at 12 lies in $M(182,12)\langle1,4\rangle$
+and the bottom at 13 lies in $M(181,13)\langle2\rangle$.
+
+The top on 12 extends separately through 15. Its second
+columns are zero and its third columns lie in the line on 24
+in $M(181,15)$, the second column of $M(182,13)[1]$.
+The direct entries for this adjustment are included in the
+same test. On composing the top pinch with $\alpha$ we get
+a $\sigma^2$ product. Its first $\sigma$ column on units
+1 and 4 at 12 is zero, and the primary $\sigma$ on all of
+$M(189,14)$ is zero. Hence the product vanishes through 15.
+Subtract the pinched lift. The resulting $m'$ starts at 13
+with bottom still equal to $w$ on adjoining 12. This operation
+uses no earlier bottom correction. In particular the bottom
+symbol at 13 is unchanged since first boundaries on the sphere
+source vanish.
+
+The primary $Sq^{16}$ columns from $M(181,13)$ are $8,0,68$.
+Only the bottom matters for this one-step product, since
+$\alpha$ pinches to $\sigma^2$. Thus $m'\alpha$ can be taken
+from 15.
+
+<a id="h-a29ordinary-pinching-the-product"></a>
+
+### Pinching the product
+
+Retain $m'$ in $Q(12;13,14;15)$ on the Moore source. Its pinch
+into the sphere target has bottom zero at 13 since
+$M(181,13)[2]$ is a bottom inclusion. The bottom therefore
+starts at 14, with bits 1 and 2 zero by the sphere tests above.
+To see independence after changing lower representatives,
+the [same signed check](math/75-h/alpha15.hpp) finds no predecessor of
+either of these two factors from $S(181,10)$ through $S(181,13)$.
+
+In the resulting map on the two-cell source, the top at 13
+belongs to $S(181,13)$. Its second columns at $S(180,15)$
+are $5,0,4$, and $h_0$ from $S(180,14)$ has columns
+$0,0,2,0,4$. Bit 1 of the top must therefore vanish. Clear bit 4 on the top
+by the connecting class from the bottom of the suspended source
+at $S(181,12)[2]$. Its primary double is 4. This change preserves
+the class in $Q(12;13,14;15)$, and the two tested coordinates
+of the new bottom at 14 are still zero.
+
+The remaining top unit 2 at 13 extends through 15 since its
+second column is zero. After subtraction of this top pinch
+the map starts at 14. The pinched part contributes zero on
+$\alpha$, since the first $\sigma$ column on $S(181,13)[2]$
+is zero. On the remainder only the primary $Sq^{16}$ column
+on the bottom at 14 matters. Its columns are $4,128,0,0,0$,
+and both relevant coordinates vanish.
+
+This computes $p(m'\alpha)$ in $Q(13;14,15;16)$, hence it
+is zero on adjoining 13. The product $m'\alpha$ already has
+a representative from 15. The pinch of its symbol must lie
+in the incoming space from 13 and 14 as well as in the kernel
+of $h_0$. Their [intersection is zero](#h-a29source-applying-the-condition-at-15).
+This proves the claimed property at the required cutoffs.
+
+<a id="h-a29ordinary-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a29cone.py
+    python3 -B math/75-h/alpha15.py
+    python3 -B math/75-h/a29ordinary.py
+
+The mixed window is the [ordinary and Moore fibre](#h-a29sigma-replay)
+on stems 174 through 193 and layers 9 through 20.
+The stable Moore tests use stems 164 through 190 and layers
+8 through 20 with widths $16,15,13,11,9$. The $Sq^1$
+comparison is computed with the primary solver and output
+ordering of the [simultaneous lift](math/74-global/lift.py).
 
 [Back to the proof index](#proof-index)
