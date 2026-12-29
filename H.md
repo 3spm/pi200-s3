@@ -95,7 +95,7 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The other directions at 14 and the start at 13 remain open. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) require a source hitting $Y_{29}[4]$ to use filtration 13 or 14 after normalization. The [two square products](#h-a29sigma) remove masks $8,32$ at 14. The [cone comparison](#h-a29cone) gives five more short lifts. The [calculation at 14](#h-a29x14) removes $115,124$, leaving $68$ and the start at 13. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
@@ -295,6 +295,8 @@ PY
 - [A Moore boundary removes the stable unit 64 at 16](#h-a29boundary)
 - [The extra rank at 29 requires a source at 13 or 14](#h-a29source)
 - [Two filtration-14 directions that contribute nothing at 29](#h-a29sigma)
+- [Five short lifts and their simultaneous Moore comparisons](#h-a29cone)
+- [The three remaining directions at 14](#h-a29x14)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -9465,5 +9467,301 @@ and the [primary comparison](data/resolutions/cmp44w14.txt).
 The signed fibre window is 174 through 193 and layers 9 through
 20, with widths 13, 12, 10, 8, 6. The primary product check uses
 the same files in the larger stem interval 174 through 201.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29cone"></a>
+
+## Five short lifts and their simultaneous Moore comparisons
+
+Let $U(n,s)$ and $M(n,s)$ be the ordinary and stable Moore
+coordinates of the [short lift criterion](#h-a29sigma).
+Use the [Moore coextension](math/60-products15/)
+$\alpha:S^{200}\to P=S^{185}\cup_2e^{186}$ of $\sigma^2$.
+The following five ordinary products $x=v\alpha$ through 15
+have extensions through 18.
+
+| Bottom symbol of $v$ | Initial symbol of $x$ |
+|---|---|
+| $U(185,12)[2]$ | $X_{13}[38]$ |
+| $U(185,12)[4]$ | $X_{13}[20]$ |
+| $U(185,12)[8]$ | $X_{13}[4]$ |
+| $U(185,13)[1]$ | $X_{14}[115]$ |
+| $U(185,13)[2]$ | $X_{14}[124]$ |
+
+If the initial layer of $v$ is $a$, take $c=a-1$.
+Write $b$ for the bottom restriction of $v$, with the extension
+specified below. There is a single stable Moore-target class $m$
+on the Moore source through 15, after the degree shift by four,
+with these properties on adjoining layers down to $c-1$.
+
+* It agrees with $Bv$ through 13.
+* It restricts on the bottom to $Bb$ through 15.
+* Its product with $\alpha$ agrees with $Bx$ through 15.
+
+Here $B$ is the [Moore comparison](math/74-theory/b14.md).
+The three requirements matter because changing the extension on
+a single cell can change a higher product.
+
+<a id="h-a29cone-the-ordinary-lifts"></a>
+
+### The ordinary lifts
+
+Take the given bottom unit with zero top coordinate. The
+[signed calculation](math/75-h/a29cone.hpp) gives no reachable ordinary
+scalar outputs in degree 184 through 17 and no reachable outputs
+in degree 185 through 15. These tests concern the scalar on the
+bottom and the $Sq^1$ from bottom to top. Thus $v$ exists through
+15 with $b$ extending through 17. The top obstruction at 16
+has zero bit 1 by a direct or empty interval. The initial
+product on $\alpha$ is the $Sq^{16}$ column on the bottom
+by the [cone calculation](math/74-global/products.md). This gives
+the table.
+
+Take the connecting class of $v$ on layers 16 through 18.
+Through 17 its bottom is zero, so on this restriction it comes
+from the top pinch, with input in degree 185. Composing with
+$\alpha$ on the pinch gives $\sigma^2$. To check the obstruction
+on the whole interval, represent the top input through 17.
+This input extends through 18. Indeed the obstruction to extending
+it maps to zero on the Moore source, where the connecting class
+already exists. The top pinch induces an injection on the single
+obstruction layer because it is injective on mod-two cohomology.
+The remaining difference on the Moore source is supported at 18,
+so precomposition with $\alpha$ kills it.
+
+The first $\sigma$ product of the extended input starts at 17
+in degree 192. The next primary $\sigma$ column from $U(192,17)$
+to $U(199,18)$ is identically zero. Thus the whole connecting
+class composes to zero through 18. By naturality this proves
+the claimed extension of $x$.
+
+<a id="h-a29cone-matching-both-cells"></a>
+
+### Matching both cells
+
+Apply the [relative cone argument](math/74-global/cone.md) with
+$l=15$, $D=S^{185}$, $A=S^{200}$ and $f=\alpha$.
+The same exact triangle has
+$C\simeq S^{185}\cup_{\sigma^2} e^{200}$. The map from $C$
+to $A$ is the top pinch. The map to $D$ has degree two on the
+bottom and is zero on mod-two cohomology. These are exactly
+the properties used in the argument. In the
+[image groups](math/66-hidden19/#retaining-three-layers) use
+$$
+ v\in Q(c;a,14;15;P),\qquad b\in Q(c;a,15;16;D),\qquad
+ x\in Q(c;a,16;17;A).
+$$
+The chosen representatives already match through 15.
+
+Use the null given by $v$ through 15. On the bottom of $C$ the
+relative obstruction at 16 is the obstruction to extending the
+Moore null of $2b$, hence precisely the top obstruction of $v$
+computed above. It lies in $U(185,16)\langle 2,4,8,16\rangle$.
+Allow an arbitrary $X_{16}$ on the top. There is no primary
+operation between the two cells of $C$ since the attaching map
+is the composite of two cohomologically zero maps. The
+[primary comparison](math/75-h/a29cone.py) is zero on both of the indicated
+spaces. Thus this representative of the obstruction maps to
+zero on the second page.
+
+The relative cone argument shifts all cutoffs down by one under
+$B$. It now gives $m$ through 15 agreeing with $Bv$ through 13,
+with the prescribed bottom through 14 and product through 15.
+Use $b$ through 17 to specify $Bb$ also at 15. Any change needed
+at this last layer lifts to the Moore source, and has zero
+product with $\alpha$ on that layer. This gives all three
+agreements simultaneously.
+
+<a id="h-a29cone-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a29cone.py
+
+The ordinary check uses stems 182 through 205, layers 11 through
+22 and widths 18, 17, 15, 13, 11 with the refinements of the
+[ordinary product calculation](math/74-global/product.py).
+It also checks the right $\eta$ input $Y_{12}[2]$ for $X_{14}[68]$.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29x14"></a>
+
+## The three remaining directions at 14
+
+Use the [criterion for subtracting short lifts](#h-a29sigma-a-criterion-for-subtracting-short-lifts)
+and its notation. The symbols lifting from 14 through 18 lie in
+$\langle 67,56,68,8,32\rangle$ by the
+[second and third tests at 14](math/55-joint21/#classes-for-the-normalization)
+at 16 and 17, which pair with $69$ and $70$.
+The five independent masks $8,32,68,115,124$ span this same space,
+since $115=67+56+8$ and $124=68+56$ in binary coordinates.
+The [two products with $\sigma^2$](#h-a29sigma) handle $8,32$.
+Here we construct short lifts of the other three symbols through 18.
+
+* On $115,124$ the Moore images through 15 have representatives
+  starting at 15 with symbol in $\langle 2\rangle$. This has zero
+  pinch.
+* On $68$ the Moore image through 15 has a representative with
+  symbols in $\langle 8\rangle$ at 14 and $\langle 2,17\rangle$
+  at 15.
+
+The latter representative is the adjusted right $\eta$ product
+described below. In particular, after subtracting these five
+ordinary lifts, the remainder starts at 15 with a lift through 18.
+The criterion applies to the remainder.
+
+<a id="h-a29x14-the-moore-inputs"></a>
+
+### The Moore inputs
+
+Use the [cone comparison](#h-a29cone) for the two inputs $v$ on
+$M^{186}=S^{185}\cup_2 e^{186}$ with bottom $b$ starting at
+$U(185,13)[1]$ or $U(185,13)[2]$. Their products by the Moore
+lift $\alpha$ of $\sigma^2$ give the stated ordinary symbols
+$115,124$. Write $m$ for the resulting stable Moore-target map
+on the same source through 15. On the interval starting at 11
+it agrees with $Bv$ through 13 and restricts on the bottom to
+$Bb$ through 15. Its product by $\alpha$ agrees absolutely
+through 15 with the Moore image of the corresponding ordinary
+short lift.
+
+We claim that $m$ has a representative starting at 13 whose
+bottom starts at 14 in
+$$
+                       M(181,14)\langle 1,2,16\rangle.
+$$
+Use the [mixed fibre calculation](#h-mixed_scalar) for $B$, with
+$M(n,s)$ in degree $n+3$ and layer $s+3$. First, the mixed second
+column on the Moore source is zero, including the $Sq^1$ term
+from the bottom to the top. Indeed there are no incidences
+from $U(185,13)$ into $M(181,12)$ or $M(182,12)$, nor from
+$U(186,13)$ into $M(182,12)$. The first columns are diagonal,
+so a first correction does not change this mixed second class.
+This computes the primary image on the Moore source by the same
+three-layer fibre argument as for a sphere. Thus $Bv$ through
+12 is zero after adjoining 11. Lift $m$ off those layers,
+retaining its representative through 15.
+
+<a id="h-a29x14-two-more-bottom-layers"></a>
+
+### Two more bottom layers
+
+For the bottom use $b$ through 17, with initial symbol $u$.
+In the mixed tower start with $(u,0)$ at 13. There is a lift
+through 15 by the preceding vanishing. For $j=13,14$ take the
+following projections on the stable side of layer $j+3$.
+$$
+\begin{array}{c|c}
+ j&\text{cells tested in } M(181,j)\\ \hline
+ 13&\text{all}\\
+ 14&4,8
+\end{array}
+$$
+The [signed test](math/75-h/a29x14.hpp) finds no incidences to the listed
+cells from any of
+$$
+ U(185,r),\quad 13\le r<j+3,
+ \qquad M(182,r-3),\quad 14\le r<j+3.
+$$
+These include every possible sphere-source correction on both
+blocks. The first projection therefore makes $Bb$ zero through
+13 on adjoining 11, by the mixed third obstruction.
+
+For clarity, continue the null through this extra layer.
+The ordinary lift through 17 together with the null through 13
+gives a mixed representative through 16, still starting at
+$(u,0)$ since the null did not use stable layer 10. The obstruction
+at 17 on the stable summand measures precisely the next value
+of $Bb$ in $M(181,14)$. This follows by taking the fibre on the
+interval through 17 and using the chosen ordinary extension.
+The second projection makes both tested bits zero. Equivalently,
+one can compute the fourth obstruction in the mixed tower.
+After passing to page two, changing a partial lift adds an
+incoming symbol from layers 14 through 16 of that tower.
+The displayed test includes all its inputs, so these changes
+have zero projection as well. This justifies using the signed
+test even when the prescribed ordinary lift is transported
+across a page-two comparison.
+
+These conclusions hold for the actual bottom of the chosen
+$m$. At 13 the possible difference is incoming from 11 or 12,
+and at 14 from 11 through 13. The stable inputs in the same
+test kill all these ambiguities on the indicated projections.
+The first scalar differential is zero. This proves the claim.
+
+<a id="h-a29x14-taking-the-product"></a>
+
+### Taking the product
+
+On $M(181,14)$ the $h_0$ columns are $0,0,16,0,0$. Thus the
+bottom, taken from 14 through 15, extends over the Moore source
+on this interval. Indeed its double is zero through 15 by the
+one-step product with 2. Subtract this extension from $m$.
+By the cofiber sequence the difference factors through the top
+pinch, with input starting at $M(182,13)$ and lifted through 15.
+Its $\alpha$ product is a $\sigma^2$ product. The first $\sigma$
+columns are $16,0,0,0$ and all the next columns out of $M(189,14)$
+vanish. So this term vanishes through 15.
+
+For the extension starting at 14 only the primary $Sq^{16}$
+column on the bottom matters. Its columns are $2,0,6,18,0$,
+hence its value is in $\langle 2\rangle$ by the claim. All these
+products retain the input through 14 with a lift through 15,
+as in the [two-layer argument](math/prime2-dec20/sigma17.md#retaining-two-layers-of-an-obstruction).
+Since $D_{15}[2]$ is a bottom inclusion, this proves the first
+assertion.
+
+<a id="h-a29x14-the-eta-input"></a>
+
+### The eta input
+
+Use the ordinary [signed test](math/75-h/a29cone.hpp) on $y=Y_{12}[2]$.
+The scalar columns through 16 vanish. At 17 only
+$U(198,17)[4]$ can occur, and the primary right $\eta$ column
+on that unit vanishes. The $Sq^2$ entries of $y$ through 14
+give zero at 13 and mask $68$ at 14. These are direct or empty
+intervals, so use the upward closure lift with zero corrections
+and the cone of $\eta$. Thus $ey$ starts with $X_{14}[68]$ and
+extends through 18 by the vanishing product on its obstruction
+at 17. Indeed precompose the connecting representative on
+$[17,18]$ by $\eta$. It is zero at 17 and its symbol at 18 is
+the primary product on the obstruction, with only a first
+boundary as ambiguity. Thus the extension retains the product
+through 16, including the chosen symbol at 14.
+
+In [positive-gap notation](math/66-hidden19/#retaining-three-layers)
+take $y$ in $Q(11;12,15;16)$ and $By$ in $Q(10;11,14;15)$.
+The product $ey$ is retained in $Q(12;13,16;17)$, so
+$B(ey)=e(By)$ in $Q(11;12,15;16)$ by naturality. Also the
+extension of $ey$ gives a representative in $Q(12;13,17;18)$.
+Applying $B$ to it provides a lift through 17 of the same
+class through 15 on adjoining 11. The primary comparison
+puts $By$ at 11 in $M(195,11)\langle4\rangle$. The
+[eta calculation](math/74-theory/b14.md#removing-the-first-two-grades)
+therefore applies directly. Subtract the bottom unit at 11 with
+zero product through 15. On the resulting input the only possible
+terms at $D_{14}$ are $8,16,64$. Bit 64 is excluded by the
+test at $M(195,17)[2]$, since $B(ey)$ lifts through 17 and
+the changes through 15 are connecting changes. The joint
+adjustment in the [right product calculation](math/74-theory/b14.md#the-right-product)
+removes 16 and leaves the stated possibilities at 15.
+Here the short lift itself is the product, so there is no
+additional correction at 15.
+
+<a id="h-a29x14-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a29cone.py
+    python3 -B math/75-h/a29x14.py
+
+The second check uses the same signed fibre window as the
+[two $\sigma^2$ products](#h-a29sigma-replay).
 
 [Back to the proof index](#proof-index)
