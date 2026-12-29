@@ -55,12 +55,19 @@ null does not change the stated bound.
 
 ## The right eta test
 
-We first remove bit 1 of $w$ at 12. By the
-[ordinary product calculation](../prime2-dec20/transport17.md#bounding-the-ordinary-product)
-$b\eta$ can be represented from $U(186,15)$ with bit 8 zero,
-after adjoining 12. The primary product vanishes, and the
-possible symbol 3 at 14 is removed by the second column on
-$U(187,12)[1]$. We have the required lift through 17 of $b$.
+We first remove bit 1 of $w$ at 12. Take $b$ in the upward
+closure used in the [cone calculation](a29cone.md). For each
+of the three initial units the [same check](a29cone.hpp)
+finds no successors in $U(186,13)$, $U(186,14)$ or the factor
+$U(186,15)[8]$. On the cone of $\eta$ the lift on the bottom
+therefore extends with zero auxiliary inputs through 14.
+The obstruction on the top at 15 has bit 8 zero, since
+the tested factor is still outside that closure. Thus $b\eta$
+is represented from $U(186,15)$ with bit 8 zero.
+Use $b$ through 17 with $Q(11;12,16;17)$, so its product is
+retained through 17 with a lift through 18. On lifting off
+the zero layers through 14 we may therefore use the mixed
+third test on this representative from 15.
 The primary comparison on the indicated subspace of $U(186,15)$
 is zero. At $M(182,15)[1]$ both the
 [mixed third columns](a29ordinary.hpp) on that subspace and

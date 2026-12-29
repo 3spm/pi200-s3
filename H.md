@@ -9322,7 +9322,20 @@ But the connecting class of $\eta t$ through 25 on $[26,34]$
 is $S(195,34)[3]$, zero through 33 and nonzero at 34, by the
 [relative obstruction](#h-adjhopf-the-relative-obstruction-at-29)
 and its [source argument](#h-a29low-applying-the-comparison).
-This contradicts the [stable product test from 20](#h-eta20).
+Indeed take $y=\partial x$ on $[29,37]$ in
+$Q(28;29,36;37)$. Applying $F$ gives the connecting class of
+$Fx$ through 27 in $Q(27;28,35;36)$. On including down to 26
+and restricting to 34 this is the connecting class of the
+absolute restriction through 25, hence of $t$ through 25.
+Precomposing by $\eta$ gives $F(ey)$ there by naturality,
+as in equation (2) of the relative obstruction.
+
+Now take the composite of the representative of $t$ on
+$[20,25]$ with the pinch $S^{194}\cup_2 e^{195}\to S^{195}$.
+Its bottom is zero, and composing with the coextension of
+$\eta$ gives $\eta t$. Since its absolute restriction extends
+through 33, the [stable product test from 20](#h-eta20)
+extends it through 34, a contradiction.
 
 <a id="h-a29source-applying-the-condition-at-15"></a>
 
@@ -10101,12 +10114,19 @@ null does not change the stated bound.
 
 ### The right eta test
 
-We first remove bit 1 of $w$ at 12. By the
-[ordinary product calculation](math/prime2-dec20/transport17.md#bounding-the-ordinary-product)
-$b\eta$ can be represented from $U(186,15)$ with bit 8 zero,
-after adjoining 12. The primary product vanishes, and the
-possible symbol 3 at 14 is removed by the second column on
-$U(187,12)[1]$. We have the required lift through 17 of $b$.
+We first remove bit 1 of $w$ at 12. Take $b$ in the upward
+closure used in the [cone calculation](#h-a29cone). For each
+of the three initial units the [same check](math/75-h/a29cone.hpp)
+finds no successors in $U(186,13)$, $U(186,14)$ or the factor
+$U(186,15)[8]$. On the cone of $\eta$ the lift on the bottom
+therefore extends with zero auxiliary inputs through 14.
+The obstruction on the top at 15 has bit 8 zero, since
+the tested factor is still outside that closure. Thus $b\eta$
+is represented from $U(186,15)$ with bit 8 zero.
+Use $b$ through 17 with $Q(11;12,16;17)$, so its product is
+retained through 17 with a lift through 18. On lifting off
+the zero layers through 14 we may therefore use the mixed
+third test on this representative from 15.
 The primary comparison on the indicated subspace of $U(186,15)$
 is zero. At $M(182,15)[1]$ both the
 [mixed third columns](math/75-h/a29ordinary.hpp) on that subspace and

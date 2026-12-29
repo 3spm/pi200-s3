@@ -43,7 +43,20 @@ But the connecting class of $\eta t$ through 25 on $[26,34]$
 is $S(195,34)[3]$, zero through 33 and nonzero at 34, by the
 [relative obstruction](adjhopf.md#the-relative-obstruction-at-29)
 and its [source argument](a29low.md#applying-the-comparison).
-This contradicts the [stable product test from 20](eta20.md).
+Indeed take $y=\partial x$ on $[29,37]$ in
+$Q(28;29,36;37)$. Applying $F$ gives the connecting class of
+$Fx$ through 27 in $Q(27;28,35;36)$. On including down to 26
+and restricting to 34 this is the connecting class of the
+absolute restriction through 25, hence of $t$ through 25.
+Precomposing by $\eta$ gives $F(ey)$ there by naturality,
+as in equation (2) of the relative obstruction.
+
+Now take the composite of the representative of $t$ on
+$[20,25]$ with the pinch $S^{194}\cup_2 e^{195}\to S^{195}$.
+Its bottom is zero, and composing with the coextension of
+$\eta$ gives $\eta t$. Since its absolute restriction extends
+through 33, the [stable product test from 20](eta20.md)
+extends it through 34, a contradiction.
 
 ## Applying the condition at 15
 

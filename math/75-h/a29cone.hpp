@@ -10,13 +10,17 @@ void check(const Computation& c){
         List out;
         append(out,184,s+1,17);
         append(out,185,s+1,15);
+        if(s==12){
+            append(out,186,13,14);
+            out.push_back(cell(186,15,8));
+        }
         for(int y:out)assert(!h(x,y));
         int y=cell(185,16,1);
         assert(h(x,y)<=1 && t.entry(x,y)==zero);
         t.column(x,200,s+1,b);
     }
     for(int x:P.group[192][17])t.column(x,199,18,0);
-    cout<<"PASS ordinary inputs for X13[38,20,4] and X14[115,124], relative obstruction support and final sigma column"<<endl;
+    cout<<"PASS ordinary inputs for X13[38,20,4] and X14[115,124], relative obstruction support, right eta and final sigma column"<<endl;
 
     int y=cell(199,12,2);
     List eta;
