@@ -2,7 +2,7 @@
 
 **Status.** The [extra rank at 29 vanishes](#h-a29), so $a+b\ge26$. This excludes $(22,3),(23,2),(24,1),(25,0)$ and leaves **36 pairs**. Both $h=0$ and $h>0$ remain open. Their refined projections contain 22 and 28 pairs respectively, with 14 in common.
 
-[Proof of $A_{29}=0$](#h-a29) · [All 36 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
+[Work on $A_{28}$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 36 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
 
 All results use the [standing comparison and convergence hypotheses](math/74-global/). Paths to the checks are relative to the repository root. The calculation starts from the 40-pair result at commit `40ebd2182dfd`. Counts in earlier proof notes refer to their stated checkpoints. The tables and replays at the top of this file include $A_{29}=0$.
 
