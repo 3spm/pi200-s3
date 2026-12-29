@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **49 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **40 pairs**. The new calculations start at 406 pairs.
 
 | Section | Proof | Result | Candidates |
 |---:|---|---|---|
@@ -45,6 +45,11 @@ The [current list](../data/allowed.csv) has **49 pairs**. The new calculations s
 | 70 | [Two vanishing ninth differentials](70-grade21/) | $z_{21}=3$ and any extra incoming boundary at 32 starts at grade 22 or earlier | 49 |
 | 71 | [The remaining coefficient at 13](71-unit2/) | $p_{1158}=0$ gives the exact fifth obstruction row $[8]$ at 13 | 49 |
 | 72 | [The third incoming direction at 19](72-incoming19/) | $i_{19}=3$, so $c_{19}=0$ | 49 |
+| 73 | [Possible first symbols of a double](73-doubles/) | Five target lines, each of capacity one | 49 |
+| 74 | [Global constraints on the 49 pairs](74-global/) | A [common annihilator](74-global/products.md) of the [two product images](74-outgoing/product-rank.md) gives $a+b\ge24$ | 46 |
+| 74 | [High rank and generator count](74-rank/) · [Finite EHP and Moore tests](74-theory/) | [Three classes](74-theory/cuts.md) span a space of rank $h$. [Two relative groups](74-rank/relative.md) constrain equality | 46 |
+| 74 | [One incoming line at 21](74-global/rank-one.md) · [Integer witnesses](74-global/count40.md) | $r=1$ gives $a+b\ge25$ and $a\ge22$ | **40** |
+| 74 | [The full stage through 20](74-outgoing/finite20.md) · [The last incoming condition](74-theory/a29.md) | 32 generators through 20 and 27 for the image from the stage through 27. The [981 joint refinements](74-global/late_signatures.csv) retain every pair. | 40 |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 
