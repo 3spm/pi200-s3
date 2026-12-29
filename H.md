@@ -95,7 +95,7 @@ PY
 The [boundary calculation at 20](#h-at20) leaves precisely the subspace
 spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
-be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. In particular a three-sphere source hitting $Y_{29}[4]$ cannot start at 19 or later. This last exclusion does not apply to every possible earlier source.
+be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [lower filtration tests](#h-a29low) show that any degree-200 source hitting $Y_{29}[4]$ must start by 16. Its stabilized Hopf obstruction must be [one of two masks](#h-b30ob) in stem 194 at grade 30.
 
 
 * **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The differential itself is unknown. Even if it vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
@@ -178,6 +178,25 @@ PY
 
 ## Additional consequences and open calculations
 
+**Two products on one input.** The [relative lifts](#h-eta36) and
+[the two-product calculation](#h-two_products) give a class
+$y$ on $P[31,35]$ with $ey=v$ on that interval and $Jy=2a_4+u$
+absolutely through 35. This is a partial class. Its restriction
+through 31 has no lift through 36.
+
+**The early quotient.** Put $p=i_{32}$. Restrict the degree-199
+kernel of $J$ through 33 to classes lifting through 35 before
+projecting to 21, and call the resulting image $D_{33}^\circ$.
+The [terminal left product criterion](#h-early_boundary-a-criterion-using-only-the-incoming-rank-at-32) gives
+$$
+ v\in J(F^{22}I_{34}(199))\quad\Longleftrightarrow\quad p=1.
+$$
+Thus a double of $v$ when $p=0$ requires
+$\dim D_{33}^\circ/D_{34}=1$. The unrestricted quotient
+$D_{33}/D_{34}$ has dimension at most two. The [conditional
+count](math/75-h/early_boundary.py) requires no change to the
+unconditional projection.
+
 **The fourth source has order four.** The [joint cone test](#h-kstable-the-order-of-the-fourth-source)
 shows that every relative source on $P[34,37]$ hitting $U(214,38)[48]$
 modulo second and third images has order four. Its double cannot
@@ -205,7 +224,7 @@ The following are leads from finite signed calculations. They require additional
 * **Stable ninth source.** The [compatible Moore calculation](#h-ninth_moore) gives the obstruction $(b+r)S(195,34)[3]$. Here $b$ is the top obstruction bit at $S(194,30)[4]$ and $r$ is the residual bottom coefficient on $S(193,33)[5]$, in the same diagram. These two local letters do not refer to the group multiplicity or the rank fixed in §74. The last linear system in that calculation leaves a free scalar. Equality of the coefficients remains open.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** In the absence of high incoming letters, compare the early fibre boundary in $D_{33}/D_{34}$ with $Rx$ for an actual half of the filtration-32 component of $v+2a_4$. The temporary doubles in [the cut calculation](#h-cuts) begin above 21. A proof that the actual $R$ image in this quotient vanishes would remove the three zero-branch witnesses discussed above.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 36 pairs. That equality remains open.
 
 ### Replaying the conditional exclusions
 
@@ -265,6 +284,11 @@ PY
 - [Doubles in degree 201 through layer 36](#h-adj201)
 - [Stabilizing the finite operation R](#h-adjhopf)
 - [Stabilization of a partial lift from degree 199](#h-adjhopf24)
+- [A source bound for the relative obstruction at 29](#h-a29low)
+- [The stabilized Hopf obstruction in stem 194](#h-b30ob)
+- [Relative eta products through 37](#h-eta36)
+- [The terminal left product and the early fibre boundary](#h-early_boundary)
+- [A right preimage of the terminal class and its left product](#h-two_products)
 
 **The class at 34**
 
@@ -5914,7 +5938,9 @@ of operation degree through 12, using degree 202 and layer 27 as
 upper cutoffs. The signed secondary equations through degree 7
 use the [ordinary strip](math/44-doubling) on stems 189 through 203
 and layers 20 through 28 and the stable resolution on stems
-188 through 198 and layers 20 through 27. On the ordinary side
+188 through 197 and layers 20 through 27. The stable input retains
+stem 198 for intermediate terms, since a last scalar can lower the
+stem by one. On the ordinary side
 only constant second columns are imposed. The stable side uses
 no chart equations.
 
@@ -6825,5 +6851,806 @@ varying this free variable and the corresponding dependent
 span-nine entries preserves the equations of this solve. This
 does not assert that either assignment is topologically realizable.
 The equality $b=r$ is still open.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a29low"></a>
+
+## A source bound for the relative obstruction at 29
+
+Use the notation of [the relative obstruction](#h-adjhopf-the-relative-obstruction-at-29)
+and the signed hypotheses of [the stable test](#h-v). Suppose that $x$ is
+a degree-200 lift through 28 with connecting symbol $Y_{29}[4]$.
+Then **$x$ cannot start at 17 or later**. If it starts at 16, the
+stabilized Hopf image $t=\sigma H_2x$ must have symbol
+$$
+                   S(195,16)[64]
+$$
+after the connecting changes described below. The bound concerns the
+start of the partial class, without assuming a permanent representative.
+
+<a id="h-a29low-stable-lifts-starting-at-17"></a>
+
+### Stable lifts starting at 17
+
+Write $T_s=S(195,s)$, $D_s=S(194,s)$ and $U_s=S(196,s)$ in this
+section, in the original sphere basis. Every class in stem 195 on
+the stable tower from 17 through 25 agrees **absolutely** with one
+starting at 20. In fact it suffices to lift through 22 to move the
+starting point. All the changes are connecting classes, defined over
+the whole tail.
+
+Here are the [signed tests](math/75-h/a29low.hpp). At each indicated start
+the target has exactly one predecessor in the input stem, with
+scalar entry one.
+
+| Start | Test | Excluded bit |
+|---:|---|---:|
+| 17 | $D_{20}[1]$ | 1 |
+| 17 | $D_{19}[2]$ | 2 |
+| 18 | $D_{20}[8]$ | 1 |
+| 18 | $D_{22}[2]$ | 2 |
+| 19 | $D_{21}[4]$ | 1 |
+
+The units $U_{14}[2,16,32]$ have no earlier scalar outputs and give
+respectively $8,4,16$ at $T_{17}$. This removes 17. For the next
+two layers the scalar entries from the indicated inputs through
+19 in stem 195 are zero except as follows.
+
+| Input | $T_{18}[4]$ | $T_{18}[8]$ | $T_{19}[2]$ | $T_{19}[4]$ |
+|---|---:|---:|---:|---:|
+| $U_{15}[4]$ | $p$ | $p$ | $1+p$ | $p$ |
+| $U_{15}[16]$ | 0 | 1 | 0 | 1 |
+| $U_{15}[32]$ | 1 | 1 | 1 | 0 |
+| $U_{16}[2]$ | 0 | 1 | 0 | 0 |
+
+The inputs and reached outputs are separate antichains and every
+interval across is direct or empty. Thus one may use the columns
+simultaneously by [the projection argument](math/42-two-obstructions/#why-the-tests-apply-to-a-lift).
+In particular the last two inputs remove both remaining bits at 18.
+For 19 one can take the second input plus the fourth to obtain unit
+4. The first plus $p$ times the third gives 2 up to 4. Both sums
+cancel at 18. The exclusions and removals exhaust all three layers.
+
+<a id="h-a29low-the-relative-condition-at-16"></a>
+
+### The relative condition at 16
+
+Suppose $t$ starts at 16 and $2t$ vanishes on including layer 15.
+The direct tests $D_{18}[1]$ and $D_{18}[8]$ exclude bits 1 and 2.
+The test $D_{18}[16]$ then excludes bit 8. The second image from
+$U_{15}$ into $T_{17}$ is zero, so the primary double in $T_{17}$
+must vanish. On the remaining inputs it reads the sum of bits
+16 and 32 in the coordinate 16. Hence the initial symbol lies in
+$$
+                 \langle4,48,64,128\rangle .
+$$
+The second columns of $U_{14}[4]$ and $U_{14}[8]$ give 244 and 240.
+The direct column $U_{12}[64]$ gives 128 with zero earlier scalar
+entries through 15. Modulo these three incoming directions the
+remaining symbol is zero or 64. These are now absolute changes,
+after use of the relative condition. A zero symbol permits all
+the removals from 17 on.
+
+<a id="h-a29low-applying-the-comparison"></a>
+
+### Applying the comparison
+
+Use [the image groups](math/66-hidden19/#retaining-three-layers).
+For a start $s$ of $x$ retain $Q(s-1;s,27;28)$ and apply $\sigma H_2$,
+which shifts the four cutoffs down one. At $s=17$ the initial
+primary column is zero on the entire layer. Thus the image has a
+representative from 17 through 25. The same conclusion for any
+later start follows by including 17 before applying the map.
+
+For $s=16$ the primary column is again zero. To keep the relative
+condition, first take the representative from 16 on the accelerated
+side and apply $\sigma H_2$ there. Its image from 15 is killed by
+two on that interval by [the sign argument](math/74-outgoing/finite-hopf.md).
+Its symbol at 15 is a first boundary. Subtract a connecting class
+from the single elementary layer 14 to clear it. This class itself
+is killed by two, so the adjusted image is still killed by two
+from 15. Transfer using $Q(15;16,25;26)$ to obtain exactly the
+relative condition used above.
+
+Thus, unless the stated bit at 16 remains, $t$ through 25 can be
+represented absolutely from 20. By [stabilization of the finite
+operation](#h-adjhopf), the stable connecting class of $\eta t$
+on $[26,34]$ is $S(195,34)[3]$, zero through 33 and nonzero at 34.
+But the [stable product test from 20](#h-eta20) then extends
+$\eta t$ through 34. This contradiction proves the bound.
+
+<a id="h-a29low-replay"></a>
+
+### Replay
+
+The stable window has stems 170 through 198 and grades 8 through 24.
+The primary Hopf computation uses the same comparison as the
+[source test at 23](math/75-h/v23.py).
+
+    python3 -B math/75-h/a29low.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-b30ob"></a>
+
+## The stabilized Hopf obstruction in stem 194
+
+Use the assumptions and conventions of [the relative obstruction at 29](#h-adjhopf-the-relative-obstruction-at-29).
+Write $L$ for the stable sphere tower, $B_s=S(194,s)$, $T_s=S(195,s)$
+and $z=T_{34}[3]$. If $y$ is a lift of $Y_{29}[4]$ over the tail,
+then, modulo connecting classes from 27 onward, its stabilized Hopf
+image on $[27,34]$ has a representative from 30 with symbol
+$$
+                        B_{30}[68+\epsilon],\qquad
+                        \epsilon\in\mathbb F_2.
+$$
+In particular if $A_{29}=1$ then **one of 68 or 69 is incoming**
+in the stable sphere at $B_{30}$. In this case a lift through 29
+with this obstruction cannot be represented absolutely through 25
+by a class starting at 17 or later.
+
+<a id="h-b30ob-the-relative-statement"></a>
+
+### The relative statement
+
+First take $\sigma H_2 y$ in $Q(27;28,34;35)$ by retaining the
+input through 35 with a lift through 36. Its primary symbol in
+$B_{28}$ is zero by the [primary check](math/75-h/b30ob.py), so we can
+represent it from 29. At $B_{29}$ the second columns $4,32,0$
+leave only unit 4. Remove it by the second image of $T_{27}[4]$.
+At $B_{30}$ use the [normalization in degree 194](#h-moore-normalizing-the-obstruction-in-degree-194)
+to obtain $a\cdot1+b\cdot68$. The second images come from 28 and
+the third image from 27. Each change therefore preserves the
+class on $[27,34]$.
+
+By [the terminal product](#h-period) the $\eta$ product is $bz$ on
+$[27,34]$. On including 26 the same product equals $z$ by the
+[relative calculation](#h-adjhopf-the-relative-obstruction-at-29),
+which gives $\sigma H_2(e y)=z$ and commutes the right product with
+$\sigma H_2$. Since $z$ is nonzero on $[26,34]$ by [the stable
+incoming test](#h-v), this forces $b=1$.
+
+<a id="h-b30ob-when-the-class-is-incoming"></a>
+
+### When the class is incoming
+
+If $A_{29}=1$, choose $y$ as the connecting class of a degree-200
+input through 28. In particular $y$ maps to zero in the absolute
+image through 35 of lifts through 36. So does its stabilized Hopf
+image at the corresponding cutoffs by naturality. Its normalized
+representative $b'$ from 30 is therefore zero in the absolute
+tower through 34. By exactness there is an absolute $t$ in stem 195
+through 29 whose full connecting class on $[30,34]$ is $b'$. In
+particular its obstruction at 30 is the asserted mask.
+
+The connecting class of $\eta t$ restricted through 25 is the image
+of $\eta b'$ on $[26,34]$, hence is exactly $z$. Thus $\eta t$
+through 25 extends through 33 but fails through 34.
+The [stable removal from 17](#h-a29low-stable-lifts-starting-at-17)
+and [product test from 20](#h-eta20) exclude any representation
+of $t$ through 25 starting at 17 or later.
+
+<a id="h-b30ob-replay"></a>
+
+### Replay
+
+The only new input is the primary check.
+
+    python3 -B math/75-h/b30ob.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-eta36"></a>
+
+## Relative eta products through 37
+
+Use the ordinary signed and comparison hypotheses of
+[§73](math/73-doubles/), with the inclusive relative intervals and
+positive-gap image groups of [§66](math/66-hidden19/#retaining-three-layers).
+Write $V_s,T_s,Y_s,X_s$ for the ordinary layers in degrees
+$197,198,199,200$, respectively. There are relative lifts
+$$
+                 Y_{32}[6]\text{ through }36,\qquad
+                 Y_{31}[3]\text{ through }35.                 \tag{1}
+$$
+There is also a lift $y$ of $Y_{29}[4]$ through 35 with
+$[1]y_{31}=1$ for which **both** $ey$ and $Jy$ through 35
+admit lifts through 37. More precisely, for the same input in
+$Q(28;29,34;35)$ both shifted products in $Q(29;30,35;36)$
+lie in the image of $Q(29;30,35;37)$. None of these assertions
+requires an absolute survivor at the input or output.
+
+<a id="h-eta36-two-small-spaces-of-obstructions"></a>
+
+### Two small spaces of obstructions
+
+A raw cycle at $Y_{37}$ lies in $\langle4,16,128\rangle$.
+Indeed the [raw bound of three](math/49-targets/#grades-20-through-37)
+is attained by the second images $20,4,144$ from
+[$X_{35}$](math/74-theory/cuts.md#two-kinds-of-temporary-doubles).
+In particular bits $8,32,64$ vanish.
+
+The primary right eta product of $T_{35}$ is zero. In increasing
+unit order the secondary $Sq^2$ columns to $Y_{37}$ are
+$$
+                          4,24,16,32,64,4 .
+$$
+These are direct or empty intervals by the [signed check](math/75-h/eta36.hpp).
+Use the [three-layer composition argument](math/52-high/#a-boundary-at-32-forces-one-at-34)
+on a raw cycle. On the intermediate layer the top primary
+obstruction is zero and there is no first scalar, so there is no
+carry. The only correction comes from the primary column out of
+$T_{36}$, which reads bit 128 into bit 128. Thus the product,
+represented starting at 37, has bits $8,32,64$ equal respectively
+to bits $2,8,16$ at $T_{35}$. It is itself raw, by lifting off the
+initial layers of the right product. Consequently
+$$
+            Z_\infty(T_{35})\subseteq\langle1,4,32\rangle.   \tag{2}
+$$
+
+At $T_{36}$ the second rows on bits $1,8,64$ in $V_{38}$
+are the masks $4,108,196$. Thus on a raw cycle, bit 4 is zero,
+bits 64 and 128 agree, and bit 32 is the sum of bits 8 and 64.
+The primary left product $J$ to $Y_{37}$ on units
+$1,2,8,16,32,64,128$ has respective columns
+$0,0,\epsilon,4,32,0,128$, where $\epsilon\in\langle4,16\rangle$,
+by [the primary check](math/75-h/eta36.py). It takes raw cycles to raw
+cycles by the shifted map of towers. This uses the initial
+page-two symbol before any incoming second images. The forbidden
+bit 32 of the output therefore gives
+$$
+        Z_\infty(T_{36})\subseteq\langle1,2,16,200\rangle,
+        \qquad [8]=[64]=[128]\text{ on this space}.            \tag{3}
+$$
+In particular (2) and (3) apply to connecting obstructions,
+since a connecting lift extends over the whole tail.
+
+<a id="h-eta36-the-lifts-in-1"></a>
+
+### The lifts in (1)
+
+For $Y_{32}[6]$ use the two indicated units, with optional
+corrections $Y_{33}[4],Y_{33}[16]$. All input cells form an
+antichain. In their upward closure the reached $T$ outputs
+through 35, together with bits 1 and 2 at 36 if reached, form
+an antichain with direct or empty intervals from the inputs.
+Thus the [direct lift argument](math/60-incoming32/#direct-columns-and-partial-lifts)
+applies with the same choices throughout. The two initial columns
+are zero through 33 and both give 8 at 34. At 35 both miss
+bit 32 and the two corrections give exactly 1 and 4. By (2)
+these suffice to make the entire obstruction zero. At 36 all
+four inputs miss bits 1 and 2. The
+[through-36 test](math/73-doubles/#coordinates-through-36)
+makes bit 8 zero for any such partial lift. By (3) only bit 16
+can remain. This is the second column on $Y_{34}[2]$, so a
+correction gives the desired lift.
+
+For $Y_{31}[3]$ use the two initial units and the optional
+corrections $Y_{32}[8],Y_{33}[4],Y_{33}[16]$. The same direct
+interval conditions hold for the outputs through 35. The initial
+units miss every output through 33. Both read one on bit 2 at
+34 and apart from that can reach only bit 8 there. The first
+correction has precisely this column 8. All three miss bit 32
+at 35. Now use (2) and the last two corrections as above.
+
+For use with products, the latter window also checks zero primary
+right product on both initial units at 31 and secondary $Sq^2$
+column $X_{33}[32]$ on each. The unit $Y_{33}[32]$ has zero
+second differential, zero primary right product and secondary
+$Sq^2$ column $X_{35}[32]$. These are direct columns before
+any corrections on the intermediate layer.
+
+<a id="h-eta36-simultaneous-products-from-29"></a>
+
+### Simultaneous products from 29
+
+Take $R a_4$ in $Q(28;29,34;35)$, with $a_4$ the
+[partial class](math/74-theory/cuts.md#two-kinds-of-temporary-doubles)
+starting on $X_{29}[4]$ through 35. Its symbol at 29 is
+$4+\epsilon8$ by the [primary comparison](math/60-targets15/upper.py).
+Subtract the boundary from $X_{27}[16]$ if needed, as in
+[the relative test at 29](#h-adjhopf-the-relative-obstruction-at-29).
+Use a representative on $[29,35]$. The coordinate $[1]y_{31}$
+is additive here and unaffected by connecting changes from 28
+by the [predecessor check](math/73-doubles/#coordinates-through-36).
+Add the second lift of (1) if needed to make it one.
+The obstruction at 36 now has bit 8 zero by that same test.
+As in (3), after a correction from $Y_{34}[2]$ the residual
+obstruction is in $\langle1,2\rangle$.
+
+On these two units both primary products $J,e$ vanish. To see
+why this gives the asserted endpoints, use the connecting test
+$$
+   Q(c;a,b;b+1)\longrightarrow Q(b+1;b+2,b+2;b+3).
+$$
+Take a representative through $b+1$ and read the obstruction at
+$b+2$ on page two. A change at $b+1$ gives a first boundary,
+and a connecting class from $[c,a-1]$ extends through all higher
+layers. Conversely a first boundary is removed by changing
+the layer $b+1$. Thus the kernel consists precisely of the image
+from $Q(c;a,b;b+2)$. The test is natural for shifted tower maps
+and page-two comparisons. In particular it commutes with $J$
+on passing through the accelerated tower. For $e$ one can also
+take the connecting obstruction on the two layers $[36,37]$
+directly. Its product there is the primary right column on
+the lower symbol. Vanishing allows a lift through 37, and the
+chosen null on the initial layer can be kept. This proves the
+claim about both products.
+
+<a id="h-eta36-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/eta36.py
+
+The left test uses the comparison of [§73](math/73-doubles/left.cc)
+through grade 36 with the same operation limit 12. The signed
+tests use the unmodified primary input of [§41](math/41-incoming37/)
+on grades 29 through 41, then the [§73 input](math/73-doubles/end.py)
+restricted to stems 182 through 211 and grades 28 through 36.
+Only the latter test uses chart rows. No undetermined signed
+coefficient is transferred between the two windows.
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-early_boundary"></a>
+
+## The terminal left product and the early fibre boundary
+
+Use the [finite sequence](math/74-theory/finite.md), the
+[finite cuts](math/74-theory/cuts.md) and the hypotheses of the
+[stable test](#h-v). Write $A,B,C$ for the two three-sphere
+towers and the five-sphere tower, with $J:A\to B$ of shift one
+and $H:B\to C$ of shift minus one. Use the accelerated stages for
+the exact sequences. Write $I_s$ for the image from stage $s+1$
+through $s$ and $F^i$ for the kernel of restriction through $i-1$.
+As usual $K=F^{35} I_{35}(200)$ is elementary of rank four and
+$v=X_{35}[21]$. In degree 199 let
+$$
+ D_t=\operatorname{im}\big(\ker J_t\longrightarrow A_{\le21}\big),
+ \qquad
+ D_{33}^\circ=\operatorname{im}
+ \big(\ker J_{33}\cap\operatorname{im}(A_{\le35}\to A_{\le33})
+                 \longrightarrow A_{\le21}\big).
+$$
+Here $\ker J_t=\operatorname{im}\phi_t$ by the finite sequence.
+Put $p=i_{32}$ and $q=i_{34}$ as in the [common low stage](#h-sat),
+where $\delta$ is the contribution to $q$ from grade 23.
+
+<a id="h-early_boundary-the-relevant-quotient"></a>
+
+### The relevant quotient
+
+There is a natural isomorphism
+$$
+ \boxed{\frac{D_{33}^\circ}{D_{34}}\cong
+ \frac{K\cap JI_{34}(199)}{K\cap J(F^{22}I_{34}(199))}.}       \tag{1}
+$$
+This quotient has dimension at most one. It is nonzero precisely
+when $v$ is in the numerator but outside the denominator.
+
+In fact $\ker J_{34}$ lifts through 35. Its obstruction on the
+next layer maps to zero under $J$, which is injective on accelerated
+layers. This gives $D_{34}\subseteq D_{33}^\circ$. For a preimage
+$y\in I_{34}(199)$ of an element of $K$, the restriction of $y$
+through 33 lies in $\ker J_{33}$. Its restriction through 21 is
+therefore in $D_{33}^\circ$, and all of that subgroup is obtained
+this way. Changing the preimage changes the restriction by an
+element of $D_{34}$. Conversely any such change can be made,
+by the one-step lift just proved. The restriction lies in $D_{34}$
+exactly when the preimage can be taken in $F^{22}$. This proves (1).
+
+The [terminal left columns](math/74-theory/finite.md#rank-consequences-for-degree-200)
+put $X_{35}[4],X_{35}[32]$ in the denominator. On the basis
+$1,4,16,32$ of $K$ the stable images under $\sigma H$ at $S(195,34)$
+are $1,0,2,0$, respectively, by the [primary check](math/75-h/early_boundary.py).
+The two second columns out of $S(195,34)$ are both 8 by
+[the stable test](#h-v). A terminal class that vanishes absolutely
+has a connecting representative, hence has zero second column.
+Since $HJ=0$, the numerator is contained in
+$\langle X_{35}[4],X_{35}[32],v\rangle$. This proves the dimension
+and generator assertions.
+
+The full quotient $D_{33}/D_{34}$ is elementary as well. In fact
+every element of $\ker J_{33}$ lifts through 34 by injectivity on
+accelerated layers. Twice that lift belongs to $\ker J_{34}$ since
+$2J=0$. For the difference between the two quotients, the
+obstruction to extending the lift through 35 is defined modulo
+the second images from $Y_{33}$. The [one-step obstruction
+rule](math/74-theory/power.md#an-incoming-space-in-degree-198)
+computes precisely the class in this quotient, including its
+vanishing criterion for the existence of a lift through 35.
+Its values on $\ker J_{33}$ are raw final cycles at $T_{35}$
+modulo $\langle1,4\rangle$. By the [raw bound](#h-eta36) these cycles
+are contained in $\langle1,4,32\rangle$, giving
+$\dim D_{33}/D_{33}^\circ\le 1$, hence
+$\dim D_{33}/D_{34}\le 2$. This bound uses the rank on the
+domain of the restriction to 21, so it requires no independence
+of the obstruction from the choice of representative there.
+
+In particular, if $v$ is a double through 35, its preimage exists by
+[finite exactness](math/74-theory/finite.md#what-passes-through-the-ordinary-comparisons).
+The element in the left side of (1) can be computed from any
+degree-201 class $c$ on $C$ through 33 with obstruction $Hv$ at
+34. It is $(\phi c)|_{21}$ modulo $D_{34}$. Indeed use a
+representative of $v$ on the terminal layer and a null of its
+absolute Hopf image through 34. The pair gives $y$ in the fibre
+with $Jy=v$. Restricting the null through 33 gives one such $c$,
+with fibre boundary $y|_{33}$ up to sign. This is the
+[relative connecting square](#h-hopf-two-relative-observations).
+All other choices differ by a class lifting through 34. A first
+boundary in the obstruction can be absorbed by changing the
+last layer of $c$.
+
+There is also a formula using actual homotopy. Let $g_{32}$ denote
+the actual component of $2a_4+v$ through 35, so
+$$
+         g_{32}=2a_4+v+\epsilon 2a_3,\qquad \epsilon\in\{0,1\}.
+$$
+This is the component in the image of $G/T$ in the
+[cut calculation](math/74-theory/cuts.md#the-rank-formulas).
+If $v$ is a double through 35, $g_{32}$ is an actual double in
+that image by the same calculation. For any actual $x$ with
+$2x|_{35}=g_{32}$ the class of $v$ in (1) is
+$$
+                         (Rx)|_{21}\pmod{D_{34}}.              \tag{2}
+$$
+Indeed $JRx=2x$ on actual groups. The
+[involution lift](math/74-theory/square.md#a-lift-of-a-double-by-an-involution)
+gives preimages under $J$ of $2a_4,2a_3$ starting at 29 and
+33, respectively. Adjusting $Rx$ by these terms gives a preimage
+of $v$ with the same restriction through 21. No equality $JR=2$
+on arbitrary finite groups is used.
+
+<a id="h-early_boundary-removing-the-incoming-rank-at-30"></a>
+
+### Removing the incoming rank at 30
+
+We claim
+$$
+          v\in J(F^{22} I_{34}(199))\quad\Longrightarrow\quad
+                            p+q>\delta .                       \tag{3}
+$$
+Choose a preimage $y$ and lift it through 35. By
+[prefix saturation](math/74-rank/prefix.md#vanishing) all its
+symbols through 27 can be removed. Thus take its representative
+on $A[28,35]$ and form $a=Jy$ on $B[29,36]$. This agrees with
+$v$ absolutely through 35. There is consequently a degree-201
+class $z$ on $B$ through 28 with
+$$
+                  \partial z=a-v\quad\text{on } B[29,35].    \tag{4}
+$$
+We first show that $z|_{22}\in B_{22}(31)$ in the notation of
+[the common low stage](#h-sat). This means exactly that $a$
+vanishes in $B[23,31]$.
+
+* Work first with the image $Q(28;29,35;36)$ of
+  [the relative comparison](math/66-hidden19/#retaining-three-layers).
+  Use an ordinary representative on $[29,36]$. Its symbol at
+  29 lies in $\langle8,16\rangle$ by the
+  [seventh differential](math/60-stable29/) and the
+  [page-four calculation](math/52-middle/). Remove those symbols
+  by the connecting classes from 26 and 27
+  [used at 29](math/70-grade21/#the-same-coefficient-at-the-incoming-test-at-30).
+  They vanish in $B[24,35]$.
+* The remaining symbol at 30 is a combination of $3,4,16,32,64$
+  by the [third tests](math/52-middle/#the-next-possible-start).
+  Its primary $R$ image is zero in $A[24,30]$. Indeed $R=qH$
+  after the classifying-space comparison and $HJ=0$ on the
+  accelerated intervals. Apply this to $Q(24;29,30;36)$ and
+  pass through the relative comparisons. The removals just made
+  do not change this image. On the terminal symbol the image is
+  $3$ modulo 16 for the input 3 and a multiple of 16 on all
+  other inputs by [the primary tests](math/56-reserve/).
+  Bit 1 of $Y_{30}$ cannot occur in a boundary on $[24,30]$
+  by [the common projection at 26 and 30](math/70-grade21/#the-common-projection-at-26-and-30).
+  Thus the coefficient of 3 is zero.
+* Remove $4,16,32,64$ by the
+  [four incoming classes](math/44-doubling/through28.md#a-fourth-incoming-direction-at-30)
+  starting at 23 or later. At 31 the remaining symbol is 0 or 6
+  since the lift exists through 34. Remove 6 by the connecting
+  class from $Z_{29}[1]$, as in [the same third tests](math/52-middle/#the-next-possible-start).
+
+All removals are invisible on $B[23,31]$, which is enough to
+prove the assertion. The last comparison only uses the image
+of $[29,36]$ in $[23,31]$. In particular no vanishing in an
+ordinary relative group is inferred solely from vanishing in
+an absolute group.
+
+Now if $p+q=\delta$, then $B_{22}(31)=B_{22}(34)$.
+Choose $z_0$ through 34 matching $z$ through 22. It may be taken
+through 35 after changing the lift at 33. Indeed the absolute
+incoming space at $X_{35}$ has dimension three, exhausted by
+the second images $2,8,64$ from 33. This adjustment can also be
+made directly by the positive-gap comparison of the restriction
+images $B_{22}(34)=B_{22}(35)$.
+
+Applying $\sigma H$ to (4) and restricting the obstruction problem
+to the prefix through 25 gives
+$$
+     \partial\big((\sigma H z)|_{25}\big)=\sigma Hv
+                         \quad\text{on }L[26,34],             \tag{5}
+$$
+where $L$ is the stable tower. Here $Ha=0$ on the indicated
+relative interval, and the terminal class is independent of sign.
+The right hand side is nonzero by [page-nine survival](#h-v)
+and zero through 33. On the other hand $z-z_0$ through 28 has
+a representative on $B[23,28]$ and $\sigma H z_0$ extends through
+34. Thus $(\sigma Hz)|_{25}$ lies in $D+E$ in the
+[terminal obstruction argument](#h-c24-the-terminal-obstruction).
+Every such element lifting through 33 lifts through 34. This
+contradicts (5) and proves (3).
+
+<a id="h-early_boundary-a-criterion-using-only-the-incoming-rank-at-32"></a>
+
+### A criterion using only the incoming rank at 32
+
+With the [late lifts](#h-eta36), (3) strengthens to
+$$
+   \boxed{v\in J(F^{22}I_{34}(199))\quad\Longleftrightarrow\quad
+                              p=1.}                             \tag{6}
+$$
+First suppose that the stable Hopf image of $u$ through 34 is
+zero on $L[26,34]$. If $p=0$ then $B_{22}(31)=B_{22}(33)$, so we can match
+$z$ by $z_0$ through 33. Its obstruction over $[34,35]$ extends
+over the entire tail. At $X_{34}$ its symbol lies in
+$\langle1,12,6\rangle$ by [the incoming bound](math/65-incoming34/).
+Remove the first two directions by second images from 32.
+If needed subtract $u$ through 37. The remaining difference
+starts at 35 and lifts through 37. Its symbol at 35 lies in the
+kernel of the second column, spanned by $2,8,64,32$ by
+[the cut calculation](math/74-theory/cuts.md#two-kinds-of-temporary-doubles).
+These all have zero stable Hopf column. For this calculation take
+the image of $[34,37]$ in $[27,35]$, changing the lift by
+connecting classes from 32, and then use $\sigma H$ to $[26,34]$.
+Thus $\partial((\sigma H z_0)|_{25})=0$ on $L[26,34]$. The
+same contradiction with (5) proves the forward implication.
+
+For the stable vanishing take the [lift](#h-eta36) of $Y_{32}[6]$
+through 36. Its right product $e$ through 35 admits a lift over
+37 by the one-step rule. The [right product calculation](math/52-high/#a-boundary-at-32-forces-one-at-34)
+gives $X_{34}[6]$ on lifting off layer 33. Its difference from
+$u$ again starts at 35 and lifts through 37, hence has zero stable
+Hopf column. But $\sigma H$ of this right product equals
+$\eta\,\sigma H$ of the original lift by naturality.
+It is zero by the [stable vanishing](#h-period-removing-all-later-bottom-changes)
+from $L[31,34]$ to $L[28,34]$, hence also to $L[26,34]$.
+Use the image of $[31,34]$ in $[30,33]$ to evaluate the shifted
+stable product. This uses neither a preferred representative
+through 34 nor a comparison of unshifted raw groups.
+
+For the converse take the [lift](#h-eta36) of $Y_{29}[4]$ through
+35 with bit 1 set at 31 in the coordinates of [§73](math/73-doubles/),
+whose left product lifts through 37. The
+[left product calculation](math/74-theory/a29.md#retaining-the-correction)
+gives $Jy=u$ absolutely through 34. To justify this use of the
+calculation, the lift of $y$ through 35 already covers the three
+relative image groups there. The through-36 test on $y$ is used
+to obtain bit 1 at 31, supplied here by the choice of lift.
+The removal at 33 uses only the lift of $Jy$ through 36, since
+the third columns detect the two remaining losses. The coherent
+Moore argument uses $y$ only through 33. Finally the lift of $Jy$
+through 37 makes its difference from $u$ through 35 a multiple
+of $2a_3$ by the [cut calculation](math/74-theory/cuts.md).
+Consequently $u\in J(F^{29}I_{34}(199))$.
+
+If $p=1$ there is no surviving grade 32 or 33 and $g_{32}$ is
+supported on grade 34 through 35. That actual image has dimension
+at most one and is spanned by $u$ modulo $2a_3$. The two temporary
+doubles have left preimages from 29 or later, proving the converse.
+In particular $F^{22}$ in (6) can equally be replaced by $F^{29}$.
+Combining (1) and (6) with finite exactness gives
+$$
+  \boxed{D_{33}^\circ\ne D_{34}\quad\Longleftrightarrow\quad
+       p=0\ \text{and}\ Hv=0\ \text{absolutely through 34}.}
+$$
+
+<a id="h-early_boundary-consequences-for-doubles"></a>
+
+### Consequences for doubles
+
+If $v$ is a double through 35 and $p=0$, (1) and (6)
+show that $D_{33}^\circ/D_{34}$ has dimension one and that (2)
+is its generator for every actual half of $g_{32}$. In particular
+every such half starts at most at 19 by
+[the prefix vanishing](math/74-rank/prefix.md#vanishing).
+A half starting at 22 or later even on the relative interval would
+supply a preimage in $F^{22}I_{34}$ by the
+[filtered involution lift](math/74-theory/square.md#a-lift-of-a-double-by-an-involution).
+
+An upper bound $D_{33}^\circ=D_{34}$ would consequently exclude
+every row whose last two letters are $CC$ or $CI$. These rows
+require $p=0$ and $v$ a double by the [pinch ranks](math/74-theory/cuts.md).
+The [rank replay](math/75-h/early_boundary.py) gives 36 pairs under this
+condition, including 22 on the zero branch. It also checks the
+intermediate count of 37 pairs obtained by excluding $CC$ alone.
+No such upper bound on $D_{33}^\circ$ is assumed.
+
+Run the following from the repository root.
+
+    python3 -B math/75-h/early_boundary.py
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-two_products"></a>
+
+## A right preimage of the terminal class and its left product
+
+Use the [relative lifts](#h-eta36), the [finite cuts](math/74-theory/cuts.md)
+and the [left product criterion](#h-early_boundary). Let $e$ be
+right composition by the suspended Hopf map and $J$ the shifted
+left product. We use ordinary inclusive intervals $P[a,b]$, with
+comparisons through [relative image groups](math/66-hidden19/#retaining-three-layers)
+when needed. Then there exists a class $y$ of degree 199 on
+$P[31,35]$ whose initial symbol is $Y_{31}[3]$ and which satisfies
+$$
+      \boxed{ey=v\quad\text{in }\pi_{200}P[31,35],\qquad
+             Jy=2a_4+u\quad\text{absolutely through }35.}      \tag{1}
+$$
+The two equations use the same input in $I_{34}(199)$ on passing
+to absolute stages. In particular
+$$
+            v\in e(F^{31}I_{34}(199)),\qquad
+            v\notin e(F^{32}I_{34}(199)).                       \tag{2}
+$$
+The restriction of $y$ through 31 has no absolute lift through 36.
+No vanishing of the pullback of $v$ to the Moore source is inferred
+from membership in the right image.
+
+<a id="h-two_products-the-right-product"></a>
+
+### The right product
+
+Start with the [lift of $Y_{31}[3]$](#h-eta36-the-lifts-in-1).
+Its obstruction $r$ at $T_{36}$ has bit 8 set by the
+[through-36 test](math/73-doubles/#coordinates-through-36).
+It is a raw final cycle, so bits 64 and 128 are also set by
+[the raw bound](#h-eta36-two-small-spaces-of-obstructions).
+The primary right product of $r$ is $Y_{37}[128]$. Thus
+$$
+                        \partial(ey)=Y_{37}[128]               \tag{3}
+$$
+over $[36,37]$. Indeed the product on the two-layer obstruction
+is its primary right column, and a change at 36 gives no first
+scalar in ordinary coordinates. Equivalently use the
+[one-step rule](#h-right-filtration-shift-and-the-last-obstruction).
+For any $y$ starting at 32 or later, in contrast, the same test
+makes bit 8 of its obstruction zero and hence (3) zero. The
+[terminal obstruction](math/74-theory/cuts.md#two-kinds-of-temporary-doubles)
+of $v$ is 128, proving the exclusion in (2).
+
+By the [three-layer composition test](math/52-high/#a-boundary-at-32-forces-one-at-34)
+the product $ey$ starts at 34. Its primary column at 32 is zero,
+the two secondary columns at 33 both equal 32 by the
+[direct check](#h-eta36-the-lifts-in-1), and the primary columns
+out of 32 vanish. The product lifts through 36, so its symbol at
+34 is in $\langle1,12,6\rangle$. Subtract the connecting classes
+from $Z_{32}$ for $1,12$, invisible on $[31,35]$. Remove 6 if
+needed by subtracting the right product of the
+[lift of $Y_{32}[6]$ through 36](#h-eta36) from $ey$.
+This means changing $y$ by that lift through 35. The correction
+to $ey$ lifts through 37, so (3) remains unchanged.
+
+The resulting product is supported at $X_{35}$. The second
+columns there imply that its symbol differs from 21 by a
+combination of $2,8,64,32$. The first three are second images
+from $Z_{33}$ and vanish in the interval. To remove 32 adjust
+$y$ by a lift of $Y_{33}[32]$ through 35. The second column on
+this unit is zero, the primary right column vanishes and the
+secondary right column is $X_{35}[32]$ by the same direct check.
+Use zero on the intermediate bottom layer for the lift, or
+remove any primary addition of 64 by the indicated second images.
+This proves the first equality of (1).
+
+A lift of $y|_{31}$ absolutely through 36 would give a relative
+representative starting at 31 and lifting through 36. Its symbol
+can differ by an incoming boundary, but no such boundary has
+bit 1 by [§62](math/62-lambda/). The
+[through-36 test](math/73-doubles/#coordinates-through-36)
+again gives bit 8 nonzero on its obstruction at 36, a contradiction.
+
+<a id="h-two_products-matching-the-left-product"></a>
+
+### Matching the left product
+
+Take $y'$ from the [simultaneous lift at 29](#h-eta36-simultaneous-products-from-29)
+and make the normalization in the
+[comparison of the two products](math/74-theory/a29.md#retaining-the-correction)
+before using $y'$. This subtracts the necessary multiples of
+$R(X_{30}[3])$ and the connecting class from $X_{28}[4]$. Their
+left images lift through the tail and vanish absolutely, and
+the two subtractions miss bit 1 at 31. In particular the
+normalized left product still lifts through 37 and agrees with
+$u$ absolutely through 34. Consider
+$$
+                         b=Jy-2a_4-Jy'.
+$$
+This difference is taken first in the image on $[29,35]$ of
+$[30,36]$. The products are defined there by retaining their
+inputs in $Q(28;29,34;35)$. Its Hopf image is zero on $[28,34]$.
+For the left products this is the finite exact sequence on fibres.
+For $2a_4$ use [the relative sign argument](#h-v-stable-image-and-the-relative-comparison)
+without stabilization. On the accelerated interval $[29,35]$
+one may represent the shifted double by the unshifted double of
+the original lift there.
+
+We verify that $b$ starts at 33 after adjoining 29, keeping the
+lower endpoint. Retain the class $b_0$ on $[29,32]$ given by
+the connecting lift of $Z_{28}[8]$ in the
+[comparison of the two products](math/74-theory/a29.md#retaining-the-correction).
+That calculation puts $Jy'=b_0$ through 32 on this interval.
+The [partial double calculation](math/52-middle/#removing-the-boundary-and-allowing-all-corrections)
+shows that $2a_4-b_0$ starts at 32 on the same interval, with
+test $[5]=1$. Indeed the matching of the two symbols 64 at 30
+uses the very same boundary, and the argument for the corrections
+uses only layers from 30 onward. The sign of $b_0$ is immaterial
+here. The double of any representative of $Z_{28}[8]$ through
+29 has a representative on 29 whose connecting image
+vanishes on $[29,32]$.
+
+By [the left columns](math/73-doubles/#finishing-the-comparison)
+$Jy$ has initial symbol $X_{32}[12]$, also with $[5]=1$.
+The difference at 32 lifts through 34, and the kernel of this
+test in the second kernel is exhausted by boundaries from 29
+and 30 by [§52](math/52-middle/#passing-to-the-grade-model).
+This proves the stated vanishing through 32. The calculation
+uses $Q(29;30,32;34)$, precisely the relative image group in
+the left product comparison.
+
+Starting at 33, the two third losses are excluded since $b$
+lifts through 36. The remaining directions $8,32,64$ are removed
+by the [connecting lifts from 29 and 31](math/74-theory/a29.md#retaining-the-correction).
+Use the ordinary representative lifting through 36. At 34 remove
+$1,12$ by the second boundaries from 32. A remaining symbol 6
+would make $H X_{34}[6]$ vanish on the five-sphere interval
+$[28,33]$, since the Hopf image of $b$ is zero there. This is
+impossible by [fifth-page survival](math/74-theory/j34.md). Thus
+$b$ starts at 35. In this last test take the image of $[34,36]$
+in $[29,34]$ and then apply $H$. The change of lower endpoint
+to 29 preserves all the removals used above.
+
+Absolutely $b$ is consequently in $K\cap JI_{34}(199)$. By
+[the terminal calculation](#h-early_boundary-the-relevant-quotient)
+it belongs to the span of $4,32,v$. Its obstruction over $[36,37]$
+misses bit 128. Indeed $Jy'$ lifts through 37, $2a_4$ has
+obstruction 128, and the obstruction of $Jy$ is $Jr$ with bit
+128 set by [the primary columns](#h-eta36-two-small-spaces-of-obstructions).
+Only $v$ in this list has that bit. Consequently $b$ lies in
+the span of $4,32$. The absolute product $Jy'$ agrees with $u$
+modulo 32 by [the left product criterion](#h-early_boundary).
+Finally adjust $y$ by terminal inputs $Y_{34}[2],Y_{34}[16]$.
+Their [left products](math/74-theory/finite.md#rank-consequences-for-degree-200)
+span $4,32$ modulo second images, and their [primary right products](math/75-h/early_boundary.py) vanish. They lift
+through 35 by minimality. This proves (1).
+
+<a id="h-two_products-an-absolute-intersection-test"></a>
+
+### An absolute intersection test
+
+Let $P=I_{34}(199)$, and $Q$ be the image of degree 200
+through 35 in degree 200 through 34, namely $I_{34}(200)$.
+Equations (1) give
+$$
+  v\in 2A_{35}(200)\quad\Longleftrightarrow\quad
+                   y|_{34}\in RQ+\ker(e:P\to I_{35}(200)).
+$$
+This follows from $eR=2$ on the image groups
+[with the endpoint shifts](math/74-theory/matching.md#products-on-the-image-groups).
+The entire coset in this test matters. If $p=0$, then $Jy$
+already has a nonzero test $[5]$ through 32, whereas $ey$ is
+zero there. Thus a proof that $JR=eR$ on these finite images
+would exclude $y$ itself from $RQ$ in that case. It would not
+by itself decide the intersection with the coset.
 
 [Back to the proof index](#proof-index)

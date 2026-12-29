@@ -220,7 +220,8 @@ def verify(F):
     U = ordinary()
     S = Primary(Resolution(data/'lin38.res',180,198).d)
     pu = secondary(U,189,203,20,28,True)
-    ps = secondary(S,188,198,20,27,False)
+    # An equation ending in stem m can pass through m+1 via a scalar.
+    ps = secondary(S,188,197,20,27,False)
     a,b = (194,24,0),(196,25,1)
     P = [((195,23,1),a,3),((198,23,0),a,1),((198,23,2),a,1)]
     R = [((195,24,3),b,3),((199,24,1),b,2)]

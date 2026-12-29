@@ -121,6 +121,8 @@ of operation degree through 12, using degree 202 and layer 27 as
 upper cutoffs. The signed secondary equations through degree 7
 use the [ordinary strip](../44-doubling/) on stems 189 through 203
 and layers 20 through 28 and the stable resolution on stems
-188 through 198 and layers 20 through 27. On the ordinary side
+188 through 197 and layers 20 through 27. The stable input retains
+stem 198 for intermediate terms, since a last scalar can lower the
+stem by one. On the ordinary side
 only constant second columns are imposed. The stable side uses
 no chart equations.
