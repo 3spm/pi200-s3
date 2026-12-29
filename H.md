@@ -311,6 +311,8 @@ PY
 - [The inputs at 16 and 17](#h-a28x16)
 - [The right product giving mask 272 in degree 200](#h-a28nu15)
 - [The five initial symbols at 14](#h-a28sigma14)
+- [Determining the last initial symbol at 17](#h-a28x17)
+- [The first hidden coefficient at 14](#h-a28mixed14)
 - [The stabilized Hopf obstruction in stem 194](#h-b30ob)
 - [Relative eta products through 37](#h-eta36)
 - [The terminal left product and the early fibre boundary](#h-early_boundary)
@@ -10968,5 +10970,134 @@ From the repository root run
 
 The script also accepts `--window primary`, `--window early` and `--window late` separately.
 The [driver](math/75-h/a28sigma14.py) uses the primary comparison of [§60](math/60-targets15/upper.py). The early calculation uses the [§71](math/71-unit2/) chart on stems 175 through 205 and grades 9 through 21 with widths 19, 18, 16, 14, 12, 10. It incorporates the second parameters 2, 5, 6 of [§69](math/69-incoming/) and the third parameter 1158 of [§71](math/71-unit2/). The late calculation uses the [§70](math/70-grade21/) chart on stems 177 through 207 and grades 20 through 32 with two additional widths 8 and 6. Both calculations use the primary cutoff 21 and the relations of [§67](math/67-chi/).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a28x17"></a>
+
+## Determining the last initial symbol at 17
+
+Use the assumptions and notation of [the preceding reduction](#h-a28x16).
+Let $x$ be any degree-200 class initially $X_{17}[1+64t]$ through 27.
+Such a lift for one bit $t$ was obtained there. Then
+$$
+           t=0,\qquad 2x|_{21}=0,\qquad
+           ex|_{19}=Z_{19}[6].
+$$
+In the last equality the right side denotes the image of the terminal
+symbol. The same doubling vanishing holds for every lift starting at
+grade 18 or later.
+
+<a id="h-a28x17-a-projection-through-21"></a>
+
+### A projection through 21
+
+In the first diagram of [the preceding reduction](#h-a28x16-replay)
+retain the inputs $X_{17}[1],X_{17}[64]$. Their scalar rows to
+$Y$ through 21 are zero. Take the two lifts through 21 in the
+upward closure. Read both doubles through 21 with no auxiliary
+input and read the right product by $\eta$ of the first lift through 19.
+The [signed check](math/75-h/a28x17.hpp) gives
+$$
+ \begin{array}{c|cc}
+ \text{input}& \text{double}&\text{right product} \\ \hline
+ X_{17}[1]&0& Z_{19}[6]\\
+ X_{17}[64]&X_{21}[8]&
+ \end{array}
+$$
+by the $Sq^1$ and $Sq^2$ entries respectively. In each calculation
+the contributing inputs and reached outputs form separate antichains,
+and the intervening intervals are direct or empty.
+
+Subtract the sum of these short lifts with coefficients $1,t$ from
+the restriction of $x$ through 21. The difference lifts from 18
+through 21, so its symbol at 18 is in the
+[third kernel](math/60-targets15/#why-grade-18-lifts-one-step-farther)
+$\langle1,8,16\rangle$. No output in stem 200 through 21 or
+stem 201 through 19 lies above these three units or any later input
+in stem 200. Thus the difference has zero double through 21 and zero
+right product through 19. Equivalently take the downward closure of
+all outputs in the relevant stem. Any possible input there has
+zero coefficient at 18, and one can take the top null
+with no auxiliary input.
+
+It follows that $2x$ through 21 is the image of $tX_{21}[8]$.
+Since $2x$ extends through 27, the same terminal symbol admits
+a raw lift through 27. Indeed its obstruction into the fibre on
+grades 22 through 27 agrees by naturality with the obstruction
+of its image through 21. The latter obstruction is zero.
+[The failure through 27](math/42-two-obstructions/) forces $t=0$.
+This also proves the product statement.
+
+<a id="h-a28x17-two-consequences-at-the-high-cutoff"></a>
+
+### Two consequences at the high cutoff
+
+First the tested obstruction of $x$ at $Y_{28}$ can be studied,
+modulo the one from $X_{19}[16]$, on a class whose eta product
+starts at 22 or later. Subtract the lift on $X_{17}[98]$ through
+28 from [the comparison at 16](#h-a28x16-two-comparisons-from-degree-201).
+Its absolute right product by $\eta$ through 19 is also $Z_{19}[6]$ by
+[the common cone calculation](#h-at21-two-comparisons-on-the-same-partial-class)
+after the connecting correction from $W_{16}[2]$. This applies to
+the longer lift since a difference through 21 starting at 18 has
+zero product through 19. The resulting product lifts through 28
+and starts at 20. Its only possible initial symbol is 32, removable
+by the product on $X_{19}[16]$ through 27. At grade 21 there are
+only connecting symbols to remove. This is
+[the reduction from 20](#h-at21-reduction-to-one-moore-product).
+All changes to the product by connecting representatives preserve
+its absolute class.
+
+Second, if $[6]$ at $Y_{28}$ is nonzero on any source starting at
+grade 16 or later, then $t_{27}=0$ in the
+[joint notation](math/74-rank/joint.md). Indeed by the reduction
+it suffices to consider this $x$ or a lift starting at grade 18
+or later. The double vanishes through 21 in either case. It
+vanishes through 23 by the [finite exclusions at 22 and 23](math/74-rank/joint.md#finite-doubles-through-27).
+Together with the two compulsory crossings from grades 22 and 24
+we obtain three independent doubles through 27, all zero through
+23. Independence follows from the three bits $[6],[16],[8]$
+by the [relative doubling test](math/74-rank/relative.md#reading-the-two-ranks).
+The kernel in question has dimension $3-t_{27}$, proving the claim.
+In particular, if $t_{27}=1$ then any additional arrival at
+$Y_{28}$ must come from grade 15 or earlier.
+
+<a id="h-a28x17-replay"></a>
+
+### Replay
+
+Run `python3 -B math/75-h/a28x17.py` at the repository root.
+This uses the identical first signed window and stage equations
+as [the previous checker](math/75-h/a28x16.py).
+
+[Back to the proof index](#proof-index)
+
+---
+
+<a id="h-a28mixed14"></a>
+
+## The first hidden coefficient at 14
+
+Let $x$ be an ordinary degree-200 class starting at 13 with initial symbol in $\langle 4,16\rangle$, admitting a lift through 16. Its $R$ image through 14 has a representative starting at 14 with bit 32 zero. This holds on $Q(12;13,14;15)$, so connecting ambiguity from layer 12 is allowed.
+
+For the computation use the marked fibre construction of [§75-h](#h-mixed_scalar), now with the degree-lowering map $R$ in place of the stable comparison. Use the accelerated fibre
+$$
+ K_j=\operatorname{fib}\left(\Omega^{d+1} U_j\longrightarrow
+       \Omega^{d+1} U_{j-2}\xrightarrow R \Omega^d U_{j-2}\right)
+$$
+with the loop shifts of [§74-theory](math/74-theory/power.md) and degree $n$ read on $\pi_{n-d-1} K_j$. The resulting fibre has two ordinary blocks. A unit $U(n,s)$ of the second block occurs at degree $n$ and layer $s+2$. Its primary matrix is the pure matrix and the off-diagonal second columns are the primary $R$ comparison. Only arrows from the first block to the second are allowed across the blocks.
+
+The second obstruction on either input in the first block is zero in both blocks by §45-no15 and §60-targets15. Read the third obstruction in the second block at layer 16, projected to $Y_{14}[32]$. In the signed calculation the tested cell has **no incidence** from either initial input. It has none from either block of degree 200 at layer 14, or from either block of degree 199 at layer 15. This last check also rules out a carry on the last $Sq^1$. Thus the value is zero including all changes by $R X_{14}$ and $d_2 X_{12}$. The scalar test of [§75-h](#h-mixed_scalar-the-scalar-test) gives the assertion for any sum of the two inputs. Connecting changes from 12 lift over the whole tail.
+
+<a id="h-a28mixed14-replay"></a>
+
+### Replay
+
+    python3 -B math/75-h/a28mixed14.py
+
+This uses §60-targets15 for the comparison on stems through 204, §45-no15 for the two primary blocks and their second columns, and the three known second parameters of §69-incoming. The marked calculation has stems 188 through 204 and grades 11 through 18 with widths 13, 12 and 10.
 
 [Back to the proof index](#proof-index)
