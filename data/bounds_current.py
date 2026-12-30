@@ -71,7 +71,8 @@ RANK21 = {**LAMBDA, (-1, 0): -21}
 INCOMING19 = {**RANK21, (1, 2): 34, (1, 3): 38, (-1, 3): -6, (-1, 1): -16, (0, 1): 5}
 PRODUCTS = {**INCOMING19, (-1, -1): -24}
 RANK_ONE = {**PRODUCTS, (-1, -1): -25, (-1, 0): -22, (-1, 1): -17, (-1, 3): -7}
-BOUNDS = {**RANK_ONE, (-1, -1): -26}
+NO29 = {**RANK_ONE, (-1, -1): -26}
+BOUNDS = {**NO29, (-1, -1): -27, (-1, 0): -23, (-1, 1): -18, (-1, 3): -8}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -540,11 +541,19 @@ def rank_one_restrictions():
     return rows
 
 
-def current_restrictions():
+def no29_restrictions():
     rows = rank_one_restrictions()
     # Section 75 excludes A29. With r=1 this gives U <= 2+i34.
     # The sum from 13 through 35 counts 17 original losses plus U.
     model['extra'](rows, 'no extra rank at 29', 19,
+                   model['acc']('z', 13, 35), (-1, ['i34']))
+    return rows
+
+
+def current_restrictions():
+    rows = no29_restrictions()
+    # A_28.md gives A28 = 0. Only A30 and A32 remain, with A32 <= i34.
+    model['extra'](rows, 'no extra rank at 28 or 29', 18,
                    model['acc']('z', 13, 35), (-1, ['i34']))
     return rows
 
@@ -803,7 +812,8 @@ def check(generate=False):
             ('duals_incoming19.json', incoming19_restrictions(), INCOMING19, 49),
             ('duals_products.json', product_restrictions(), PRODUCTS, 46),
             ('duals_rank_one.json', rank_one_restrictions(), RANK_ONE, 40),
-            ('duals.json', current_restrictions(), BOUNDS, 36)]:
+            ('duals_a29.json', no29_restrictions(), NO29, 36),
+            ('duals.json', current_restrictions(), BOUNDS, 30)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -815,11 +825,11 @@ def check(generate=False):
         if generate:
             path.write_text(json.dumps(duals, indent=1) + '\n')
     assert remaining == {(a, b) for b in range(6)
-                         for a in range(max(26-b, 22), min(33-b, 34-2*b, 38-3*b)+1)}
+                         for a in range(max(27-b, 23), min(33-b, 34-2*b, 38-3*b)+1)}
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 36 and len(excluded) == 751
+    assert len(allowed) == 30 and len(excluded) == 757
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

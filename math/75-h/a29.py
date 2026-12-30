@@ -57,9 +57,11 @@ def check():
     assert all(r[4:8] == (1,1,1,1) for r in old if r[:2] in previous-current)
     assert current == {(a,b) for b in range(6)
                        for a in range(max(26-b,22), min(33-b,34-2*b,38-3*b)+1)}
+    # Compare the CSV only after both proved exclusions.
+    latest = {r[:2] for r in rows if not r[4]}
     with (here.parents[1]/'data/allowed.csv').open() as f:
         actual = [tuple(map(int,line)) for line in list(csv.reader(f))[1:]]
-    assert actual == [(a,b,a+b,a+2*b,a+3*b) for a,b in sorted(current,key=lambda p:p[::-1])]
+    assert actual == [(a,b,a+b,a+2*b,a+3*b) for a,b in sorted(latest,key=lambda p:p[::-1])]
     print('PASS 837 signatures, 621 pair/state choices, 36 pairs')
     print('Removed', sorted(previous-current))
 

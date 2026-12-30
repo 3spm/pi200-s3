@@ -243,7 +243,7 @@ def main(generate=False):
 
     # Section 75 excludes the extra rank at 29. The late refinements
     # are kept above as the input to the historical conditional tests.
-    no29 = bounds['current_restrictions']()
+    no29 = bounds['no29_restrictions']()
     assert no29.keys()-final_rows.keys() == {'no extra rank at 29'}
     witnesses = defaultdict(list)
     for pair, values in late.items():
@@ -257,11 +257,27 @@ def main(generate=False):
             witnesses[pair].append(sig)
     present = sorted(witnesses, key=lambda ab: ab[::-1])
     assert set(current)-set(present) == {(22,3),(23,2),(24,1),(25,0)}
-    with (DATA / 'allowed.csv').open() as f:
-        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
     summary, rows = summarize(present, witnesses)
     assert len(rows) == 838 and sum(r[2] for r in summary[1:]) == 621
     print('PASS 36 pairs, 621 pair/state choices, 837 checked lifts with A29 = 0')
+
+    # Retain the witnesses on the surviving branch before projection.
+    both = bounds['current_restrictions']()
+    assert both.keys()-no29.keys() == {'no extra rank at 28 or 29'}
+    filtered = defaultdict(list)
+    for pair in present:
+        for sig in witnesses[pair]:
+            if sig[2]:
+                continue
+            verify_witness(both, pair, sig)
+            assert sum(pair) >= 27+sig[-1]
+            filtered[pair].append(sig)
+    present = sorted(filtered, key=lambda ab: ab[::-1])
+    with (DATA / 'allowed.csv').open() as f:
+        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    summary, rows = summarize(present, filtered)
+    assert len(present) == 30 and len(rows) == 406 and sum(r[2] for r in summary[1:]) == 378
+    print('PASS 30 pairs, 378 pair/state choices, 405 checked lifts with A28 = A29 = 0')
 
 
 if __name__ == '__main__':

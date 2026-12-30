@@ -1,4 +1,4 @@
-"""Check both conditional projections. This script does not fix A28."""
+"""Check the consequences of A28 = 0 and retain the other branch for comparison."""
 from collections import Counter
 import a29
 import w
@@ -29,9 +29,45 @@ def branches():
                     yield A28, ((a, b), (t27, t31, t35, t27 + t31 + t35), h, S30)
 
 
+def staircase():
+    """One explicit refined witness for each surviving pair."""
+    for b in range(6):
+        state = 'C' * b + 'I' * (5-b)
+        if b < 5:
+            yield state, 1, 1
+        yield state, 1, 0
+        for i in (2, 0, 1, 3, 4):
+            if state[i] == 'I':
+                state = state[:i] + 'S' + state[i+1:]
+                yield state, 1, 0
+        if 1 <= b <= 4:
+            positions = (0, 1, 3, 4)[:b]
+            yield ''.join('C' if i in positions else 'S' for i in range(5)), 0, 0
+
+
+def check_staircase(current):
+    joint = {(state, m, n): (a, b)
+             for a, b, state, _, left, _, m, n, *_ in a29.signatures()
+             if not left}
+    visited = set()
+    for state, m, n in staircase():
+        pair = joint[state, m, n]
+        assert pair not in visited
+        visited.add(pair)
+        u = int(state[0] == 'S')
+        s = int(state[2] == 'S')
+        h = state[2:].count('S')
+        assert u <= m*s  # u = v, w = 0 in the joint rank formula.
+        t = 1 - n + s
+        assert 2-m-n <= t <= 1+s
+        assert (pair, (1, t, h-s, 1+t+h-s), h, s) in current
+    assert visited == {pair for pair, *_ in current} and len(visited) == 30
+    print('PASS one explicit refined witness for each of the 30 pairs')
+
+
 def check():
     rows = list(branches())
-    assert Counter(row for _, row in rows) == Counter(w.possibilities())
+    assert Counter(row for _, row in rows) == Counter(w.possibilities(before28=True))
     pairs = {row[0] for _, row in rows}
     assert len(rows) == 1086 and len(pairs) == 36
     removed = [
@@ -46,7 +82,10 @@ def check():
         print('If A28 =', rank, 'then', len(branch), 'rows and', len(keep), 'pairs')
         print('Excluded in this branch', sorted(pairs - keep))
     assert removed[0].isdisjoint(removed[1])
-    print('PASS union of both branches has 36 pairs')
+    assert Counter(row for rank, row in rows if rank == 0) == Counter(w.possibilities())
+    assert {p for p, _, _, _ in w.possibilities()} == pairs - removed[0]
+    check_staircase(set(w.possibilities()))
+    print('PASS A28 = A29 = 0 leaves 30 pairs')
 
 
 if __name__ == '__main__':

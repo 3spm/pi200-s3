@@ -6,13 +6,15 @@ if not __debug__:
     raise RuntimeError('Run with assertions enabled')
 
 
-def possibilities(*, historical=False):
+def possibilities(*, historical=False, before28=False):
+    """Yield current witnesses, or the 40-pair or 36-pair checkpoints."""
+    assert not (historical and before28)
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
         for row in csv.DictReader(f):
             a,b,r,A28,A29,A30,A32 = (
                 int(row[k]) for k in ('a','b','r','A28','A29','A30','A32'))
-            if A29 and not historical:
+            if not historical and (A29 or (A28 and not before28)):
                 continue
             state = row['state']
             S30 = int(state[2]=='S')
@@ -44,10 +46,13 @@ if __name__=='__main__':
     rows = list(possibilities())
     old = list(possibilities(historical=True))
     assert len(old)==1366 and len({r[0] for r in old})==40
-    assert len(rows)==1086 and len({r[0] for r in rows})==36
+    past = list(possibilities(before28=True))
+    assert len(past)==1086 and len({r[0] for r in past})==36
+    assert len(rows)==411 and len({r[0] for r in rows})==30
+    assert all(t[0] == 1 for _,t,_,_ in rows)
     assert all(sum(p)>=26+t[3] for p,t,_,_ in rows)
-    for i, expected in [(1,[17,24,24]), (3,[9,14,15,14,11,8])]:
+    for i, expected in [(1,[12,18,19]), (3,[0,9,14,14,11,8])]:
         counts = [len({p for p,t,h,s in rows if t[i]==k}) for k in range(len(expected))]
         assert counts==expected
         print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
-    print('PASS 1086 refined rows, projection to 36 pairs with A29 = 0')
+    print('PASS 411 refined rows, projection to 30 pairs with A28 = A29 = 0')

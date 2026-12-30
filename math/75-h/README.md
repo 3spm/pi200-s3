@@ -17,38 +17,41 @@ images is $h$. The value of $h$ remains open.
 
 ## Consequences for pairs
 
-The [count](count.py) uses the 837 rows with [$A_{29}=0$](a29.md) among the 981 refinements in
+The [count](count.py) uses the 405 rows with [$A_{28}=0$](../../A_28.md) and [$A_{29}=0$](a29.md) among the 981 refinements in
 [the late table](../74-global/late_signatures.csv).
 Each row below projects separately. Different conditions can
 have overlapping projections to pairs.
 
 | Condition | Pairs |
 |---|---:|
-| Current unconditional constraints | 36 |
-| $h=0$ before the involutive-source restriction | 26 |
-| $h=0$ after refinement | 22 |
-| $h>0$ | 28 |
-| $\pi u$ or $\pi v$ nonzero | 27 |
-| $\pi u\ne0$ | 23 |
-| $S_{30}=1$ | 28 |
-| $i_{34}=1$ | 28 |
-| $i_{34}=0$ | 30 |
+| Current unconditional constraints | 30 |
+| $h=0$ before the involutive-source restriction | 20 |
+| $h=0$ after refinement | 16 |
+| $h>0$ | 23 |
+| $\pi u$ or $\pi v$ nonzero | 22 |
+| $\pi u\ne0$ | 18 |
+| $S_{30}=1$ | 23 |
+| $i_{34}=1$ | 23 |
+| $i_{34}=0$ | 24 |
 
 A proof of $h>0$ would remove exactly
 $$
- (22,4),(22,5),(23,3),(23,4),(23,5),(24,2),(25,1),(26,0).
+ (23,4),(23,5),(24,3),(24,4),(25,2),(26,1),(27,0).
 $$
-These eight pairs still have witnesses. Run the following from
+These seven pairs still have witnesses. Run the following from
 the repository root.
 
     python3 -B math/75-h/a29.py
+    python3 -B math/75-h/a28.py
     python3 -B math/75-h/count.py
     python3 -B math/75-h/w.py
 
-On the 1,086 refinements the bound $a+b\le27+\tau+S_{30}$ from
+On the 411 refinements, $t_{27}=1$ by the [joint bounds](../74-rank/joint.md).
+The bound $a+b\le27+\tau+S_{30}$ from
 [the involutive source](w.md) combines with $\tau\le2+h$ to give
 $a+b\le29+h+S_{30}$. The four cases with $a+b=30$ and $h=0$
 drop out. Each pair still has a witness for positive $h$.
+The [lower bound](../../A_28.md#six-exclusions) gives $a+b\ge27+h$.
 
 ## The obstruction at 34
 
