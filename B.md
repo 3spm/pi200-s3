@@ -109,6 +109,11 @@ page-four class on $S^9$ detected by this bit. The lower factor on $S^3$
 has a [nonzero second differential](math/76-grade18/), so a product
 calculation on that factor alone cannot evaluate $d_4$.
 
+The [primary lifts on $S^6$](math/76-grade18/six.md) are masks 4 and 28.
+Their Hopf images 2 and 10 both pass the second test on $S^{11}$.
+On $S^6$ check the [two remaining obstruction directions](math/76-grade18/six.md#the-two-remaining-obstruction-directions)
+for each lift before taking third differentials.
+
 1. Form the page-four suspension matrix from $U_6(164,9)$ to $U_7(165,9)$
    and solve for a preimage of mask 8 **modulo earlier boundaries**.
 2. For a preimage $u$, calculate the Hopf image on $S^{11}$, its fourth

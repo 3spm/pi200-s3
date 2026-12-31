@@ -124,6 +124,7 @@ does not assume that $w_4$ or $w_7$ survives to that page.
 
 ## The next lift
 
+See [the two primary lifts and the remaining second tests](six.md).
 Here is the remaining sphere calculation as a linear decision test.
 
 1. Use the primary suspension $E:U_6(164,9)\to U_7(165,9)$.
@@ -176,7 +177,7 @@ by `--from-dg DIR`. For the second command the subdirectories
 $(165,15),(165,13),(167,16),(165,9)$. The builder changes the
 dimension parameter as in §31 and uses a maximum word degree of 170.
 Building these resolutions from scratch can take hours and substantial
-temporary disk space. The §76 checks stop before the open $S^6$ test.
+temporary disk space. The [next checker](six.py) continues on $S^6$.
 
 The [primary code](maps.py) imposes necessary chain-map equations
 contravariantly on shifted free resolutions and checks that each reported

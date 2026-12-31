@@ -6,7 +6,7 @@ from itertools import groupby
 from lower import primary
 from primary214 import bits, count, read, words
 
-width = 9
+width = 16
 algebra = primary.Algebra(width)
 
 
@@ -26,19 +26,38 @@ def encode(d, size, value):
     return result
 
 
+@cache
+def positions(d, limit):
+    """Admissible words pairing to one against xi_1^d."""
+    if not d:
+        return (0,)
+    start, keep = 0, []
+    for i in range((d+1)//2, min(d,limit)+1):
+        if not (i & (d-i)):
+            keep.extend(start+j for j in positions(d-i,i//2))
+        start += count(d-i,i//2)
+    return tuple(keep)
+
+
+@cache
+def axis_mask(d):
+    return sum(1 << (count(d,d)-1-j) for j in positions(d,d))
+
+
 class Resolution:
     """Store ordinary operations through width, then just indecomposables."""
 
-    def __init__(self, path, m, top, last):
+    def __init__(self, path, m, top, last, axis=False):
         self.m, self.top, self.last = m, top, last
         self.cells = defaultdict(list)
         self.cells[m,0].append((m,0,0))
         self.diff = {(m,0,0): []}
+        self.axis = {(m,0,0): []} if axis else None
         for s in range(1,last+1):
             for n, rows in groupby(read(path,s), lambda v: v[0]):
                 if n > top:
                     break
-                offsets = []
+                offsets, extra = [], []
                 start, bound = 0, (n+s)//2
                 for a in range(m,n+1):
                     old = self.cells.get((a,s-1))
@@ -46,6 +65,8 @@ class Resolution:
                         continue
                     d = n+1-a
                     size = count(d,bound)
+                    if axis and d <= bound:
+                        extra.extend((p,d,start+j*size,axis_mask(d)) for j,p in enumerate(old))
                     if d <= width or (not d & (d-1) and d <= bound):
                         mask = (1 << size)-1 if d <= width else 1
                         offsets.extend((p,d,size,start+j*size,mask) for j,p in enumerate(old))
@@ -57,6 +78,9 @@ class Resolution:
                     self.cells[n,s].append(q)
                     self.diff[q] = [(p,d,encode(d,size,value)) for p,d,size,k,mask in offsets
                                     if (value := (row >> k) & mask)]
+                    if axis:
+                        self.axis[q] = [(p,d) for p,d,k,mask in extra
+                                        if ((row >> k) & mask).bit_count() % 2]
 
     def square(self, n, s, d):
         assert not d & (d-1) and n+s >= d
@@ -110,13 +134,13 @@ class Equations:
 class Comparison:
     """Dual chain map with unshifted input coordinates and shifted output."""
 
-    def __init__(self, src, dst, nmax, fmax, dn, ds, seed=1, band=width):
+    def __init__(self, src, dst, nmax, fmax, dn, ds, seed=1, band=9, axis=False):
         assert nmax <= src.top and fmax <= src.last
         assert nmax+dn <= dst.top and fmax+ds <= dst.last
         self.src, self.dst, self.shift = src,dst,(dn,ds)
         self.nmax, self.fmax = nmax, fmax
         self.eq = eq = Equations()
-        loops = int(ds == -1)
+        loops = int(ds == -1 or (ds,dn) == (1,-2))
         assert 6 <= band <= width
         assert dn+ds >= -loops
         shifted = {(a-dn,s-ds,i): col for (a,s,i),col in dst.diff.items()
@@ -130,17 +154,33 @@ class Comparison:
                 for e in group:
                     labels[q,e] = total
                     total += len(src.cells[n-e,s])*len(algebra.base[e])
-        if loops:
-            # Lift the top square before looping. For S^7, Sq^7 = Sq^3 Sq^4.
-            assert src.m in (4,7) and dst.m-dn == 2*src.m-1
+        if axis:
+            assert src.axis is not None and dst.axis is not None
+            for q in order:
+                n,s,_ = q
+                for e in range(band, n-src.m+1):
+                    labels[q,e] = total
+                    total += len(src.cells[n-e,s])
+        if ds == -1:
+            # Lift the top square before looping. Sq^7 = Sq^3 Sq^4 and
+            # Sq^6 = Sq^2 Sq^4 + Sq^5 Sq^1 by the Adem relations.
+            assert src.m in (4,6,7) and dst.m-dn == 2*src.m-1
             q = (dst.m-dn,1,0)
             assert q in shifted
-            e0 = src.m-4
+            lift = {src.m-4: 4}
+            if src.m == 6:
+                lift[5] = 1
+            assert max(lift) < band
+            top = 0
+            for e, d in lift.items():
+                assert src.diff[q[0]-e,1,0] == [((src.m,0,0),d,1)]
+                top ^= algebra.mulvec(1,1,e,d)
+            assert top == 1
             for e in range(band):
                 for p in src.cells[q[0]-e,1]:
                     for j in range(len(algebra.base[e])):
                         var = labels[q,e] + p[2]*len(algebra.base[e]) + j
-                        eq.add({0,var} if e == e0 and j == 0 else {var})
+                        eq.add({0,var} if e in lift and p[2] == j == 0 else {var})
         else:
             bottom = [q for q in order if q[:2] == (src.m,0)]
             assert 0 < seed < 1 << len(bottom)
@@ -180,6 +220,35 @@ class Comparison:
                             rows[z,b] ^= {k+j}
             for row in rows.values():
                 eq.add(row)
+            if axis:
+                self.high_rows(q, shifted, band, loops)
+
+    def high_rows(self, q, shifted, band, loops):
+        """Add the xi_1^D coefficient whenever D exceeds the ordinary band."""
+        n,s,i = q
+        dn,ds = self.shift
+        rows = defaultdict(set)
+        def index(p, e, j):
+            return self.labels[p,e] + j*(len(algebra.base[e]) if e < band else 1)
+
+        for (a,t,k),d in self.dst.axis[n+dn,s+ds,i]:
+            p = (a-dn,t-ds,k)
+            if p not in shifted:
+                continue
+            for e in range(max(0,band+1-d),p[0]-self.src.m+1):
+                if d+e > p[0]-e+s-1-loops:
+                    break
+                if d & e:
+                    continue
+                for z in self.src.cells[p[0]-e,s-1]:
+                    rows[z] ^= {index(p,e,z[2])}
+        for e in range(n-self.src.m+1):
+            for p in self.src.cells[n-e,s]:
+                for z,d in self.src.axis[p]:
+                    if d+e > band and d+e <= z[0]+z[1]-loops and not (d & e):
+                        rows[z] ^= {index(q,e,p[2])}
+        for row in rows.values():
+            self.eq.add(row)
 
     def scalar(self, n, s, mask):
         assert n <= self.nmax and s <= self.fmax

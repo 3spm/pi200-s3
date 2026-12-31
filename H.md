@@ -135,6 +135,74 @@ test agrees with its $X_{19}[1]$ entry by a signed polynomial
 identity. That row vanishes on every lift through 20. This removes
 $(27,0)$ even without knowing whether $Z_{12}[2]$ reaches page nine.
 
+## One coefficient for the finite rank at 21
+
+In the [signed calculation](math/75-h/c21test.md) put
+$\theta=D(Z_{13}[2],X_{19}[4])$ before changes of lift. It equals
+the sum of two fourth-gap entries. For the inclusive degree-200
+stages $A_j$ the result is
+$$
+ c_{21}\le\theta\le i_{18},\qquad
+ \dim\operatorname{im}(2A_{27}\to A_{23})=1-i_{18}+\theta.
+$$
+The [conditional enumeration](math/75-h/c21count.py) leaves 22
+pairs if $\theta=0$ and 21 if $\theta=1$. The latter case alone
+does not imply $c_{21}=1$. The entry is still open and all 26
+pairs remain in the union. Its target is already a third image,
+so the value in the quotient does not decide it.
+
+### A simultaneous Moore correction
+
+The [joint correction](math/75-h/compat.md) clears the first
+obstruction at $L_{16}[2]$ by a pure pinch on
+$C_{12}[8]+C_{13}[4]+C_{13}[1]$, where $C,L$ have degrees 186 and
+185. The remaining test at $L_{18}[1]$ agrees with $L_{16}[8]$.
+After the corrections the only remaining test of this construction
+is the bit at $L_{17}[1]$. A nonzero $\theta$ requires its value
+to be one on the input $L_{12}[2]$ and zero on all eight auxiliary
+inputs in the table there. This condition does not by itself
+exclude either value of $\theta$. Run the [checker](math/75-h/compat.py)
+from the root with assertions enabled.
+
+### A fourth differential gives four exclusions either way
+
+The [degree-192 Moore comparison](math/75-h/m38.md) gives
+$t_2=1+A_3=d_4^*$, where $d_4^*$ is bit 2 of the fourth differential
+from $U(164,11)[4]$ to $U(163,15)$. The comparison uses the separate
+symbol $U(192,15)[38]$ on a Moore source. Consequently
+$$
+                   c_{21}\le\theta\le A_3\le i_{18}.
+$$
+If $d_4^*=1$ then $\theta=0$. If $d_4^*=0$ then $i_{18}=1$.
+Each alternative leaves 22 pairs. The two excluded sets are disjoint
+and the differential remains open. Run the
+[comparison](math/75-h/m38.py) from the root with assertions enabled.
+
+The [primary product check](math/75-h/d164products.py) tests right
+multiplication by every stable second-page class of positive filtration
+at most 16 with output degree at most 201. All these products on
+$U(163,15)[2]$ vanish. The only nonzero product on $U(164,11)[4]$
+in this range is the $\sigma$ column $U(171,12)[4]$. This rules out
+detecting the target by these primary products. It gives no value
+for $d_4^*$. The [six-sphere comparison](math/76-grade18/six.md)
+leaves the second obstructions on the two candidate lifts open.
+
+### A test on involutions through 32
+
+In the [filtration-33 calculation](math/75-h/t33.md) write $V$
+for the degree-199 image through 21 under $R$ of classes through
+31 in degree 200. Every member of $V$ is represented by an
+involution through 32. Bit 4 of its obstruction at $T_{33}$ defines
+a linear functional $f$ on $V$ whose kernel is precisely the image
+from actual classes. Its rank is $A_{32}$. On the subspace with
+right $\eta$ product zero through 22 the rank is
+$$
+              \epsilon=A_{32}-w=1+S_{30}-t_{31},
+$$
+where $w$ is the last excess in the integer calculation.
+The [two cases](math/75-h/t33.py) leave 23 pairs if $\epsilon=0$
+and 15 if $\epsilon=1$. Both cases are open.
+
 ## Progress after the exclusion at 28
 
 The following earlier calculations restrict the actual
@@ -385,7 +453,7 @@ $a=1$ and $\xi(x_e)=0$, under the same assumption.
 A nonzero $a$ forces $h\le2$. If $2y$ is zero through 21, a
 nonzero $a$ even forces the extra ordinary incoming direction
 at $X_{30}$. The respective [conditional counts](math/75-h/j27.md#conditional-projection)
-at that checkpoint were 23 and 18 pairs. With the finite restriction at 21 they are 21 and 16 pairs. Both are conditional.
+at that checkpoint were 23 and 18 pairs. With both restrictions at 21 they are 20 and 15 pairs. Both are conditional.
 For $y$ starting at 16 or later, $a=1$ would force $z_{23}=1$.
 The [shorter tests](math/75-h/z23short.md) express $z_{23}$ using
 fifth, sixth and seventh obstructions in lower degrees.
@@ -695,7 +763,7 @@ All these $R$ images are killed by two. It remains to impose the $e$ test throug
 With [the two exclusions](A_28.md#six-exclusions), the lower
 test is $A_{32}-S_{18}-S_{21}\le1$. A bound $d_*\le1$ would
 therefore leave the pair list unchanged. The sharper condition
-$d_*=0$ would eliminate the four remaining pairs of total 27.
+$d_*=0$ would eliminate the three remaining pairs of total 27.
 
 ### An equivalent order test for the ninth differential
 
@@ -775,7 +843,7 @@ The following are leads from finite signed calculations. They require additional
   Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 23 pairs with the new restriction at 21. That equality remains open.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 22 pairs with both restrictions at 21. That equality remains open.
 
 ### Replaying the conditional exclusions
 
@@ -787,11 +855,11 @@ import sys
 sys.path.insert(0,"math/75-h")
 from w import possibilities
 rows = list(possibilities(details=True))
-assert len(rows)==312
+assert len(rows)==192
 pairs = {r[0] for r in rows}
 zero = {r[0] for r in rows if r[2]==0}
 early = {r[0] for r in rows if r[2]==0 and "I" in r[6][2:]}
-assert len(pairs)==27 and len(zero)==14 and zero-early=={(24,4),(25,4)}
+assert len(pairs)==26 and len(zero)==13 and zero-early=={(24,4),(25,4)}
 assert not any(r[0] in zero-early and r[2] for r in rows)
 absolute = {r[0] for r in rows if r[6][3:] not in ("CC","CI")}
 assert pairs-absolute=={(24,3),(24,4),(25,4),(28,3)}
@@ -800,7 +868,7 @@ for bound in [0,1,2]:
     assert pairs-adjacent=={p for p in pairs if sum(p)<28-bound}
 first = {r[0] for r in rows if r[4] and (r[6][2]!="S" or (r[5] and not r[7]))}
 second = {r[0] for r in rows if r[4] and r[6][2]=="I"}
-assert (len(first),len(second))==(21,16)
+assert (len(first),len(second))==(20,15)
 print(len(early),len(absolute),len(first),len(second))
 PY
 ~~~
