@@ -273,11 +273,27 @@ def main(generate=False):
             assert sum(pair) >= 27+sig[-1]
             filtered[pair].append(sig)
     present = sorted(filtered, key=lambda ab: ab[::-1])
-    with (DATA / 'allowed.csv').open() as f:
-        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
     summary, rows = summarize(present, filtered)
     assert len(present) == 30 and len(rows) == 406 and sum(r[2] for r in summary[1:]) == 378
     print('PASS 30 pairs, 378 pair/state choices, 405 checked lifts with A28 = A29 = 0')
+
+    # The finite restriction of section 75 is imposed on witnesses.
+    both = both.copy()
+    model['extra'](both, 'double at 21 requires incoming at 18', 0, ends(21), (-1, ['i18']))
+    model['extra'](both, 'zero incoming at 21', 0, ['i21'])
+    latest = defaultdict(list)
+    for pair in present:
+        for sig in filtered[pair]:
+            if sig[0][1]=='I' or (sig[0][1]=='C' and sig[0][0]!='I'):
+                continue
+            verify_witness(both,pair,sig)
+            latest[pair].append(sig)
+    present = sorted(latest, key=lambda ab: ab[::-1])
+    with (DATA / 'allowed.csv').open() as f:
+        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    summary,rows=summarize(present,latest)
+    assert len(present)==26 and len(rows)==184 and sum(r[2] for r in summary[1:])==171
+    print('PASS 26 pairs, 171 pair/state choices, 183 checked signatures after c21 <= i18 and i21 = 0')
 
 
 if __name__ == '__main__':

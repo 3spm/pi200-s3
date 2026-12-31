@@ -82,9 +82,9 @@ def check():
         print('If A28 =', rank, 'then', len(branch), 'rows and', len(keep), 'pairs')
         print('Excluded in this branch', sorted(pairs - keep))
     assert removed[0].isdisjoint(removed[1])
-    assert Counter(row for rank, row in rows if rank == 0) == Counter(w.possibilities())
-    assert {p for p, _, _, _ in w.possibilities()} == pairs - removed[0]
-    check_staircase(set(w.possibilities()))
+    assert Counter(row for rank, row in rows if rank == 0) == Counter(w.possibilities(before21=True))
+    assert {p for p, _, _, _ in w.possibilities(before21=True)} == pairs - removed[0]
+    check_staircase(set(w.possibilities(before21=True)))
     print('PASS A28 = A29 = 0 leaves 30 pairs')
 
 

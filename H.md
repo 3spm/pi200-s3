@@ -1,18 +1,18 @@
 # The high rank $h$ in $\pi_{200}(S^3)_{(2)}$
 
-**30 pairs remain.** [The extra rank at 28 vanishes](A_28.md).
-Together with [the exclusion at 29](#h-a29) this gives
-$a+b\ge27$ and $a\ge23$. The six newly excluded pairs are
-$(22,4),(22,5),(23,3),(24,2),(25,1),(26,0)$.
-The refined projections have 16 pairs for $h=0$ and 23 pairs
-for $h>0$, with 9 in common. **The value of $h$ remains open.**
+**26 pairs remain.** The [restriction on early doubles](math/75-h/early21.md)
+proves $c_{21}\le i_{18}$ and removes $(23,4),(23,5),(26,4)$.
+The [incoming calculation](math/75-h/in21.md) proves $i_{21}=0$
+and removes $(27,0)$. In particular $a\ge24$ and $b\le4$. The new projections have
+13 pairs for $h=0$ and 19 for $h>0$, with 6 in common.
+**The value of $h$ remains open.**
 
-[Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 30 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
+[Proof at 21](math/75-h/early21.md) · [Progress on the three classes](#progress-after-the-exclusion-at-28) · [Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 26 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
 
 All results use the [standing comparison and convergence hypotheses](math/74-global/).
 Paths are relative to the repository root. Counts in the earlier
 proof notes refer to their stated checkpoints. The summary and
-replays here use both proved exclusions. The
+replays here include both restrictions at 21. The
 [common placement comparison](A_28.md#a28translation) and
 [Boolean calculation for the obstruction at 20](A_28.md#a28value13)
 are available for further signed tests.
@@ -31,7 +31,7 @@ Here $S_i$ counts an unused surviving direction at $i$. The [finite rank theorem
 | $v$ | $X_{35}[21]$ | $\dim\langle\pi u,\pi v\rangle=S_{34}+S_{32}$ |
 | $w$ | $X_{30}[3]$ | $\dim\langle\pi u,\pi v,\pi w\rangle=h$ |
 
-Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 18 pairs. A nonzero image of either $u$ or $v$ leaves at most 22. The rank of a span can be smaller than the number of nonzero images.
+Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 15 pairs. A nonzero image of either $u$ or $v$ leaves at most 18. The rank of a span can be smaller than the number of nonzero images.
 
 ## A sharper rank bound
 
@@ -48,19 +48,31 @@ $$
 $$
 In particular $g\ge30$ forces $h>0$, $g\ge32$ forces $h\ge2$, and $g=33$ forces $h=3$. If $h=0$ then $g\le29$, eliminating every $g=30$ witness on that branch. This argument uses no choice of an unknown differential.
 
-The **integer projection** of all 411 refinements onto $(a,b,h,s)$
+The [new finite calculation](math/75-h/early21.md) shows that if
+$i_{18}=0$, every double of a class through 27 which vanishes
+through 18 already vanishes through 21. On that branch the finite
+rank through 23 is exactly one and the excess $u$ in the
+[integer calculation](math/74-rank/joint.md#integer-projection)
+is $S_{18}$. In particular the two early slots cannot both be
+actual doubles. This gives $b+h\le4$ since the three high slots
+contribute at most three in total.
+
+The **integer projection** of all 192 refinements onto $(a,b,h,s)$
 consists exactly of the points satisfying the boxed bounds and
 $$
  s\in\{0,1\},\qquad 0\le h-s\le2,\qquad
- a\ge23+2h,\qquad 0\le b\le5-h,\qquad a+2b\le33+s .
+ a\ge24+2h,\qquad 0\le b\le4-h,
 $$
-There are 76 quadruples, 56 triples $(a,b,h)$ and 30 pairs.
-Fixing $h$ to $0,1,2,3$ gives $16,18,14,8$ pairs respectively.
-The [rank checker](math/75-h/count.py) uses the 405 surviving
-signatures from [the earlier table](math/74-global/late_signatures.csv).
-On the zero branch the refinement reduces 20 to 16.
-These counts concern necessary constraints. Realization of an
-integer point requires additional homotopy information.
+$$
+       \max(28+h,27+2h-s)\le a+2b\le33+s .
+$$
+There are 57 quadruples, 42 triples $(a,b,h)$ and 26 pairs.
+Fixing $h$ to $0,1,2,3$ gives $13,14,10,5$ pairs respectively.
+The [rank checker](math/75-h/count.py) starts with the 411
+refinements at the [previous checkpoint](A_28.md#six-exclusions)
+and applies both restrictions at 21 before projecting.
+These are necessary conditions. Realization of an integer point
+requires additional homotopy information.
 
 <a id="pairs-by-rank"></a>
 
@@ -68,51 +80,557 @@ integer point requires additional homotopy information.
 
 A cell lists every $h$ with a witness at its row $a$ and column $b$. A dash means the pair is excluded. These are necessary conditions only.
 
-| $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ | $b=4$ | $b=5$ |
-|---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 23 | — | — | — | — | 0 | 0 |
-| 24 | — | — | — | 0 | 0 | — |
-| 25 | — | — | 0 | 0, 1 | 0, 1 | — |
-| 26 | — | 0 | 0, 1 | 0, 1 | 1 | — |
-| 27 | 0 | 0, 1 | 0, 1, 2 | 1, 2 | — | — |
-| 28 | 0, 1 | 0, 1, 2 | 1, 2 | 1, 2 | — | — |
-| 29 | 0, 1, 2 | 1, 2 | 1, 2, 3 | — | — | — |
-| 30 | 1, 2 | 1, 2, 3 | 2, 3 | — | — | — |
-| 31 | 1, 2, 3 | 2, 3 | — | — | — | — |
-| 32 | 2, 3 | 3 | — | — | — | — |
-| 33 | 3 | — | — | — | — | — |
+| $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ | $b=4$ |
+|---:|:---:|:---:|:---:|:---:|:---:|
+| 24 | — | — | — | 0 | 0 |
+| 25 | — | — | 0 | 0 | 0 |
+| 26 | — | 0 | 0, 1 | 0, 1 | — |
+| 27 | — | 0, 1 | 0, 1 | 1 | — |
+| 28 | 0 | 0, 1, 2 | 1, 2 | 1 | — |
+| 29 | 0, 1 | 1, 2 | 1, 2 | — | — |
+| 30 | 1, 2 | 1, 2, 3 | 2 | — | — |
+| 31 | 1, 2 | 2, 3 | — | — | — |
+| 32 | 2, 3 | 3 | — | — | — |
+| 33 | 3 | — | — | — | — |
+
+### The two remaining extra ranks
+
+The [joint test](math/75-h/xi.md) has rank $A_{30}+A_{32}$.
+The following sets overlap.
+
+| $A_{30}$ | $A_{32}$ | Witnesses | Pairs | Pairs unique to this case |
+|---:|---:|---:|---:|---|
+| 0 | 0 | 27 | 12 | $(28,3),(30,2),(32,1)$ |
+| 0 | 1 | 15 | 8 | None |
+| 1 | 0 | 99 | 19 | $(24,4),(25,4),(26,3)$ |
+| 1 | 1 | 51 | 13 | $(24,3),(25,2),(26,1),(28,0)$ |
+
+The joint upper bound $A_{30}+A_{32}\le1$ remains open. It would
+remove the three remaining pairs of total 27 and $(28,0)$, leaving 22.
 
 <a id="replay-rank"></a>
 
 ### Exact replay of the sharper count
 
-Run from the local repository root. No network access is required.
+Run from the repository root with assertions enabled.
 
 ~~~sh
-python3 -B - <<'PY'
-import sys
-from collections import Counter
-sys.path.insert(0, "math/75-h")
-from w import possibilities
-
-rows = list(possibilities())
-assert len(rows) == 411
-found = {(a, b, h, s) for (a, b), _, h, s in rows}
-formula = {
-    (a, b, h, s)
-    for s in range(2) for h in range(s, s+3)
-    for a in range(23+2*h, 34) for b in range(6-h)
-    if max(27+h, 26+2*h-s) <= a+b <= 29+h+s and a+2*b <= 33+s
-}
-assert found == formula and len(found) == 76
-triples = {(a, b, h) for a, b, h, s in found}
-assert Counter(h for a, b, h in triples) == {0:16, 1:18, 2:14, 3:8}
-zero = {(a, b) for a, b, h in triples if h == 0}
-positive = {(a, b) for a, b, h in triples if h > 0}
-assert len(zero | positive) == 30 and len(zero & positive) == 9
-print(len(triples), len(zero), len(positive))
-PY
+python3 -B math/75-h/primary21.py
+python3 -B math/75-h/low21.py
+python3 -B math/75-h/w.py
+python3 -B math/75-h/count.py
 ~~~
+
+The [first normalization](math/75-h/early21.md) compares the two
+formulas for a degree-198 obstruction. The [second](math/75-h/x38.md)
+uses the extension of a Moore coextension and the primary comparison.
+The counts also verify the new inequalities by equality of sets.
+
+## No incoming image at 21
+
+The [incoming calculation](math/75-h/in21.md) proves $i_{21}=0$.
+After the earlier obstructions are imposed, only $Z_{12}[2]$
+could contribute to the test detecting $X_{21}[18]$. Its residual
+test agrees with its $X_{19}[1]$ entry by a signed polynomial
+identity. That row vanishes on every lift through 20. This removes
+$(27,0)$ even without knowing whether $Z_{12}[2]$ reaches page nine.
+
+## Progress after the exclusion at 28
+
+The following earlier calculations restrict the actual
+sources of the three missing directions. All intervals in these
+statements have inclusive upper endpoints. The bits $i_t$ and $S_t$
+refer to the degree-200 slots, and $A_{30},A_{32}$ to the extra
+incoming ranks in degree 199.
+
+* **At 34**, [the eleventh differential vanishes](math/75-h/chi_zero.md).
+  Thus $\chi=\delta=0$ and $D=1$ in [the factorization](#h-factor).
+  Any extra incoming symbol in $X_{34}$ needs a source at or before 22.
+  In addition, [every actual class starting at 23 or later is killed
+  by two](math/75-h/r23half.md). This last statement uses the
+  [five-sphere calculation on the class at 34](math/75-h/hu27.md).
+  It removes the entire grade 23 from the list of possible halves
+  at 32 and 34.
+* **At 32**, [the marked comparison](math/75-h/hbeta.md) excludes
+  a degree-201 five-sphere class on $C[21,33]$ with obstruction $Hv$
+  at 34, for either value of the stable ninth differential. In
+  particular $\pi^*v\ne0$ on $P[21,35]$. This is a relative result.
+  An [ordinary source for $i_{32}$](math/75-h/from20.md) must
+  start at or before 19.
+* **At 30**, use the joint test below. It restricts the location of
+  a half even when an involutive source for $A_{30}$ exists.
+
+
+### Two coordinates on one class
+
+Use the [joint obstruction formula](math/75-h/xi.md).
+For a degree-200 class $x$ through 29 let $l$ be bit 1 of
+its obstruction at $Y_{30}$ and let $\xi$ be the bit 2 at $Y_{32}$
+of its connecting class. The latter is defined even if $l=1$.
+The first coordinate is called $D$ in the notes on coevaluation.
+It is distinct from the coefficient $D$ in the factorization at 34.
+Then
+$$
+ \operatorname{rank}(l,\xi)=A_{30}+A_{32},\qquad
+ \xi|_{F^{20}}=0,\qquad
+ A_{32}\le\operatorname{rank}\xi\le i_{34}.
+$$
+[Through 29](math/75-h/h30invol.md) an involution is detected
+by restriction through 23. If $S_{30}=0$,
+[one such involution](math/75-h/h30xi.md) has $(l,\xi)=(1,0)$.
+Thus $\operatorname{rank}\xi=A_{32}$ in this case.
+When there is no extra incoming line at 30, the
+[top test](math/75-h/h30B.md) rules out a half starting at 18
+or later there. If a half starts at 16 or later,
+[the normalized coevaluation](math/75-h/h30N.md) requires $(1,0)$
+from a start at 19, where the only candidate symbols modulo known
+incoming images are $X_{19}[1]$ and $X_{19}[16]$. The first has
+$\xi=0$. In fact [every Moore extension](math/75-h/h30comm.md)
+satisfies $\xi(Nm)=0$, even if $\xi(i^*m)=1$. The proof uses the
+same factor in two successive symbols of the marked comparison.
+
+### Tracking the second coordinate
+
+In the [same calculation](math/75-h/xi.md#stable-detection-of-the-second-test),
+$\xi(x)$ is the obstruction to extending the right $\eta$ product
+of the normalized stable Hopf image from filtration 28 through 33.
+It is tested on the interval starting at 29. Admitting layer 28
+would lose the test. One can equivalently use stabilization of
+$Rx$ at the same cutoff. For the five-sphere operation there is
+a [comparison retaining both shifts](math/75-h/shifteta.md).
+
+For a stable image starting at 17 or later, the
+[reduction from 20](math/75-h/a32nu.md) and the
+[product test from 24](math/75-h/a32early.md) leave only
+successive tests at 20, 21 and 23. The last two are tests after
+the earlier ones have been removed. A partial class starting at
+$X_{19}[16]$ has a [relative Moore representative](math/75-h/hmoore19.md)
+from grade 19 for its stable image. The stronger Moore condition
+starting at 21 in the stable test from 24 does not follow.
+The [direct equation on that input](math/75-h/xi27.md)
+determines the $Sq^1$ entry on $X_{27}[64]$ using the vanishing
+of a double. The resulting obstruction formula still involves
+undetermined entries.
+
+The [wider comparison through stem 214](math/75-h/jx19.md)
+gives $J X_{19}=0$, $R X_{19}[16]=Y_{19}[23]$ and
+$R W_{20}[1]=Z_{20}[40]$ on the primary page.
+Thus the Hopf image of $eX_{19}[16]$ is nonzero there even
+though its stabilization vanishes.
+
+There is also a [test using a stable half](math/75-h/pdouble.md).
+For every involution through 29, apply the Hopf lift to a Moore
+extension and evaluate on the two middle cells. After at most
+one correction from $Z_{27}[8]$, its stabilization in stem 196
+through 27 admits a lift through 29. Every such lift has
+obstruction at $S(195,30)[8]$ equal to $\xi$.
+For the last input at 19 one may start this half at 19 as well.
+
+For $x$ starting at $X_{19}[16]$, choose the
+[stable half with prescribed initial null](math/75-h/pm21.md).
+This forces the [remaining contribution from 23](math/75-h/residual23.md)
+to vanish. In particular write $T_s=S(195,s)$ and use the
+[two stable representatives](math/75-h/a32eta20.md)
+$a,b$ with leading symbols $T_{20}[5],T_{21}[3]$ in the original
+basis. On subtracting them in order with coefficients $A,B$,
+the residual product with $\eta$ through 28 is zero. Hence
+$$
+          \xi(x)=A e_a+B e_b .
+$$
+The two coefficients on the right are the respective products
+tested at $S(196,28)[16]$. One must use the same choice of $a$
+in computing $B$ and $e_a$. The [ν coextension](math/75-h/nuarrival.md)
+expresses the two product tests using incoming symbols in
+stable stem 199 at 31 and a scalar in stem 194 at 30.
+The [signed identities](math/75-h/etaoutput.md) give
+$$
+      e_a=\beta d,\qquad e_b=d+J.
+$$
+Here $\beta$ is bit 2 on the chosen $a$ at 21, $d$ is the
+correction at $S(193,24)[4]$ of the partial $\nu$ product and
+$J$ is a specified Moore row on $b$, all in one placement.
+These are local labels. In particular $J$ here is distinct
+from left multiplication. The second representative $b$ lifts
+through 30, with $e_b$ its test on $S(194,31)[4]$.
+
+The [three simultaneous readings](math/75-h/input19.md)
+compute $A,B,A\beta+B$ in a mixed diagram, with an explicit
+comparison of the signs and basis choices at 20 and 21.
+In particular $B$ is a single scalar from $X_{19}[16]$ to
+$S(195,21)[1]$. It is also a $Sq^4$ entry on the ordinary
+unit $191[1]$ at 18.
+
+The [Moore extension of the same input](math/75-h/mo31.md)
+gives a second simultaneous equation
+$$
+                  Ad+BJ=0,\qquad
+                  \xi(X_{19}[16])=(A(\beta+1)+B)d .
+$$
+A nonzero contribution therefore forces $B=d=1$, $A=J$ and
+$A(1+\beta)=0$. These are conditions on the remaining direction
+at 19. Earlier sources for $\xi$ are separate.
+
+The [comparison on the input](math/75-h/gauge19.md) identifies
+$$
+            B=D(S(201,18)[1], S(200,22)[2])
+$$
+in the stable diagram of the eta projections. This is a scalar
+of span four. The source may still have an earlier obstruction.
+Separately, the [sixth obstruction](math/75-h/beta6.md) identifies
+$\beta$ with the coefficient of $14207$ in $d_6(13301)$, using
+the stable chart labels. Neither identification sets the bit.
+The [span-three test](math/75-h/bthird.md) now gives
+$C(S(188,16)[1],S(192,19)[4])=(1+B)Sq^5$ in a specified stable
+window. Hence a nonzero contribution to $\xi$ from $X_{19}[16]$
+requires this entire operation to vanish.
+
+The [partial product in degree 194](math/75-h/h30sigma.md) supplies
+a lift on $X_{18}[8]$ with both tests zero. A second construction
+by [two Moore products](math/75-h/h30alpha.md) gives lifts with
+both tests zero for $X_{18}[1]$ and $X_{18}[8]$.
+
+The [projective construction](math/75-h/cp1916.md) isolates
+$X_{19}[16]$. After [shifting the projective space](math/75-h/rp22.md)
+**every** lift of this symbol through 25 agrees through 22 with
+a product by the attaching map of the next cell. The map on the
+projective space has prescribed components at 18 and can be
+chosen through 22. The assertion gives no lift of the projective
+map through 29.
+
+### Earlier sources for the five-sphere test
+
+For the ordinary incoming test at 32 the
+[mask 6 at 19](math/75-h/z19six.md) can be removed before
+testing the stable prefix. The initial possibilities left at 19
+lie in the span of 8 and 16. With $x_8,x_{16}$ the bits on
+those two units of $Z_{19}$, the stabilized Hopf image on
+$L[17,23]$ equals $(x_8+x_{16})q\nu$, where $q$ is the
+specified partial lift of $S(193,19)[1]$. See the
+[initial reduction](math/75-h/fz19.md), the
+[comparison through 23](math/75-h/fz21.md), and the
+[specified null retaining grade 18](math/75-h/fzcal.md).
+This does not decide the symbol on grade 25.
+
+For a five-sphere source at 20, the
+[comparison on the first stable layers](math/75-h/c20tri.md)
+reduces its stable prefix to zero or a specified multiple of $\nu$.
+The [compatibility of the initial nulls](math/75-h/c20shift.md),
+[calibration at 19](math/75-h/c19cal.md) and
+[stabilized comparison](math/75-h/c19sigma.md) track choices
+on the first layers. Relevant stable computations include the
+[reduction from 18](math/75-h/start18.md), the
+[partial $\nu$ product](math/75-h/hnu21.md), and the
+[lift from 23 through 33](math/75-h/through23.md).
+
+A [symmetry of the retained equations](math/75-h/ninth_symmetry.md)
+changes the proposed stable ninth coefficient. This explains a
+limitation of that particular calculation. It does not assign either
+value to the differential. The new relative result on $v$ bypasses
+this ambiguity.
+
+
+The [two eta tests](math/75-h/eta25.md) detect the remaining
+stable symbol. Every lift of $S(196,25)[2]$ through 27 has
+nonzero right $\eta$ product on $L[21,27]$. Through 28 the
+second right product gives the nonzero class $S(198,28)[4]$
+on $L[24,28]$. A common signed entry controls both an ambiguity
+in extending the first test down to 19 and the differential
+$d_5$ from $S(199,23)[2]$ to $S(198,28)[4]$. Its value is open.
+In particular the chart's permanent cycle at $(198,20)$ lies
+in the second images and cannot settle it.
+
+
+In the opposite direction, [stabilization through 27](math/75-h/sigma27.md)
+vanishes on $L[21,27]$ for **every** degree-200 ordinary class
+on $B[22,31]$. The proof first accounts for the connecting changes
+from 19 and 20 and uses $R$ on the source at 22 to remove the
+remaining direction at 23.
+
+Combining these results gives [the joint eta constraint at 20](math/75-h/c20eta.md).
+A five-sphere source at 20 hitting $Hv$ at 34 cannot have
+boundary zero. In the notation $(\phi c)_{21}=6a+24b$, subtract the
+partial $\nu$ product with coefficient $b$. The remaining bits
+$d$ on $S(196,23)[4]$ and $x$ on $S(196,25)[2]$ satisfy
+$x=(m+j)d+mb(1+\theta)$ in one signed diagram, with coefficients
+defined in the note. In particular boundary 6 forces $d=1$.
+
+
+The [longer comparison](math/75-h/c20term.md) removes the
+entire term at 23. For $z$ the specified partial lift from
+$S(193,19)[1]$, one has $\sigma c=b\nu z$ on $L[18,23]$.
+Consequently for a source hitting $Hv$ the only boundaries
+remaining at 21 are **24 and 30**. Both require the same prefix
+through 23 and the same correction $x=m(1+\theta)$ at 25.
+
+
+### A common test at 27 for both products
+
+Take any degree-199 class $y$ through 26. Let $a$ be bit 8 of
+its connecting class on layer 27 in degree 198. Here $a$ is a
+local test bit. The [right product](math/75-h/eta27.md) and
+[left product](math/75-h/j27.md) both admit lifts $x_e,x_J$
+through 29, with
+$$
+\begin{array}{c|ccc}
+ &D&\xi&B\\ \hline
+ x_e & a&\xi(x_e)&a\\
+ x_J & a&0&0
+\end{array}
+$$
+The column $B$ presupposes no extra ordinary incoming direction
+at $X_{30}$. It uses the [Moore comparison through the Hopf map](math/75-h/q27.md).
+The difference of these products supplies a half at 30 when
+$a=1$ and $\xi(x_e)=0$, under the same assumption.
+
+A nonzero $a$ forces $h\le2$. If $2y$ is zero through 21, a
+nonzero $a$ even forces the extra ordinary incoming direction
+at $X_{30}$. The respective [conditional counts](math/75-h/j27.md#conditional-projection)
+at that checkpoint were 23 and 18 pairs. With the finite restriction at 21 they are 21 and 16 pairs. Both are conditional.
+For $y$ starting at 16 or later, $a=1$ would force $z_{23}=1$.
+The [shorter tests](math/75-h/z23short.md) express $z_{23}$ using
+fifth, sixth and seventh obstructions in lower degrees.
+
+
+The [upper ν comparison](math/75-h/nuend.md) gives a necessary
+equation for a source from 20 hitting $Hv$. Let $\delta$ be
+the stable ninth bit. Normalize the lift from stable stem 193 at
+19 through 28 as in that note. Its boundary has symbol
+$pS(192,29)[4]$, and the terminal test for its $\nu$ product gives
+$$
+                  1=G+p\lambda+m(1+\theta)\delta .
+$$
+Here $G$ is the coordinate at $S(192,32)[8]$ of the specified
+boundary in that calculation, and $\lambda$ is a local comparison
+coefficient. The equation applies to both remaining boundary masks.
+The separate values of these new bits remain open.
+
+
+For $p=1$ the [bar-kappa product in stem 212](math/75-h/g212.md)
+forces an incoming image at $S(212,33)[32]$ from grades 23 through
+26. The sum of the tests on bits 1 and 32 vanishes on all
+obstructions from grades 27 and above, including the sixth
+differential. This conclusion uses a four-row identity with
+matching carries.
+
+
+At grade 26 itself the [double calculation](math/75-h/g212double.md)
+shows that any such source must contain bit 1 if it starts there.
+In particular bit 64 admits a representative with zero terminal
+test. This uses the next two obstructions of its half and their
+joint effect on the Moore extension.
+
+
+### Moving the actual product in the ninth test
+
+Let $\delta$ be the stable ninth coefficient. Multiply the
+chosen source through 33 by $\bar\kappa$. The
+[two coordinates of its double](math/75-h/g216.md) are now
+available on an interval starting at **32**. After the indicated
+connecting changes the product is represented by
+$y\in\pi_{216}L[32,37]$ with initial mask 0 or 4 and obstruction
+$\delta S(215,38)[5]$. Its double is zero through 35 there.
+For any representative $b$ of that double on layer 36 one has
+$$
+ [4]y_{32}=[10]b,\qquad
+ [4]y_{32}=0\ \Longrightarrow\ \delta=[72]b.
+$$
+Thus a nonzero differential requires order four through 36
+on this interval. This is a restriction on the product before
+adding a correction for its terminal obstruction. It does not
+determine the two coordinates of the double.
+
+
+### The double of the ninth source at 32
+
+There is now a [shorter doubling criterion](math/75-h/double32.md)
+on the source itself. For $x$ leading on $S(196,25)[2]$ and
+lifting through 33, suppose $2x=0$ on $L[25,31]$.
+Every terminal mask $b$ for $2x$ at 32 satisfies
+$$
+                     \delta=[5]b .
+$$
+One can choose such a lift with $2x=\delta S(196,32)[4]$
+on $L[25,32]$. Thus the stable ninth differential vanishes
+exactly when some lift through 33 doubles to zero through 32.
+The proof also gives five nonzero fifth differentials, including
+$d_5 S(197,27)[2]=S(196,32)[2]$. The two tests at 32 and
+the [test on the product](math/75-h/g216.md) at 36 use different
+relative groups. In particular vanishing after adjoining earlier
+layers cannot be substituted into an arbitrary shorter interval.
+
+
+The [doubling test for the five-sphere from 19](math/75-h/c20double.md)
+works for either value of the stable ninth differential. If a
+degree-201 class $c$ on $C[19,33]$ hits $Hv$ at 34, then $\sigma c$
+doubles to zero through 31 after adjoining down to grade 16.
+Its double through 32 is represented by unit 1 or 4 on $S(196,32)$
+with nonzero test $[5]$, even after adjoining **all** earlier layers.
+Thus $\sigma c$ must have order four through 32.
+
+
+### A relative isomorphism on the last two directions
+
+In ordinary stems $200,201,202$ write the units as $X,Z,W$.
+The [seventh differential](math/75-h/w23edge.md) is
+$$
+                    d_7 W_{23}[2]=Z_{30}[4]\ne0 .
+$$
+As a result, a degree-201 class from 26 lifting through 37 can
+be represented from 31 after adjoining down to 23. For such a
+representative normalized to $bZ_{31}[2]$ at 31, the
+[filtration-37 test](math/75-h/edge37.md) gives
+$$
+ [256](ez)_{34}=[5](Rz)_{32}.
+$$
+For a lift through 36 only, the difference is precisely the bit 32
+of its obstruction at 37. In particular there is an isomorphism
+of two-dimensional relative images
+$$
+ R:\operatorname{im}\big(\pi_{201}P[31,37]\to\pi_{201}P[23,32]\big)
+ \xrightarrow{\ \cong\ }
+ \operatorname{im}\big(\pi_{200}P[32,36]\to\pi_{200}P[23,34]\big).
+$$
+It uses the long lifts. A normalized class with $b=1$ and
+$[256](ez)_{34}=0$ maps to $u$. The other generator can be
+taken to start at $Z_{32}[4]$. The rank after passing to the
+absolute quotient by actual doubles is $S_{32}+S_{34}$. The
+relative calculation alone does not determine that rank.
+
+
+The [six joint projections](math/75-h/l20.md) prove that the
+degree-201 source of this isomorphism still has rank two on
+adjoining down to 20. Its two generators can be lost as source
+classes only by earlier changes. The degree-200 target and its
+quotient by doubles require separate tests.
+
+The [right product from 21](math/75-h/e21edge.md) proves
+$$
+                    2F^{20}G\subseteq F^{34}G .
+$$
+Thus a half producing a leading double at 32 and an ordinary
+source of an extra incoming at 32 both have to start at **19
+or earlier**. For the lift of $X_{21}[18]$ the only remaining
+coordinate of its double through 34 is $b'u$, with $b'$ the
+normalized bit 2 at $Z_{31}$ of its right product.
+
+The [two lifts at 19](math/75-h/l19.md) are on $W_{19}[12]$
+and $W_{19}[8]$. Each extends through 32. These exhaust the raw
+space through 24, so both source directions above persist to
+$[19,32]$. Moreover the [parity test at 18](math/75-h/l18.md)
+gives
+$$
+  \ker\left(L\longrightarrow\pi_{201}B[18,32]\right)
+                           \subseteq\langle\lambda\rangle.
+$$
+Here $L$ is the relative degree-201 source and $\lambda$
+is its vector with $b=1$ and $d=0$. The statement at 18 uses
+the third connecting class on $V_{15}[8]$, with the known
+parameter $p_{1251}=1$, and two cancelling carries at 22.
+It leaves open the first coordinate at 18 and the rank after
+passing to the absolute degree-200 quotient by doubles.
+
+### The relative test one step farther
+
+There is an [exact exchange between grades 19 and 20](math/75-h/v20.md).
+On the three-sphere interval $[20,35]$ the pinch of $v$ belongs
+to the span of the pinch of $u$ **if and only if**
+$Z_{19}[8]$ has a lift through 31 whose ordinary obstruction at
+32 has test $[5]=1$. Indeed the two possible halves starting
+at 20 and 21 can be chosen to have the same double through 34
+modulo $u$, namely the connecting class of $Z_{19}[8]$ on
+$[20,34]$. The proof uses the lift of $W_{18}[32]$ through 30
+and the preceding persistence test at 18. This isolates one
+ordinary symbol for a relative question. Neither the obstruction
+of that symbol nor the absolute rank is decided here.
+
+### A vanishing obstruction at 33
+
+For the [boundary comparison](math/75-h/q31.md), use ordinary
+units $Q,T,Y$ in degrees 197 through 199. All three masks
+$6,24,30$ at $Y_{21}$ lift through 32. Their well-defined
+obstructions $\tau$ on bit 4 of $T_{33}$ satisfy
+$$
+              \tau_{24}=0,\qquad \tau_6=\tau_{30}.
+$$
+In particular a five-sphere source from 20 with boundary 30
+requires $\tau_6=0$. The symbol $Y_{21}[24]$ **lifts through 34**.
+It lifts through 35 exactly when bit 1 of $Q_{34}$ is zero in
+the specified connecting class from degree 198. This tests extension
+of the boundary. The left product null required for a five-sphere
+source is a separate condition.
+
+### Two well-defined ordinary bits at 19
+
+The [lift and parity calculation](math/75-h/z19lift.md)
+removes the existence condition in the exchange. The symbols
+in $Z_{19}$ lifting through 31 are exactly $\langle6,8,16\rangle$.
+Mask 6 lifts through 34. Let $\theta_8,\theta_{16}$ be the
+well-defined tests $[5]$ at $X_{32}$ on the other two units.
+The exchange is exactly $\theta_8=1$. Either nonzero bit
+forces $S_{32}=0$. In the [relative count](math/75-h/sat.md)
+the log orders of the successive losses from $B_{18}(29)$
+to $B_{18}(31)$ to $B_{18}(32)$ are
+$$
+                 j-\alpha,\qquad p-\max(\theta_8,\theta_{16})
+$$
+where $\alpha=z_{23}$. When $\alpha=0$ every source starting
+at 18 or later for the remaining direction at $X_{30}$
+has test equal to one fixed bit times $([1]+[4]+[8])Z_{18}$.
+
+
+### A stable extension through 33
+
+The [shared stable obstruction](math/75-h/theta19.md) now
+exists unconditionally. For the normalized partial lift $q$
+from $S(193,19)[1]$, the restriction of $q\nu$ through 25 extends
+through 33 with obstruction $\varepsilon=G+p\lambda$ at 34.
+No five-sphere source is required. For suitable residual bits
+$x_i$ on $S(196,25)[2]$ one has
+$$
+              \theta_i=\varepsilon+x_i\delta,\qquad i=8,16.
+$$
+Thus a vanishing ninth differential makes the two tests equal.
+Here $p$ denotes the first boundary bit of $q$, as in
+[the upper calculation](math/75-h/nuend.md), distinct from
+$i_{32}$ above. To test this boundary bit, the
+[bar-kappa product moves off grade 23](math/75-h/g213.md).
+For $p=1$ one of three successive possibilities is required
+in stable stem 213, namely mask 3 at 24, unit 16 at 25 or a
+symbol containing bit 1 at 26.
+
+For the primary unit $Z_{19}[8]$ the
+[low R image](math/75-h/r19eight.md) is zero through 21 on
+$B[19,21]$ as soon as the input lifts through 28. In particular
+applying $R$ to a lift used for $\theta_8$ does not supply
+$X_{21}[18]$. The test compares the lift with the adjusted
+left product and retains a single auxiliary layer in the
+shifted double.
+
+With the left-product null fixed on the first layer this gives
+[a restriction on the correction](math/75-h/theta8eta.md).
+For $\theta_8\ne\varepsilon$ **both** stable differentials
+$$
+ d_5\colon S(199,23)[2]\longmapsto S(198,28)[4],
+ \qquad
+ d_9\colon S(196,25)[2]\longmapsto S(195,34)[3]
+$$
+are necessary. In particular the product test on $L[19,27]$
+is now sufficient for this implication. No nonzero product
+on $L[19,27]$ is assumed.
+
+
+### A second product criterion for the ninth differential
+
+For a stable lift $x$ from $S(196,25)[2]$ through 33 with
+$2x=0$ through 31, the [two product comparisons](math/75-h/k210.md)
+place $\nu x$ in filtration 31 on $L[25,33]$ and $\kappa x$ in
+filtration 35 on $L[28,37]$. The latter uses a shift by four
+followed by adjoining grade 28. Bit 256 of a representative
+$y$ from 35 is precisely the ninth coefficient $\delta$.
+If $\delta=1$, its double must be nonzero on $L[31,37]$.
+The Moore comparison from earlier grades retains a possible
+top contribution at 37 from the obstruction to lifting $x$.
+The equality $2\kappa=0$ alone does not rule that out.
 
 ## Where the proofs stop
 
@@ -121,9 +639,9 @@ spanned by masks 6 and 24 as an upper bound at layer 21. In the
 [stable reduction from 18](#h-stable19), the bit 2 at 19 can now
 be removed. The [extended stable cone calculation](#h-eta18) now tests ordinary $\eta$ products from filtration 18 through 25. The [Moore boundary at 16](#h-a29boundary) and the [mixed comparison at 15](#h-a29source) restrict the putative extra rank at 29 to starts at 13 and 14. The [short lifts and joint tests](#h-a29-exhaustion-of-the-symbols) now exclude both starts.
 
-* **Terminal class $v$.** [The relative result](#h-c24) proves $\pi^*v\ne0$ on $P[24,35]$. [Moving a half off 21](#h-half21) and [the five-sphere comparison](#h-at21) show that a half on $P[21,35]$ requires $d_9 S(196,25)[2]=S(195,34)[3]$. [The putative source lifts through 33](#h-at22). The [four-step calculation](#h-ninth_four) gives the obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether the two entries agree is open. Even if the obstruction vanishes, an earlier five-sphere source must still be addressed for an absolute conclusion.
+* **Terminal class $v$.** The [relative result](math/75-h/hbeta.md) now gives $\pi^*v\ne0$ on $P[21,35]$. An earlier source still has to be excluded for an absolute conclusion. The separate [ninth differential](#h-ninth_four) has obstruction $(1+\lambda+\mu)S(195,34)[3]$. Whether these two entries agree remains open.
 * **Degree-180 test for $S_{32}$.** A [correction by an involution](#h-right_pinch-adjustment-through-grade-29) makes the sphere source lift through 29 without changing its double. Its [obstruction scalar](#h-right_lambda) factors through stage 21. The [relative half test](#h-right_eta) excludes a half of $\theta_L$ in $Q(18;22,28;29)$, and $\theta_L\in2F^{22}A$ implies $i_{32}=1$. For any of the indicated lifts through 32, the [stabilized Hopf image](#h-gtheta) through 29 is $10366$. Its [hidden product](#h-gk) by $\bar\kappa$ detects $z$ on $[27,34]$. The class $10366$ is [nonzero on $[20,29]$](#h-garrival). An earlier source could still kill it.
-* **Class $u$.** [The common Moore obstruction](#h-adj201r) fixes $f=0$. The remaining scalar is $D=1+\chi$. [The joint test in degree 207](#h-adj201-207) detects that scalar on a single line. A proof that $D=0$ forces $i_{34}=1$, leaving 23 pairs. A separate [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
+* **Class $u$.** The [common Moore obstruction](#h-adj201r) fixes $f=0$. The [calculation of $\chi$](math/75-h/chi_zero.md) gives $D=1$. This settles the [joint test in degree 207](#h-adj201-207). It leaves earlier incoming sources and the possibility of a double. The [stable test on the kappa product](#h-kstable) excludes a relative half on four layers.
 * **Class $w$.** [The involutive source](#h-w) is compulsory if $S_{30}=0$. An obstruction to that source would force $S_{30}=1$. The [Moore products](#h-wlift) and [degree-199 test](#h-adj199) give further ways to detect this. No absolute double of the required kind is known.
 
 The nearby proof uses signed coordinates. Bracketed masks label binary sums, and a mask preceding a vector denotes the binary dot product. Coordinates changed for a particular calculation are local to that calculation. Always retain the specified interval endpoints. A result on a relative interval can be lost when earlier layers are admitted.
@@ -153,11 +671,9 @@ If $j+p+q=\delta$, the [common low-stage formula](#h-sat) says $B_{22}(26)=B_{22
 
 The stabilized Hopf image of the matching class through 25 therefore extends through 34. After subtraction the difference has a lift on $B[23,28]$. This puts $\sigma c|_{25}$ in $D+E$ in [the terminal obstruction argument](#h-c24-the-terminal-obstruction), which is impossible. The symbols $D,E$ there are subgroups of the stable sphere and are separate from the groups $D_t$ above.
 
-A source starting at 21 or later has zero fibre boundary through 21. Thus if $j=p=q=0$, a half cannot exist on $P[22,35]$ even if the proposed stable ninth differential is nonzero. For $(23,5)$ and $(25,4)$ every $h=0$ row ends in $CCC$.
-Thus $j=p=q=0$, so both require $D_{33}/D_{34}\ne0$ on that branch.
-Proving that quotient zero would cut the $h=0$ list from 16 to 14.
-The pair $(23,5)$ has only zero-branch witnesses. The pair
-$(25,4)$ has a positive-branch witness as well.
+A source starting at 21 or later has zero fibre boundary through 21. Thus if $j=p=q=0$, a half cannot exist on $P[22,35]$ even if the proposed stable ninth differential is nonzero. Every remaining witness for $(24,4)$ or $(25,4)$ has $h=0$
+and ends in $CCC$. Both require $D_{33}/D_{34}\ne0$.
+Proving that quotient zero would remove both pairs.
 
 ### A rank in degree 199 that would exclude the lowest totals
 
@@ -179,7 +695,7 @@ All these $R$ images are killed by two. It remains to impose the $e$ test throug
 With [the two exclusions](A_28.md#six-exclusions), the lower
 test is $A_{32}-S_{18}-S_{21}\le1$. A bound $d_*\le1$ would
 therefore leave the pair list unchanged. The sharper condition
-$d_*=0$ would eliminate the five pairs of total 27.
+$d_*=0$ would eliminate the four remaining pairs of total 27.
 
 ### An equivalent order test for the ninth differential
 
@@ -259,7 +775,7 @@ The following are leads from finite signed calculations. They require additional
   Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 27 pairs after imposing $A_{28}=A_{29}=0$. That equality remains open.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 23 pairs with the new restriction at 21. That equality remains open.
 
 ### Replaying the conditional exclusions
 
@@ -267,42 +783,25 @@ This checks the two exceptional zero-branch pairs and the counts for the propose
 
 ~~~sh
 python3 -B - <<'PY'
-import csv
-from pathlib import Path
-with Path("math/74-global/late_signatures.csv").open() as f:
-    rows = list(csv.DictReader(f))
-assert len(rows) == 981
-rows = [r for r in rows if int(r["A28"]) == int(r["A29"]) == 0]
-assert len(rows) == 405
-pairs = set()
-early = set()
-zero = set()
-adjacent = {0:set(), 1:set(), 2:set()}
-absolute = set()
-for row in rows:
-    a, b = int(row["a"]), int(row["b"])
-    state = row["state"]
-    h = state[2:].count("S")
-    s = int(state[2] == "S")
-    if a+b > 29+h+s:
-        continue
-    pairs.add((a,b))
-    if state[3:] not in ("CC","CI"):
-        absolute.add((a,b))
-    if h == 0:
-        zero.add((a,b))
-        if "I" in state[2:]:
-            early.add((a,b))
-    lower = sum(int(row["A"+str(i)]) for i in (28,29,32))-state[:2].count("S")
-    assert lower == 29-a-b+h-int(row["A30"])
-    for bound in adjacent:
-        if lower <= bound:
-            adjacent[bound].add((a,b))
-assert len(pairs)==30 and len(zero)==16 and zero-early=={(23,5),(25,4)}
-for bound in adjacent:
-    assert pairs-adjacent[bound]=={p for p in pairs if sum(p)<28-bound}
-assert len(absolute) == 27
-print(len(early),len(adjacent[0]),len(adjacent[1]),len(absolute))
+import sys
+sys.path.insert(0,"math/75-h")
+from w import possibilities
+rows = list(possibilities(details=True))
+assert len(rows)==312
+pairs = {r[0] for r in rows}
+zero = {r[0] for r in rows if r[2]==0}
+early = {r[0] for r in rows if r[2]==0 and "I" in r[6][2:]}
+assert len(pairs)==27 and len(zero)==14 and zero-early=={(24,4),(25,4)}
+assert not any(r[0] in zero-early and r[2] for r in rows)
+absolute = {r[0] for r in rows if r[6][3:] not in ("CC","CI")}
+assert pairs-absolute=={(24,3),(24,4),(25,4),(28,3)}
+for bound in [0,1,2]:
+    adjacent={r[0] for r in rows if r[5]-r[6][:2].count("S")<=bound}
+    assert pairs-adjacent=={p for p in pairs if sum(p)<28-bound}
+first = {r[0] for r in rows if r[4] and (r[6][2]!="S" or (r[5] and not r[7]))}
+second = {r[0] for r in rows if r[4] and r[6][2]=="I"}
+assert (len(first),len(second))==(21,16)
+print(len(early),len(absolute),len(first),len(second))
 PY
 ~~~
 

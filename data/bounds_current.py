@@ -72,7 +72,8 @@ INCOMING19 = {**RANK21, (1, 2): 34, (1, 3): 38, (-1, 3): -6, (-1, 1): -16, (0, 1
 PRODUCTS = {**INCOMING19, (-1, -1): -24}
 RANK_ONE = {**PRODUCTS, (-1, -1): -25, (-1, 0): -22, (-1, 1): -17, (-1, 3): -7}
 NO29 = {**RANK_ONE, (-1, -1): -26}
-BOUNDS = {**NO29, (-1, -1): -27, (-1, 0): -23, (-1, 1): -18, (-1, 3): -8}
+AFTER28 = {**NO29, (-1, -1): -27, (-1, 0): -23, (-1, 1): -18, (-1, 3): -8}
+BOUNDS = {**AFTER28, (-1, -2): -28, (-1, 0): -24, (0, 1): 4, (1, 3): 37, (-1, 1): -20, (-1, 3): -12}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -813,7 +814,7 @@ def check(generate=False):
             ('duals_products.json', product_restrictions(), PRODUCTS, 46),
             ('duals_rank_one.json', rank_one_restrictions(), RANK_ONE, 40),
             ('duals_a29.json', no29_restrictions(), NO29, 36),
-            ('duals.json', current_restrictions(), BOUNDS, 30)]:
+            ('duals.json', current_restrictions(), AFTER28, 30)]:
         goals = {f'{u},{v}': model['objective'](u, v) for u, v in bounds}
         path = DATA / name
         duals = generate_duals(system, goals) if generate else json.loads(path.read_text())
@@ -826,10 +827,33 @@ def check(generate=False):
             path.write_text(json.dumps(duals, indent=1) + '\n')
     assert remaining == {(a, b) for b in range(6)
                          for a in range(max(27-b, 23), min(33-b, 34-2*b, 38-3*b)+1)}
+    # Section 75, early21.md. Keep the signed comparison conclusion on
+    # individual signatures before projecting away the two early positions.
+    # The exhaustive signature table is verified by math/74-global/inverse.py.
+    with (DATA.parent/'math/74-global/late_signatures.csv').open() as f:
+        signatures = [r for r in csv.DictReader(f) if int(r['A28'])==int(r['A29'])==0]
+    def project(rs):
+        return {(int(r['a']),int(r['b'])) for r in rs}
+    assert len(signatures)==405 and project(signatures)==remaining
+    valid=[r for r in signatures if r['state'][1]!='C' or r['state'][0]=='I']
+    assert len(valid)==318
+    early=project(valid)
+    assert remaining-early=={(23,4),(23,5),(26,4)}
+    counts.append(len(early))
+    unhit=[r for r in valid if r['state'][1]!='I']
+    assert len(unhit)==183
+    latest=project(unhit)
+    assert early-latest=={(27,0)}
+    assert remaining-latest=={(23,4),(23,5),(26,4),(27,0)}
+    assert latest=={p for p in original if fits(*p,BOUNDS)}
+    assert latest=={(a,b) for b in range(5)
+                    for a in range(max(27-b,28-2*b,24),min(33-b,34-2*b,37-3*b)+1)}
+    remaining=latest
+    counts.append(len(remaining))
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 30 and len(excluded) == 757
+    assert len(allowed) == 26 and len(excluded) == 761
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))

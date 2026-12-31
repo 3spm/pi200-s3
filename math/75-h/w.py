@@ -6,9 +6,9 @@ if not __debug__:
     raise RuntimeError('Run with assertions enabled')
 
 
-def possibilities(*, historical=False, before28=False):
-    """Yield current witnesses, or the 40-pair or 36-pair checkpoints."""
-    assert not (historical and before28)
+def possibilities(*, historical=False, before28=False, before21=False, before_in21=False, details=False):
+    """Yield current witnesses, or the 40, 36, 30 and 27 pair checkpoints."""
+    assert sum((historical,before28,before21,before_in21))<=1
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
         for row in csv.DictReader(f):
@@ -39,7 +39,19 @@ def possibilities(*, historical=False, before28=False):
                         assert S30 or t31<=1
                         if not t31:
                             assert A32 and not S30 and h<=1 and a+b<=29
-                        yield (a,b),(t27,t31,t35,tau),h,S30
+                        if not (historical or before28 or before21):
+                            # At d=0 the projection of 2A27 through 23 has rank 1.
+                            # It contains every actual double there. See early21.md.
+                            if state[0]!='I' and (state[1]=='C' or u!=int(state[0]=='S')):
+                                continue
+                            if not before_in21 and state[1]=='I':
+                                continue
+                            assert b+h<=4 and a>=24+2*h
+                        result=(a,b),(t27,t31,t35,tau),h,S30
+                        if details:
+                            yield (*result,A30,A32,state,u,v,w)
+                        else:
+                            yield result
 
 
 if __name__=='__main__':
@@ -48,11 +60,17 @@ if __name__=='__main__':
     assert len(old)==1366 and len({r[0] for r in old})==40
     past = list(possibilities(before28=True))
     assert len(past)==1086 and len({r[0] for r in past})==36
-    assert len(rows)==411 and len({r[0] for r in rows})==30
+    prior = list(possibilities(before21=True))
+    assert len(prior)==411 and len({r[0] for r in prior})==30
+    step=list(possibilities(before_in21=True))
+    assert len(step)==312 and len({r[0] for r in step})==27
+    assert len(rows)==192 and len({r[0] for r in rows})==26
+    assert {r[0] for r in step}-{r[0] for r in rows}=={(27,0)}
+    assert {r[0] for r in prior}-{r[0] for r in rows}=={(23,4),(23,5),(26,4),(27,0)}
     assert all(t[0] == 1 for _,t,_,_ in rows)
     assert all(sum(p)>=26+t[3] for p,t,_,_ in rows)
-    for i, expected in [(1,[12,18,19]), (3,[0,9,14,14,11,8])]:
+    for i, expected in [(1,[10,17,17]), (3,[0,7,13,12,9,5])]:
         counts = [len({p for p,t,h,s in rows if t[i]==k}) for k in range(len(expected))]
         assert counts==expected
         print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
-    print('PASS 411 refined rows, projection to 30 pairs with A28 = A29 = 0')
+    print('PASS 192 refined rows, projection to 26 pairs after both tests at 21')

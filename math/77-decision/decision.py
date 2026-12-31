@@ -172,7 +172,8 @@ def verify_layers(path):
 def branches():
     with (HERE.parent / '74-global/late_signatures.csv').open() as f:
         sigs = {(int(r['a']), int(r['b']), r['state']) for r in csv.DictReader(f)
-                if int(r['A28']) == int(r['A29']) == 0}
+                if int(r['A28']) == int(r['A29']) == 0
+                and r['state'][1]!='I' and (r['state'][1]!='C' or r['state'][0]=='I')}
     with (ROOT / 'data/allowed.csv').open() as f:
         allowed = {(int(r['a']), int(r['b'])) for r in csv.DictReader(f)}
     require({(a, b) for a, b, st in sigs} == allowed, 'integer projections disagree')

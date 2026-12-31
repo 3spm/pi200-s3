@@ -1,8 +1,8 @@
 # How to decide $b$ in $\pi_{200}(S^3)$
 
-**The decision is still open.** Of the [30 possible pairs](data/allowed.csv),
-seven have $b=0$, with $27\le a\le33$. One nonzero double in the actual
-group eliminates those seven. Proving zero requires exhausting every
+**The decision is still open.** Of the [26 possible pairs](data/allowed.csv),
+six have $b=0$, with $28\le a\le33$. One nonzero double in the actual
+group eliminates those six. Proving zero requires exhausting every
 possible double. This plan gives both stopping criteria and, if run to
 the end, the exact pair $(a,b)$.
 

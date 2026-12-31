@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **30 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **26 pairs**. The new calculations start at 406 pairs.
 
 [Decision roadmap for $b$](../B.md) · [First eight missing entries](../B.md#1-decide-whether-the-line-at-18-is-hit) · [Finite calculation and checker](77-decision/)
 
@@ -56,6 +56,8 @@ The [current list](../data/allowed.csv) has **30 pairs**. The new calculations s
 | 76 | [Lower product](76-grade18/) · [Fourth-page source and target](76-grade18/lift.md) | A sphere comparison for the incoming row at 18. Its fourth differential remains open | 36 |
 | 77 | [Finite decision procedure](77-decision/) · [Starting tables](77-decision/through17.json) | Exact lifting algorithm and at most 124 final double tests, conditional on the geometric columns | 36 |
 | 75 | [No extra rank at 28](../A_28.md) · [Enumeration](75-h/a28.py) | $A_{28}=A_{29}=0$ gives $a+b\ge27$ and $a\ge23$ | **30** |
+| 75 | [Finite doubles through 21](75-h/early21.md) · [Second normalization](75-h/x38.md) | $c_{21}\le i_{18}$ and $b+h\le4$ | **27** |
+| 75 | [No incoming line at 21](75-h/in21.md) · [Signed checker](75-h/in21.hpp) | $i_{21}=0$ gives $a+2b\ge28+h$ | **26** |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

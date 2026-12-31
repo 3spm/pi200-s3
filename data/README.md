@@ -2,12 +2,14 @@
 
 All live numerical outputs, certificates, minimal resolution slices, and offline replay scripts needed to reproduce the current state of $\pi_{200}(S^3)$.
 
-## Current results (30 December 2026 UTC)
+## Current results (31 December 2026 UTC)
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **30** candidate $(a,b)$ pairs |
-| `excluded.csv` | **757** pairs removed from the December 20 list of 787 |
+| `allowed.csv` | Current **26** candidate $(a,b)$ pairs |
+| `excluded.csv` | **761** pairs removed from the December 20 list of 787 |
+| [Incoming test at 21](../math/75-h/in21.md) | $i_{21}=0$ removes $(27,0)$, leaving 26 pairs and 192 refined witnesses. |
+| [Early doubling test](../math/75-h/early21.md) | The restriction $c_{21}\le i_{18}$ leaves 27 pairs. The [refined count](../math/75-h/count.py) checks 312 witnesses at this step. |
 | `duals.json` | Exact certificates after excluding the extra ranks at 28 and 29, leaving 30 pairs |
 | `duals_a29.json` | Exact certificates after excluding the extra rank at 29, leaving 36 pairs |
 | `duals_rank_one.json` | Exact certificates after the rank-one calculation, leaving 40 pairs |
