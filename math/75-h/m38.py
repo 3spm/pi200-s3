@@ -13,7 +13,8 @@ if not __debug__:
 def counts():
     from w import possibilities
     from c21count import theta
-    rows=list(possibilities(details=True))
+    print('Checkpoint before theta = 0, 192 rows and 26 pairs')
+    rows=list(possibilities(before_theta=True,details=True))
     pairs={r[0] for r in rows}
     assert (len(rows),len(pairs))==(192,26)
     allowed=[]
@@ -24,6 +25,17 @@ def counts():
         print('PASS fourth differential bit',d,'rows',len(branch),'excluded',sorted(pairs-kept))
         allowed.append(kept)
     assert len(allowed[0]&allowed[1])==18 and set.union(*allowed)==pairs
+    rows=list(possibilities(details=True))
+    pairs={r[0] for r in rows}
+    assert (len(rows),len(pairs))==(120,22)
+    print('Current theta = 0, 120 rows and 22 pairs')
+    for d,expected in enumerate([(48,16),(120,22)]):
+        branch=[r for r in rows if theta(r)<=1-d<=int(r[6][0]=='I')]
+        kept={r[0] for r in branch}
+        assert (len(branch),len(kept))==expected
+        assert pairs-kept==({(25,3),(25,4),(27,3),(28,3),(30,2),(32,1)} if d==0 else set())
+        print('PASS fourth differential bit',d,'rows',len(branch),'pairs',len(kept),'excluded',sorted(pairs-kept))
+
 
 def primary():
     dim, rows = comparison()
@@ -48,6 +60,10 @@ def signed():
     run=d['original']
     def test(path,header,**kwargs):
         assert header == here/'compat.hpp'
+        # compat sets the wrapper's global. Forward the same translated
+        # source directory to the underlying driver.
+        run.__globals__['source'] = path.parent
+        assert 's.solve(true,l);' not in (path.parent/'test.cpp').read_text()
         run(path,here/'m38.hpp',**kwargs)
     d['replay'].__globals__['original']=test
     d['driver']['run']=d['replay']

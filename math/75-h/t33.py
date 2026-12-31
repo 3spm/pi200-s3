@@ -47,7 +47,8 @@ def primary():
 
 
 def cases():
-    rows = list(possibilities(details=True))
+    print('Checkpoint before theta = 0, 192 rows and 26 pairs')
+    rows = list(possibilities(before_theta=True,details=True))
     all_pairs = {r[0] for r in rows}
     assert (len(rows),len(all_pairs)) == (192,26)
     groups = [[],[]]
@@ -66,7 +67,18 @@ def cases():
         assert all_pairs-pairs == missing[bit]
         print('PASS bit',bit,'rows',len(group),'pairs',len(pairs),'removed',sorted(missing[bit]))
     assert {r[0] for r in groups[0]+groups[1]} == all_pairs
-    print('PASS combined projection still has 26 pairs')
+    current = list(possibilities(details=True))
+    current_pairs = {r[0] for r in current}
+    assert (len(current),len(current_pairs))==(120,22)
+    print('Current theta = 0, 120 rows and 22 pairs')
+    missing = [{(25,3),(26,2),(27,1),(28,0)},
+               {(25,4),(26,3),(27,3),(28,3),(29,2),(30,2),(31,1),(32,0),(32,1),(33,0)}]
+    for bit,expected in enumerate([(93,18),(27,12)]):
+        group = [r for r in current if r[5]-r[-1]==bit]
+        pairs = {r[0] for r in group}
+        assert (len(group),len(pairs))==expected
+        assert current_pairs-pairs==missing[bit]
+        print('PASS bit',bit,'rows',len(group),'pairs',len(pairs),'removed',sorted(missing[bit]))
 
 
 if __name__ == '__main__':

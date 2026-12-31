@@ -1,4 +1,4 @@
-"""Project the conditional h tests without assuming any of their outcomes."""
+"""Verify historical projections and the sharp inequalities after theta = 0."""
 import csv
 from pathlib import Path
 from w import possibilities
@@ -66,12 +66,12 @@ def check():
         return state[0]=='I' or early==1
     step = [r for r in prior if finite(r)]
     assert step==list(possibilities(before_in21=True,details=True)) and len(step)==312
-    current = [r for r in step if r[6][1]!='I']
-    assert {r[0] for r in step}-{r[0] for r in current}=={(27,0)}
-    assert current==list(possibilities(details=True))
-    assert [r[:4] for r in current]==list(possibilities())
-    assert len(current)==192
-    projected = {(*p,h,s) for p,_,h,s,*_ in current}
+    prior_theta = [r for r in step if r[6][1]!='I']
+    assert {r[0] for r in step}-{r[0] for r in prior_theta}=={(27,0)}
+    assert prior_theta==list(possibilities(before_theta=True,details=True))
+    assert [r[:4] for r in prior_theta]==list(possibilities(before_theta=True))
+    assert len(prior_theta)==192
+    projected = {(*p,h,s) for p,_,h,s,*_ in prior_theta}
     formula = {(a,b,h,s) for s in range(2) for h in range(s,s+3)
                for a in range(24+2*h,34) for b in range(5-h)
                if max(27+h,26+2*h-s) <= a+b <= 29+h+s and max(28+h,27+2*h-s) <= a+2*b <= 33+s}
@@ -82,15 +82,51 @@ def check():
     assert len(positive)==19 and len(zero & positive)==6
     left=zero|positive
     assert base-left=={(23,4),(23,5),(26,4),(27,0)} and len(left)==26
-    assert len({r[0] for r in current if r[6][4]=='S'})==15
-    assert len({r[0] for r in current if 'S' in r[6][3:]})==18
+    assert len({r[0] for r in prior_theta if r[6][4]=='S'})==15
+    assert len({r[0] for r in prior_theta if 'S' in r[6][3:]})==18
+    print('Checkpoint before theta = 0, 192 rows and 26 pairs')
     for test,expected in [((0,0),(27,12)),((0,1),(15,8)),((1,0),(99,19)),((1,1),(51,13))]:
+        pool=[r[0] for r in prior_theta if r[4:6]==test]
+        assert (len(pool),len(set(pool)))==expected
+        print('A30,A32',test,'witnesses and pairs',expected)
+    assert left-{r[0] for r in prior_theta if sum(r[4:6])<=1}=={(24,3),(25,2),(26,1),(28,0)}
+    print('PASS finite constraint removes',sorted(base-left))
+    print('PASS h counts',list(map(len,classes)),'and',len(left),'remaining pairs')
+
+
+    # With i21 = theta = 0 the second state is S and u is fixed by the first.
+    current = [r for r in prior_theta if r[6][1]=='S' and r[7]==int(r[6][0]=='S')]
+    assert current==list(possibilities(details=True))
+    assert [r[:4] for r in current]==list(possibilities())
+    assert len(current)==120
+    projected = {(*p,h,s) for p,_,h,s,*_ in current}
+    formula = {(a,b,h,s) for s in range(2) for h in range(s,s+3)
+               for a in range(25+2*h,34) for b in range(5-h)
+               if max(28+h,27+2*h-s) <= a+b <= 29+h+s and a+2*b <= 33+s}
+    assert projected==formula and len(projected)==42
+    classes = [{(a,b) for a,b,h,s in projected if h==i} for i in range(4)]
+    assert list(map(len,classes))==[9,11,8,4]
+    zero,positive = classes[0],set.union(*classes[1:])
+    assert len(positive)==16 and len(zero & positive)==3
+    remaining = zero | positive
+    assert left-remaining=={(24,3),(24,4),(25,2),(26,1)}
+    assert remaining=={(a,b) for a in range(25,34) for b in range(5)
+                       if 28<=a+b<=33 and a+2*b<=34 and a+3*b<=37}
+    assert {(a,b) for b,(lo,hi) in enumerate([(28,33),(27,32),(26,30),(25,28),(25,25)])
+            for a in range(lo,hi+1)}==remaining
+    assert len(remaining)==22
+    assert len({r[0] for r in current if r[6][4]=='S'})==12
+    assert len({r[0] for r in current if 'S' in r[6][3:]})==15
+    print('Current theta = 0, 120 rows and 22 pairs')
+    for test,expected in [((0,0),(18,9)),((0,1),(9,6)),((1,0),(63,15)),((1,1),(30,10))]:
         pool=[r[0] for r in current if r[4:6]==test]
         assert (len(pool),len(set(pool)))==expected
         print('A30,A32',test,'witnesses and pairs',expected)
-    assert left-{r[0] for r in current if sum(r[4:6])<=1}=={(24,3),(25,2),(26,1),(28,0)}
-    print('PASS finite constraint removes',sorted(base-left))
-    print('PASS h counts',list(map(len,classes)),'and',len(left),'remaining pairs')
+    assert remaining-{r[0] for r in current if sum(r[4:6])<=1}=={(25,3),(26,2),(27,1),(28,0)}
+    print('PASS theta = 0 removes', sorted(left-remaining))
+    print('PASS h counts',list(map(len,classes)),'and 42 quadruples (a,b,h,S30)')
+    print('PASS a>=25, b>=0, 28<=a+b<=33, a+2b<=34, a+3b<=37')
+    print('PASS remaining pairs',sorted(remaining))
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Exact projection to endpoint states of the 49-pair model.
+"""Check the endpoint projections from the 49-pair model through theta = 0.
 
 Run from the project root. Only --generate uses SciPy. Verification of
 both directions is integral and does not use an optimization library.
@@ -289,11 +289,45 @@ def main(generate=False):
             verify_witness(both,pair,sig)
             latest[pair].append(sig)
     present = sorted(latest, key=lambda ab: ab[::-1])
-    with (DATA / 'allowed.csv').open() as f:
-        assert present == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
-    summary,rows=summarize(present,latest)
-    assert len(present)==26 and len(rows)==184 and sum(r[2] for r in summary[1:])==171
+    summary, rows = summarize(present, latest)
+    assert len(present) == 26 and len(rows) == 184 and sum(r[2] for r in summary[1:]) == 171
+    assert present == [(a, b) for b in range(5)
+                       for a in range(max(27-b, 28-2*b, 24), min(33-b, 34-2*b, 37-3*b)+1)]
     print('PASS 26 pairs, 171 pair/state choices, 183 checked signatures after c21 <= i18 and i21 = 0')
+
+    # The marked calculation gives theta = 0. Impose c21 = 0 on the
+    # integer signatures before refining them by the finite pinch ranks.
+    model['extra'](both, 'zero double at 21', 0, ends(21))
+    current = defaultdict(list)
+    for pair, values in latest.items():
+        for sig in values:
+            if sig[0][1] == 'S':
+                verify_witness(both, pair, sig)
+                current[pair].append(sig)
+    pairs = sorted(current, key=lambda ab: ab[::-1])
+    summary, rows = summarize(pairs, current)
+    assert len(pairs) == 22 and len(rows) == 136 and sum(r[2] for r in summary[1:]) == 126
+    assert set(present)-set(pairs) == {(24,3), (24,4), (25,2), (26,1)}
+    assert pairs == [(a, b) for b in range(5)
+                     for a in range(max(28-b, 25), min(33-b, 34-2*b, 37-3*b)+1)]
+    with (DATA / 'allowed.csv').open() as f:
+        assert pairs == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    print('PASS 22 pairs, 126 pair/state choices, 135 checked signatures with c21 = i21 = 0')
+
+    # At the finer level c18 + c21 + u = 1 - i18. Check the full
+    # signatures including A30 and A32 before projecting onto the pairs.
+    possibilities = runpy.run_path(str(HERE.parent / '75-h/w.py'))['possibilities']
+    prior = list(possibilities(before_theta=True, details=True))
+    detailed = list(possibilities(details=True))
+    assert len(prior) == 192 and {row[0] for row in prior} == set(present)
+    assert detailed == [row for row in prior
+                        if row[6][1] == 'S' and row[7] == int(row[6][0] == 'S')]
+    assert len(detailed) == 120 and {row[0] for row in detailed} == set(pairs)
+    signatures = {(pair, s[0], s[4], s[5]) for pair in pairs for s in current[pair]}
+    refined = {(pair, w, a30, a32) for pair, _, _, _, a30, a32, w, *_ in detailed}
+    assert refined <= signatures and len(refined) == 117
+    assert len({(pair, w) for pair, w, _, _ in refined}) == 108
+    print('PASS 120 refined witnesses, 117 signatures and 108 pair/state choices with u = S18')
 
 
 if __name__ == '__main__':

@@ -73,7 +73,9 @@ PRODUCTS = {**INCOMING19, (-1, -1): -24}
 RANK_ONE = {**PRODUCTS, (-1, -1): -25, (-1, 0): -22, (-1, 1): -17, (-1, 3): -7}
 NO29 = {**RANK_ONE, (-1, -1): -26}
 AFTER28 = {**NO29, (-1, -1): -27, (-1, 0): -23, (-1, 1): -18, (-1, 3): -8}
-BOUNDS = {**AFTER28, (-1, -2): -28, (-1, 0): -24, (0, 1): 4, (1, 3): 37, (-1, 1): -20, (-1, 3): -12}
+BEFORE_THETA = {**AFTER28, (-1, -2): -28, (-1, 0): -24, (0, 1): 4,
+                (1, 3): 37, (-1, 1): -20, (-1, 3): -12}
+BOUNDS = {**BEFORE_THETA, (-1, -1): -28, (-1, 0): -25, (-1, 1): -21, (-1, 3): -13}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -842,21 +844,44 @@ def check(generate=False):
     counts.append(len(early))
     unhit=[r for r in valid if r['state'][1]!='I']
     assert len(unhit)==183
-    latest=project(unhit)
-    assert early-latest=={(27,0)}
-    assert remaining-latest=={(23,4),(23,5),(26,4),(27,0)}
-    assert latest=={p for p in original if fits(*p,BOUNDS)}
-    assert latest=={(a,b) for b in range(5)
-                    for a in range(max(27-b,28-2*b,24),min(33-b,34-2*b,37-3*b)+1)}
-    remaining=latest
+    before_theta=project(unhit)
+    assert early-before_theta=={(27,0)}
+    assert remaining-before_theta=={(23,4),(23,5),(26,4),(27,0)}
+    assert before_theta=={p for p in original if fits(*p,BEFORE_THETA)}
+    assert before_theta=={(a,b) for b in range(5)
+                          for a in range(max(27-b,28-2*b,24),min(33-b,34-2*b,37-3*b)+1)}
+    assert len(before_theta)==26
+    counts.append(len(before_theta))
+
+    # With i21 = theta = 0, c18+c21+u = 1-i18 forces state[1] = S
+    # and u = S18 since u >= S18. In the pinch tests of math/75-h/w.py
+    # A28 = A29 = 0 forces v = u and leaves this interval for w.
+    split=[r for r in unhit if r['state'][1]=='S']
+    assert len(split)==135
+    def choices(r):
+        u=int(r['state'][0]=='S')
+        s30=int(r['state'][2]=='S')
+        a30,a32=int(r['A30']),int(r['A32'])
+        assert a30+s30>=1
+        return range(max(0,u-a30*s30),min(u,a32)+1)
+    current=[r for r in split if choices(r)]
+    assert len(current)==117 and sum(len(choices(r)) for r in current)==120
+    remaining=project(current)
+    assert remaining==project(split)
+    assert before_theta-remaining=={(24,3),(24,4),(25,2),(26,1)}
+    assert remaining=={p for p in original if fits(*p,BOUNDS)}
+    assert all(max(u*a+v*b for a,b in remaining)==cap for (u,v),cap in BOUNDS.items())
+    assert remaining=={(a,b) for b in range(5)
+                       for a in range(max(28-b,25),min(33-b,34-2*b,37-3*b)+1)}
     counts.append(len(remaining))
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 26 and len(excluded) == 761
+    assert len(allowed) == 22 and len(excluded) == 765
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))
+    print('Theta = 0 leaves 117 signatures with 120 refined witnesses over 22 pairs')
     print('Current bounds for u*a + v*b by (u,v)', BOUNDS)
     high = max(b for a, b in remaining)
     print(f'At b = {high} the remaining a values are', sorted(a for a, b in remaining if b == high))

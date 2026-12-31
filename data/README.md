@@ -6,8 +6,9 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **26** candidate $(a,b)$ pairs |
-| `excluded.csv` | **761** pairs removed from the December 20 list of 787 |
+| `allowed.csv` | Current **22** candidate $(a,b)$ pairs |
+| `excluded.csv` | **765** pairs removed from the December 20 list of 787 |
+| [Double at 21](../H.md) | $\theta=0$ removes $(24,3),(24,4),(25,2),(26,1)$, leaving 22 pairs and [120 refined witnesses](../math/75-h/w.py). |
 | [Incoming test at 21](../math/75-h/in21.md) | $i_{21}=0$ removes $(27,0)$, leaving 26 pairs and 192 refined witnesses. |
 | [Early doubling test](../math/75-h/early21.md) | The restriction $c_{21}\le i_{18}$ leaves 27 pairs. The [refined count](../math/75-h/count.py) checks 312 witnesses at this step. |
 | `duals.json` | Exact certificates after excluding the extra ranks at 28 and 29, leaving 30 pairs |
@@ -49,7 +50,15 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 | `duals_without_split.json` | Intermediate certificates at 486, 481, 477, 459, 435 and 430 pairs |
 | `bounds_current.py` | Replays the intermediate and final counts and verifies the pair lists |
 
-The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand gives $23\le a+b\le33$, $a+2b\le35$, $a+3b\le40$, $3b-a\le-3$, $b-a\le-15$, $b\le6$ and $a\ge20$. At $b=6$ the range is $21\le a\le22$.
+The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand, the current candidates are exactly the integer pairs satisfying
+$$
+a\ge25,\qquad b\ge0,\qquad 28\le a+b\le33,\qquad a+2b\le34,\qquad a+3b\le37.
+$$
+For $b=0,1,2,3,4$ the respective ranges of $a$ are $28$–$33$, $27$–$32$, $26$–$30$, $25$–$28$ and $25$ alone.
+
+The [finite double formula](../math/75-h/c21test.md) with $i_{21}=\theta=0$ gives $c_{21}=0$ and $u=S_{18}$. Of the 183 signatures at the 26-pair checkpoint, 135 have $S_{21}=1$. The [pinch tests](../math/75-h/w.md) with this value of $u$ retain 117 signatures with 120 choices of refined data. Both the 135 and the 117 project to the same 22 pairs.
+
+At the earlier 59-pair checkpoint the bounds were $23\le a+b\le33$, $a+2b\le35$, $a+3b\le40$, $3b-a\le-3$, $b-a\le-15$, $b\le6$ and $a\ge20$. At $b=6$ the range is $21\le a\le22$.
 
 The [three tests](../math/README.md) and [joint rank loss](../math/53-joint/) bring the count from 142 to 119. The [grade-23 proof](../math/54-grade23/), [rank shared at 21](../math/55-joint21/) and [fifteen outgoing ranks](../math/56-reserve/) bring it to 98. The [Moore comparison and fifth differential](../math/57-moore/first.md) remove 12 more pairs. [Retaining mask 68](../math/59-mask68/) excludes $(16,5)$ and $(16,6)$, leaving 84.
 

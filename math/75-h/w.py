@@ -1,4 +1,4 @@
-"""Refine the three pinch ranks by the involutive lift at 30."""
+"""Project the three pinch ranks and finite double constraints, including theta = 0."""
 from pathlib import Path
 import csv
 
@@ -6,9 +6,10 @@ if not __debug__:
     raise RuntimeError('Run with assertions enabled')
 
 
-def possibilities(*, historical=False, before28=False, before21=False, before_in21=False, details=False):
-    """Yield current witnesses, or the 40, 36, 30 and 27 pair checkpoints."""
-    assert sum((historical,before28,before21,before_in21))<=1
+def possibilities(*, historical=False, before28=False, before21=False, before_in21=False,
+                  before_theta=False, details=False):
+    """Yield current witnesses, or the 40, 36, 30, 27 and 26 pair checkpoints."""
+    assert sum((historical,before28,before21,before_in21,before_theta))<=1
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
         for row in csv.DictReader(f):
@@ -47,6 +48,12 @@ def possibilities(*, historical=False, before28=False, before21=False, before_in
                             if not before_in21 and state[1]=='I':
                                 continue
                             assert b+h<=4 and a>=24+2*h
+                            if not (before_in21 or before_theta):
+                                # The rank through 23 is c18+c21+u = 1-i18+theta.
+                                if state[:2].count('C')+u != 1-int(state[0]=='I'):
+                                    continue
+                                assert state[1]=='S' and u==int(state[0]=='S')
+                                assert a>=25+2*h and 27+tau<=a+b<=28+tau
                         result=(a,b),(t27,t31,t35,tau),h,S30
                         if details:
                             yield (*result,A30,A32,state,u,v,w)
@@ -55,7 +62,7 @@ def possibilities(*, historical=False, before28=False, before21=False, before_in
 
 
 if __name__=='__main__':
-    rows = list(possibilities())
+    rows = list(possibilities(before_theta=True))
     old = list(possibilities(historical=True))
     assert len(old)==1366 and len({r[0] for r in old})==40
     past = list(possibilities(before28=True))
@@ -69,8 +76,17 @@ if __name__=='__main__':
     assert {r[0] for r in prior}-{r[0] for r in rows}=={(23,4),(23,5),(26,4),(27,0)}
     assert all(t[0] == 1 for _,t,_,_ in rows)
     assert all(sum(p)>=26+t[3] for p,t,_,_ in rows)
-    for i, expected in [(1,[10,17,17]), (3,[0,7,13,12,9,5])]:
-        counts = [len({p for p,t,h,s in rows if t[i]==k}) for k in range(len(expected))]
-        assert counts==expected
-        print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
-    print('PASS 192 refined rows, projection to 26 pairs after both tests at 21')
+    def ranks(pool, expected):
+        for i, sizes in expected:
+            counts = [len({p for p,t,h,s in pool if t[i]==k}) for k in range(len(sizes))]
+            assert counts==sizes
+            print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
+    print('Checkpoint before theta = 0, 192 rows and 26 pairs')
+    ranks(rows, [(1,[10,17,17]), (3,[0,7,13,12,9,5])])
+    current = list(possibilities())
+    pairs = {r[0] for r in current}
+    assert (len(current),len(pairs))==(120,22)
+    assert {r[0] for r in rows}-pairs=={(24,3),(24,4),(25,2),(26,1)}
+    print('Current theta = 0, 120 rows and 22 pairs')
+    ranks(current, [(1,[7,12,13]), (3,[0,4,8,8,6,4])])
+    print('PASS remaining pairs',sorted(pairs))

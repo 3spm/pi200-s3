@@ -15,7 +15,7 @@ def theta(row):
 
 
 def main():
-    rows = list(possibilities(details=True))
+    rows = list(possibilities(before_theta=True,details=True))
     pairs = {r[0] for r in rows}
     assert (len(rows), len(pairs)) == (192, 26)
     cases = [(120, [9, 11, 8, 4], {(24,3), (24,4), (25,2), (26,1)}),
@@ -25,11 +25,15 @@ def main():
         remaining = {r[0] for r in branch}
         assert len(branch) == count and pairs - remaining == excluded
         assert [len({r[0] for r in branch if r[2] == h}) for h in range(4)] == ranks
-        print('PASS theta', value, 'rows', count, 'pairs', len(remaining),
+        print('PASS historical branch theta', value, 'rows', count, 'pairs', len(remaining),
               'by h', ranks, 'excluded', sorted(excluded))
     actual = [r for r in rows if r[6][1] == 'C']
     assert (len(actual), len({r[0] for r in actual})) == (48, 16)
-    print('PASS both cases combined leave all 26 pairs')
+    current = list(possibilities(details=True))
+    assert current==[r for r in rows if theta(r)==0]
+    assert (len(current),len({r[0] for r in current}))==(120,22)
+    assert all(r[6][1]!='C' for r in current)
+    print('PASS current theta = 0 and c21 = 0, 120 witnesses and 22 pairs')
 
 
 if __name__ == '__main__':

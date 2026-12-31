@@ -21,7 +21,7 @@ $$
         c_{21}\le\theta\le d,\qquad E=1-d+\theta.}                 \tag{1}
 $$
 Here $Y,X,Z$ have stems 199, 200 and 201. The single scalar is
-read before making changes of lift. Its value is still open.
+read before making changes of lift. The [marked comparison](erjoint.md) now proves $\theta=0$.
 
 ## Keeping both bottom directions at 13
 
@@ -145,14 +145,14 @@ $c_{21}=1$ in that case.
 ## Integer consequences
 
 Use $E=c_{18}+c_{21}+u$ from the [integer projection](../74-rank/joint.md#integer-projection).
-The [enumeration](c21count.py) partitions all 192 existing witnesses.
+The [enumeration](c21count.py) partitions the 192 witnesses before the marked calculation.
 
 | $\theta$ | Rows | Pairs | Pairs by $h=0,1,2,3$ | Excluded from the 26 |
 |---|---:|---:|---|---|
 | 0 | 120 | 22 | 9, 11, 8, 4 | $(24,3),(24,4),(25,2),(26,1)$ |
 | 1 | 72 | 21 | 8, 10, 7, 3 | $(25,4),(28,3),(30,2),(32,1),(33,0)$ |
 
-There is no unconditional exclusion from this partition.
+The [marked calculation](erjoint.md) excludes the second row, leaving 22 pairs.
 Run from the repository root with assertions enabled.
 
     python3 -B math/75-h/c21test.py

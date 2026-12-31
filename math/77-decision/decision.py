@@ -9,13 +9,15 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import runpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DIGEST = 'c7ce21502af83485a1acb22c830100cb482dc87b7024e66a0f31c0c75bfd33e5'
 TARGETS = {18: 8, 21: 18, 30: 3, 32: 1, 34: 6}
-# Last birth grade needed at each target and the maximum number of live words.
-LIMITS = {18: (15, 18), 21: (15, 18), 30: (19, 28), 32: (23, 30), 34: (23, 30)}
+# Retain all five letters for endpoint comparisons. The second is now
+# fixed to S, leaving four residual rows with the following birth limits.
+LIMITS = {18: (15, 18), 30: (19, 28), 32: (23, 30), 34: (23, 30)}
 with (HERE / 'layers.csv').open() as f:
     rows = list(csv.DictReader(f))
 Y, X, Z = ([int(row[name]) for row in rows] for name in ('Y199', 'X200', 'Z201'))
@@ -170,10 +172,14 @@ def verify_layers(path):
 
 
 def branches():
-    with (HERE.parent / '74-global/late_signatures.csv').open() as f:
-        sigs = {(int(r['a']), int(r['b']), r['state']) for r in csv.DictReader(f)
-                if int(r['A28']) == int(r['A29']) == 0
-                and r['state'][1]!='I' and (r['state'][1]!='C' or r['state'][0]=='I')}
+    possibilities = runpy.run_path(str(HERE.parent / '75-h/w.py'))['possibilities']
+    rows = list(possibilities(details=True))
+    require(len(rows) == 120, 'unexpected number of refined witnesses')
+    sigs = set()
+    for pair, _, _, _, _, _, state, u, _, _ in rows:
+        require(state[1] == 'S' and u == int(state[0] == 'S'), 'violates theta = 0')
+        sigs.add((*pair, state))
+    require(len(sigs) == 108, 'unexpected number of pair/state choices')
     with (ROOT / 'data/allowed.csv').open() as f:
         allowed = {(int(r['a']), int(r['b'])) for r in csv.DictReader(f)}
     require({(a, b) for a, b, st in sigs} == allowed, 'integer projections disagree')
@@ -190,8 +196,9 @@ def plan():
         free = sum(target[s]*sum(source[:s-1]) for s in range(11, last+1))
         print(name, 'through', last, 'bits <=', raw, 'excluding adjacent zeros <=', free)
     print('grade mask Xdim Dcols<= source_end tests<=')
-    for t, mask in TARGETS.items():
-        print(t, mask, X[t], sum(Z[:t]), *LIMITS[t])
+    for t, limit in LIMITS.items():
+        print(t, TARGETS[t], X[t], sum(Z[:t]), *limit)
+    print('Grade 21 is fixed to S by i21 = c21 = 0')
     print('Total tests <=', sum(n for _, n in LIMITS.values()),
           'residual bits <=', sum(X[t]*n for t, (_, n) in LIMITS.items()))
     sigs = branches()
@@ -299,6 +306,20 @@ def check(data, history):
                     'grade15_first_loss': died, 'hit18': hit})
     active, end, state = [], 0, ''
     for t, mask in TARGETS.items():
+        if t == 21:
+            # The marked comparison rules out a new pivot here. Keep
+            # every active word for grade 30. Audit any older table
+            # that already supplies the former grade-21 residuals.
+            require(Span(incoming[t]).reduce(mask)[0], 'incoming line at 21 contradicts i21 = 0')
+            if '21' in data['R'] and data['R']['21'] != []:
+                values = read_row(data, 'R', t, active, X[t])
+                _, result = one_line(incoming[t], X[t], mask, active, values)
+                require(result['state'] == 'S', 'double at 21 contradicts theta = 0')
+                history.append({'target': t, 'words': active.copy(), **result})
+            else:
+                history.append({'target': t, 'words': [], 'state': 'S', 'fixed': True})
+            state += 'S'
+            continue
         last, bound = LIMITS[t]
         active += [1 << j for j, k in enumerate(final) if end < birth(k) <= last]
         end = last

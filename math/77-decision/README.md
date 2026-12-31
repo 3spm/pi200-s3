@@ -45,7 +45,7 @@ Append the vertical generators in ascending bit order. Store generator
 labels, lifts and nulls, including any change of a lift by a vertical
 class. The label records birth, not the current representative.
 
-Only $D_t$ at the five targets enters the final quotient tests directly.
+Only $D_t$ at the four remaining targets enters the final quotient tests directly.
 The other $D_s$ are useful for constructing representatives, for removing
 earlier residues and for compressing the lists. We can retain all $Z_s$
 without deciding any incoming map from degree 202. They may represent
@@ -152,12 +152,14 @@ give the following final schedule.
 | $t$ | $u_t$ | $\dim X_t$ | Maximum $D_t$ columns before compression | Active words at most |
 |---:|---:|---:|---:|---:|
 | 18 | 8 | 5 | 28 | 18 |
-| 21 | 18 | 6 | 47 | 18 |
 | 30 | 3 | 7 | 85 | 28 |
 | 32 | 1 | 9 | 95 | 30 |
 | 34 | 6 | 4 | 109 | 30 |
 
-This gives 124 masks, or 784 bits, before positive pivots and hits.
+Grade 21 is fixed to S by [the incoming calculation](../75-h/in21.md)
+and [the double calculation](../75-h/erjoint.md). Retain $D_{21}$ for
+lifting. The final schedule requires at most 106 masks, or 676 bits,
+before positive pivots and hits.
 These are bounds on output sizes. Producing one mask may require
 computing many intermediate extensions.
 
@@ -336,10 +338,9 @@ The final term vanishes in the minimal tower by $d_1=0$. Check
 $L_{20}=33-i_{18}$ and the length $28-i_{18}$ of the image from 27
 through 20 using [§74](../74-outgoing/finite20.md). Add one split
 involution to the length of $B$ and subtract twice the doubling rank to
-obtain $a$. The computed letter at each target is `I` for hit, `C` for a
-double and `S` for neither. Compare the five letters and $(a,b)$ with the
-[endpoint enumeration](../74-global/late_signatures.csv) after
-[imposing $A_{29}=0$](../75-h/a29.md). This last comparison is a
+obtain $a$. The letter at each target is `I` for hit, `C` for a
+double and `S` for neither. Compare the five letters, including the fixed S at 21, and $(a,b)$
+with the [refined endpoint enumeration](../75-h/w.py). This last comparison is a
 consistency check. Membership in the enumeration cannot establish an
 actual class or boundary.
 
@@ -375,7 +376,7 @@ Do not put a coefficient 1 there in place of mask 8.
   `loss_row` on $Y_s$. On inputs born in 15 or later the latter applied
   to $O_s$ is exactly bit 1 of the old $X_{15}$ projection. Thus it
   certifies that no word in the kernel can retain this bit.
-* In `R` each input integer is a subset of `ordered_labels`, again
+* In `R` omit the row at 21 or leave it empty. The checker also audits a supplied legacy row there and requires state S. Each input integer is a subset of `ordered_labels`, again
   starting at the low bit. Compute the obstruction on the indicated
   sum. A hit target requires no residuals. The trace gives either a
   boundary word, or a dual row and pairs $[\epsilon,w]$ with

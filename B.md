@@ -1,6 +1,6 @@
 # How to decide $b$ in $\pi_{200}(S^3)$
 
-**The decision is still open.** Of the [26 possible pairs](data/allowed.csv),
+**The decision is still open.** Of the [22 possible pairs](data/allowed.csv),
 six have $b=0$, with $28\le a\le33$. One nonzero double in the actual
 group eliminates those six. Proving zero requires exhausting every
 possible double. This plan gives both stopping criteria and, if run to
@@ -40,12 +40,14 @@ If $r_j=\dim 2B_j$, then $c_t=r_t-r_{t-1}$ measures a new independent
 double whose first visible symbol is at $t$. Equivalently this is the
 dimension of $(2G\cap F^t)/(2G\cap F^{t+1})$. The half, meaning an $x$
 with double $2x$, can start much earlier. [§73](math/73-doubles/#candidate-list)
-gives exactly five possible increments, each at most one.
+gives five candidate increments, each at most one. The
+[marked fibre calculation](math/75-h/erjoint.md) gives $c_{21}=0$.
+The [incoming calculation](math/75-h/in21.md) also gives $i_{21}=0$,
+so the second letter in each five-letter state is fixed to S.
 
 | $t$ | Representative in $X_t$ | Possible birth grades of a half | Maximum tests in step 4 |
 |---:|---:|---|---:|
 | 18 | 8 | 13–15 | 18 |
-| 21 | 18 | 13–15 | 18 |
 | 30 | 3 | 13–19 | 28 |
 | 32 | 1 | 13–19, 21, 23 | 30 |
 | 34 | 6 | 13–19, 21, 23 | 30 |
@@ -129,8 +131,8 @@ for each lift before taking third differentials.
 A single 8 gives $i_{18}=1$ and $c_{18}=0$. In particular $d=0$ does this.
 If $d=1$, six further tests of vanishing remain before using
 the dependence of $A_7$. Vanishing of the entire row gives $i_{18}=0$.
-The conditional integer counts are 28 pairs for a hit, 35 for no hit and
-28, all with $b>0$, for a proved actual double at 18. The first two
+The [conditional counts](math/77-decision/decision.py) give 16 pairs for a hit, 21 for no hit and
+16, all with $b>0$, for a proved actual double at 18. The first two
 branches overlap after projection to pairs. Neither value of $d$ by
 itself settles $b$. Complete the row for the later lifting steps, even
 when its rank is already known.
@@ -197,14 +199,14 @@ dies, halves beginning at 13 or 14 can still contribute. Include them in
 step 4. If $i_{18}=1$, keep all the halves for later targets even though
 their doubles vanish through 18.
 
-## 4. Evaluate the five quotients, in order
+## 4. Evaluate the four quotients, in order
 
-Use $t=18,21,30,32,34$. Maintain a basis of **combinations of halves**
+Use $t=18,30,32,34$. Maintain a basis of **combinations of halves**
 whose doubles are zero through the previous target. Start with one unit
 per generator born through 15. Add those born in 16–19 before 30 and
 those born in 20–23 before 32. This uses
 $2F^{16}\subset F^{30}$, $2F^{20}\subset F^{32}$ and $2F^{24}=0$.
-The bounds in the first table give at most 124 residuals across all five
+The bounds in the first table give at most 106 residuals across all four
 targets.
 
 1. Reduce the listed target mask $u_t$ by $D_t$. If it is hit, record the
@@ -226,18 +228,18 @@ targets.
 
 For example, two independent halves may both double to 8 at 18. That is
 one rank at 18. Their sum now doubles to zero there and could expose a
-second rank at 21. Counting the two initial hits separately or dropping
+second rank at 30. Counting the two initial hits separately or dropping
 both halves would each give an unreliable answer.
 
 ## 5. Read off the answer and audit the proof
 
 $$
- \boxed{b=c_{18}+c_{21}+c_{30}+c_{32}+c_{34},\qquad
+ \boxed{b=c_{18}+c_{30}+c_{32}+c_{34},\qquad
         a=1+\log_2|B|-2b.}
 $$
 
-All five zero is a proof of $b=0$. One nonzero rank decides positivity.
-All five ranks decide the exact value. The length of $B$ comes from the
+Four zero ranks prove $b=0$. One nonzero rank decides positivity.
+All four ranks decide the exact value. The length of $B$ comes from the
 same lifting tables. Check the [length identity](math/77-decision/#audit)
 and [allowed pairs](data/allowed.csv). Save the map representatives,
 choices of nullhomotopies, basis changes, obstruction columns, incoming
@@ -258,6 +260,6 @@ specifies the same obstruction by a finite extension problem. Without a
 verified transfer to minimal coordinates one can [compute the image
 directly](math/77-decision/#direct-finite-decision) in the uncompressed
 tower. That gives a termination argument. Its size is prohibitive for a
-naive enumeration. The 124 bound applies only to the last pass of the
+naive enumeration. The 106 bound applies only to the last pass of the
 compressed plan. None of these counts estimates the runtime of the
 missing geometry.

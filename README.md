@@ -6,26 +6,27 @@ $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The two-primary pair $(a,b)$ remains open. There are **26 candidate pairs**.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The two-primary pair $(a,b)$ remains open. There are **22 candidate pairs**.
 The [rank at 21](math/74-global/rank-one.md) is one. The extra
 ranks at [29](math/75-h/a29.md) and [28](A_28.md) both vanish.
 The [early doubling restriction](math/75-h/early21.md) gives
 $c_{21}\le i_{18}$ and the [incoming test](math/75-h/in21.md) gives $i_{21}=0$.
-Together the results imply $a+b\ge27$, $a+2b\ge28$, $a\ge24$ and $b\le4$.
+The [marked fibre calculation](math/75-h/erjoint.md) proves
+$\theta=c_{21}=0$. Consequently $a+b\ge28$, $a\ge25$ and $b\le4$.
 
 **[Roadmap for deciding $b$](B.md)** · [Grade-18 sphere calculation](math/76-grade18/lift.md) · [Lifting tables and checker](math/77-decision/).
 The first open row tests eight incoming classes at grade 18. The final
-calculation tests doubles at 18, 21, 30, 32 and 34 on the image of the
+calculation tests doubles at 18, 30, 32 and 34 on the image of the
 stage through 36 in the stage through 34. Both $b=0$ and $b>0$ remain possible. Six pairs have $b=0$, with $28\le a\le33$.
 
 **[High-rank handoff and proof index](H.md)** · [Individual checks](math/75-h/).
 The high rank $h$ is open. Applying the simultaneous pinch constraints
-with both restrictions at 21 leaves 13 pairs for $h=0$ and 19 for $h>0$.
-The two lists overlap in 6 pairs.
+with all three restrictions at 21 leaves 9 pairs for $h=0$ and 16 for $h>0$.
+The two lists overlap in 3 pairs.
 
 For each integer $0\le b\le4$, the surviving integers $a$ form the interval
 $$
-     \max(27-b,28-2b,24)\le a\le\min(33-b,34-2b,37-3b).
+     \max(28-b,25)\le a\le\min(33-b,34-2b,37-3b).
 $$
 
 The [proof index](math/README.md) tracks the reductions from [406 pairs](data/incoming37_406.csv).
@@ -44,13 +45,14 @@ The [grade-15 calculation](math/58-grade15/) gives 64 choices for a half with th
 
 [Two vanishing ninth differentials](math/70-grade21/) give $z_{21}=3$ and force any extra incoming boundary at grade 32 to start at grade 22 or earlier. The [last coefficient of the fifth differential at 13](math/71-unit2/) is $p_{1158}=0$, so the lost direction is detected by bit 8. The [product from grade 13](math/72-incoming19/) gives $i_{19}=3$ and $c_{19}=0$. No nonzero double first appears at grade 19.
 
-The [five possible targets of doubling](math/73-doubles/) are at 18, 21, 30, 32 and 34. The [global rank argument](math/74-global/) excludes all three pairs with $a+b=23$. The two product images required for equality have a [common vanishing coordinate](math/74-global/products.md), giving $a+b\ge24$ and 46 pairs. The [simultaneous comparison](math/74-global/lift.md) and [five signed equations](math/74-global/bridge.md) eliminate the last possible extra incoming direction at 21. This [removes six more pairs](math/74-global/count40.md), one for each value of $b$. The [obstruction at 29](math/75-h/a29.md) then excludes $(22,3),(23,2),(24,1),(25,0)$. The [five source calculations at 28](A_28.md) exclude $(22,4),(22,5),(23,3),(24,2),(25,1),(26,0)$.
+The [original five targets of doubling](math/73-doubles/) were at 18, 21, 30, 32 and 34. The [global rank argument](math/74-global/) excludes all three pairs with $a+b=23$. The two product images required for equality have a [common vanishing coordinate](math/74-global/products.md), giving $a+b\ge24$ and 46 pairs. The [simultaneous comparison](math/74-global/lift.md) and [five signed equations](math/74-global/bridge.md) eliminate the last possible extra incoming direction at 21. This [removes six more pairs](math/74-global/count40.md), one for each value of $b$. The [obstruction at 29](math/75-h/a29.md) then excludes $(22,3),(23,2),(24,1),(25,0)$. The [five source calculations at 28](A_28.md) exclude $(22,4),(22,5),(23,3),(24,2),(25,1),(26,0)$.
 
 The [two normalizations at grade 13](math/75-h/early21.md) show that
 when $i_{18}=0$ no double through 27 can first appear at 21. This
 excludes $(23,4),(23,5),(26,4)$. The [incoming calculation](math/75-h/in21.md)
-excludes $(27,0)$. The refined projection gives
-$a\ge24+2h$ and $b+h\le4$. See the [complete table](H.md#pairs-by-rank).
+excludes $(27,0)$. The [test of the double at 21](math/75-h/erjoint.md)
+excludes $(24,3),(24,4),(25,2),(26,1)$. The refined projection gives
+$a\ge25+2h$, $a+b\ge28+h$ and $b+h\le4$. See the [complete table](H.md#pairs-by-rank).
 
 **The high-filtration correction is zero.** Under the stated hypotheses, [the tail proof](math/51-tail/) gives $c_{41}=0$, so $Q_{41}=B$. The same group can be recovered as the image on $\pi_{200}$ from $P_{<37}$ to $P_{<35}$. Its invariant factors remain unknown.
 
@@ -64,9 +66,10 @@ The grade-37 proof removes 24 pairs from the [430-pair checkpoint](math/40-check
 
 | Want to… | Open |
 |---|---|
-| See the **30** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **22** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
+| Check the reduction from 26 to 22 | [Double at 21](math/75-h/erjoint.md) · [Marked fibre](math/75-h/erbridge.md) · [Combined check](math/75-h/erjoint.py) |
 | Check the reduction from 27 to 26 | [Incoming images at 21](math/75-h/in21.md) · [Signed identity](math/75-h/in21.hpp) |
 | Check the reduction from 30 to 27 | [Finite doubles through 21](math/75-h/early21.md) · [Moore lift on 38](math/75-h/x38.md) · [Count](math/75-h/count.py) |
 | Check the reduction from 36 to 30 | [No extra rank at 28](A_28.md) · [Refined enumeration](math/75-h/a28.py) |
@@ -123,16 +126,16 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 
 | Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Dec 31)** |
 |---|---:|---:|---:|---:|
-| $a$ | 3–61 | 3–57 | 4–57 | **24–33** |
+| $a$ | 3–61 | 3–57 | 4–57 | **25–33** |
 | $b$ | 0–25 | 0–22 | 0–21 | **0–4** |
-| $G = a+b$ | 3–61 | 3–57 | 4–57 | **27–33** |
+| $G = a+b$ | 3–61 | 3–57 | 4–57 | **28–33** |
 | $L = a+2b$ | 3–64 | 3–59 | 4–59 | **28–34** |
 | $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 37** |
-| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ -12** |
-| $b-a$ | — | — | — | **≤ -20** |
-| Candidate pairs | 948 | 787 | 754 | **26** |
+| $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ -13** |
+| $b-a$ | — | — | — | **≤ -21** |
+| Candidate pairs | 948 | 787 | 754 | **22** |
 
-- At $b = 4$, only $a=24,25$ remain.
+- At $b = 4$, only $a=25$ remains.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -153,12 +156,14 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/). For the [rank proof](math/74-global/rank-one.md#reproduction), set the shell variable `ARCHIVE` to the root of a checkout of the tag [archive/pre-simplify](https://github.com/3spm/pi200-s3/tree/archive/pre-simplify). Among the new rank checks, only the mixed comparison needs that checkout.
 
 ```bash
-python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98 -> 86 -> 84 -> 69 -> 65 -> 64 -> 62 -> 59 -> 56 -> 49 -> 46 -> 40 -> 36 -> 30 -> 27 -> 26
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98 -> 86 -> 84 -> 69 -> 65 -> 64 -> 62 -> 59 -> 56 -> 49 -> 46 -> 40 -> 36 -> 30 -> 27 -> 26 -> 22
 python3 -B math/74-global/inverse.py
 python3 -B math/75-h/a29.py
 python3 -B math/75-h/a28.py
 python3 -B math/75-h/primary21.py
-python3 -B math/75-h/low21.py
+python3 -B math/75-h/c21test.py
+python3 -B math/75-h/erjoint.py
+python3 -B math/75-h/c21count.py
 python3 -B math/75-h/w.py
 python3 -B math/75-h/count.py
 python3 -B math/74-global/high.py
