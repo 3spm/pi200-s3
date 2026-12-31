@@ -20,6 +20,8 @@ calculation tests doubles at 18, 30, 32 and 34 on the image of the
 stage through 36 in the stage through 34. Both $b=0$ and $b>0$ remain possible. Six pairs have $b=0$, with $28\le a\le33$.
 
 **[High-rank handoff and proof index](H.md)** · [Individual checks](math/75-h/).
+
+[The degree-198 obstruction](math/78-degree198/) has $\tau_6=0$ and factors through grade 19. Each of the four pairs with $a+b=28$ needs a five-sphere source at grade 18 or earlier. The count remains 22.
 The high rank $h$ is open. Applying the simultaneous pinch constraints
 with all three restrictions at 21 leaves 9 pairs for $h=0$ and 16 for $h>0$.
 The two lists overlap in 3 pairs.
