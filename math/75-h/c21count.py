@@ -29,11 +29,11 @@ def main():
               'by h', ranks, 'excluded', sorted(excluded))
     actual = [r for r in rows if r[6][1] == 'C']
     assert (len(actual), len({r[0] for r in actual})) == (48, 16)
-    current = list(possibilities(details=True))
+    current = list(possibilities(before_b30=True,details=True))
     assert current==[r for r in rows if theta(r)==0]
     assert (len(current),len({r[0] for r in current}))==(120,22)
     assert all(r[6][1]!='C' for r in current)
-    print('PASS current theta = 0 and c21 = 0, 120 witnesses and 22 pairs')
+    print('PASS checkpoint theta = 0 and c21 = 0, 120 witnesses and 22 pairs')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # How to decide $b$ in $\pi_{200}(S^3)$
 
-**The decision is still open.** Of the [22 possible pairs](data/allowed.csv),
+**The decision is still open.** Of the [20 possible pairs](data/allowed.csv),
 six have $b=0$, with $28\le a\le33$. One nonzero double in the actual
 group eliminates those six. Proving zero requires exhausting every
 possible double. This plan gives both stopping criteria and, if run to
@@ -131,11 +131,14 @@ for each lift before taking third differentials.
 A single 8 gives $i_{18}=1$ and $c_{18}=0$. In particular $d=0$ does this.
 If $d=1$, six further tests of vanishing remain before using
 the dependence of $A_7$. Vanishing of the entire row gives $i_{18}=0$.
-The [conditional counts](math/77-decision/decision.py) give 16 pairs for a hit, 21 for no hit and
-16, all with $b>0$, for a proved actual double at 18. The first two
+The [conditional counts](math/77-decision/decision.py) give 16 pairs for a hit, 19 for no hit and
+14, all with $b>0$, for a proved actual double at 18. The first two
 branches overlap after projection to pairs. Neither value of $d$ by
 itself settles $b$. Complete the row for the later lifting steps, even
 when its rank is already known.
+
+If $i_{18}=0$, the [Moore comparison at 30](math/75-h/b30.md)
+also gives $c_{30}=0$. The incoming test at 30 still matters.
 
 ## 2. Produce all the actual halves
 

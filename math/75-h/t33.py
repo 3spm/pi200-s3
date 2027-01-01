@@ -69,16 +69,38 @@ def cases():
     assert {r[0] for r in groups[0]+groups[1]} == all_pairs
     current = list(possibilities(details=True))
     current_pairs = {r[0] for r in current}
-    assert (len(current),len(current_pairs))==(120,22)
-    print('Current theta = 0, 120 rows and 22 pairs')
-    missing = [{(25,3),(26,2),(27,1),(28,0)},
-               {(25,4),(26,3),(27,3),(28,3),(29,2),(30,2),(31,1),(32,0),(32,1),(33,0)}]
-    for bit,expected in enumerate([(93,18),(27,12)]):
+    assert (len(current),len(current_pairs))==(105,20)
+    print('Current c30 <= i18, 105 rows and 20 pairs')
+    missing = [{(26,2),(27,1),(28,0)},
+               {(26,3),(27,3),(28,3),(29,2),(30,2),(31,1),(32,0),(32,1),(33,0)}]
+    for bit,expected in enumerate([(81,17),(24,11)]):
         group = [r for r in current if r[5]-r[-1]==bit]
         pairs = {r[0] for r in group}
         assert (len(group),len(pairs))==expected
         assert current_pairs-pairs==missing[bit]
         print('PASS bit',bit,'rows',len(group),'pairs',len(pairs),'removed',sorted(missing[bit]))
+
+    # The two inequalities of b30.md concern the same bit rho on X19[16].
+    union=set()
+    for rho,expected in enumerate([(93,20),(36,12)]):
+        retained=[]
+        for row in current:
+            pair,_,_,s,a30,a32,state,_,_,w = row
+            epsilon=a32-w
+            if rho>int(state[4]=='I'):
+                continue
+            if state[0]!='I' and epsilon>rho:
+                continue
+            if not (s and a30) and rho>epsilon:
+                continue
+            retained.append(row)
+        union.update(retained)
+        pairs={r[0] for r in retained}
+        assert (len(retained),len(pairs))==expected
+        assert current_pairs-pairs==({(26,3),(27,3),(28,3),(29,2),(30,2),(31,1),(32,1),(33,0)}
+                                    if rho else set())
+        print('PASS conditional rho',rho,'rows and pairs',expected)
+    assert union==set(current)
 
 
 if __name__ == '__main__':

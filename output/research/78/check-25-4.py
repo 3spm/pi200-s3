@@ -9,10 +9,12 @@ if not __debug__:
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 sys.path.insert(0, str(root / "math/75-h"))
 from w import possibilities
-rows = list(possibilities(details=True))
+rows = list(possibilities(before_b30=True,details=True))
+current = {r[0] for r in possibilities()}
 pairs = {r[0] for r in rows}
 with (root / "data/allowed.csv").open() as f:
-    assert pairs == {(int(r["a"]), int(r["b"])) for r in csv.DictReader(f)}
+    assert current == {(int(r["a"]), int(r["b"])) for r in csv.DictReader(f)}
+assert pairs-current == {(25,3),(25,4)} and len(current) == 20
 assert len(rows) == 120 and len(pairs) == 22
 only = [r for r in rows if r[0] == (25, 4)]
 assert len(only) == 1
@@ -20,7 +22,7 @@ assert {p for p in pairs if p[1] == 4} == {(25,4)}
 pair, tau, h, s, A, B, state, *rest = only[0]
 assert (state, h, s, A, B) == ("CSCCC", 0, 0, 1, 0)
 assert {r[0] for r in rows if r[6] != "CSCCC"} == pairs - {(25,4)}
-print("Unique candidate for (25,4)", only[0])
+print("Unique historical candidate for (25,4)", only[0])
 
 def span(columns):
     result = {0}
@@ -69,4 +71,4 @@ print("Checked", count, "possible choices of the undetermined table entries.")
 print("The ten specified vectors have joint rank 10, with rank 6 through 34.")
 print("Their right image has rank 6. The left image on the right kernel has rank 4.")
 print("This checks implications only. No upper bound on the actual joint rank was imposed.")
-print("Unconditional candidate count", len(pairs))
+print("Current candidate count", len(current), "after excluding", sorted(pairs-current))

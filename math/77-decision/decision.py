@@ -174,12 +174,13 @@ def verify_layers(path):
 def branches():
     possibilities = runpy.run_path(str(HERE.parent / '75-h/w.py'))['possibilities']
     rows = list(possibilities(details=True))
-    require(len(rows) == 120, 'unexpected number of refined witnesses')
+    require(len(rows) == 105, 'unexpected number of refined witnesses')
     sigs = set()
     for pair, _, _, _, _, _, state, u, _, _ in rows:
         require(state[1] == 'S' and u == int(state[0] == 'S'), 'violates theta = 0')
+        require(state[2] != 'C' or state[0] == 'I', 'violates c30 <= i18')
         sigs.add((*pair, state))
-    require(len(sigs) == 108, 'unexpected number of pair/state choices')
+    require(len(sigs) == 93, 'unexpected number of pair/state choices')
     with (ROOT / 'data/allowed.csv').open() as f:
         allowed = {(int(r['a']), int(r['b'])) for r in csv.DictReader(f)}
     require({(a, b) for a, b, st in sigs} == allowed, 'integer projections disagree')

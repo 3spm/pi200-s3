@@ -124,9 +124,9 @@ This comparison takes place entirely in the projected equations.
 ## Integer consequence and replay
 
 A failure to lift $z$ through 34 would give
-$(i_{30}-1)+i_{34}\ge1$. After the [double calculation](erjoint.md) this
-would leave 78 of the 120 witnesses, with 16 distinct pairs,
-excluding $(25,4),(27,3),(28,3),(30,2),(32,1),(33,0)$.
+$(i_{30}-1)+i_{34}\ge1$. After the [comparison at 30](b30.md) this
+would leave 69 of the 105 witnesses, with 15 distinct pairs,
+excluding $(27,3),(28,3),(30,2),(32,1),(33,0)$.
 The calculation leaves the value of the test open.
 
 Run `python3 -B math/75-h/z22joint.py` from the repository root.

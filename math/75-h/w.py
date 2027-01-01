@@ -1,4 +1,4 @@
-"""Project the three pinch ranks and finite double constraints, including theta = 0."""
+"""Project the three pinch ranks and finite double constraints, through the comparison at 30."""
 from pathlib import Path
 import csv
 
@@ -7,9 +7,9 @@ if not __debug__:
 
 
 def possibilities(*, historical=False, before28=False, before21=False, before_in21=False,
-                  before_theta=False, details=False):
-    """Yield current witnesses, or the 40, 36, 30, 27 and 26 pair checkpoints."""
-    assert sum((historical,before28,before21,before_in21,before_theta))<=1
+                  before_theta=False, before_b30=False, details=False):
+    """Yield current witnesses, or the 40, 36, 30, 27, 26 and 22 pair checkpoints."""
+    assert sum((historical,before28,before21,before_in21,before_theta,before_b30))<=1
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
         for row in csv.DictReader(f):
@@ -54,6 +54,12 @@ def possibilities(*, historical=False, before28=False, before21=False, before_in
                                     continue
                                 assert state[1]=='S' and u==int(state[0]=='S')
                                 assert a>=25+2*h and 27+tau<=a+b<=28+tau
+                                if not before_b30:
+                                    # A double starting at 30 requires i18 = 1.
+                                    # Apply to each state before projecting. See b30.md.
+                                    if state[2]=='C' and state[0]!='I':
+                                        continue
+                                    assert a>=26+2*h-S30 and b+h<=3+S30
                         result=(a,b),(t27,t31,t35,tau),h,S30
                         if details:
                             yield (*result,A30,A32,state,u,v,w)
@@ -83,10 +89,16 @@ if __name__=='__main__':
             print('PASS exact rank counts',('t31' if i==1 else 'tau'),counts)
     print('Checkpoint before theta = 0, 192 rows and 26 pairs')
     ranks(rows, [(1,[10,17,17]), (3,[0,7,13,12,9,5])])
-    current = list(possibilities())
+    current = list(possibilities(before_b30=True))
     pairs = {r[0] for r in current}
     assert (len(current),len(pairs))==(120,22)
     assert {r[0] for r in rows}-pairs=={(24,3),(24,4),(25,2),(26,1)}
-    print('Current theta = 0, 120 rows and 22 pairs')
+    print('Checkpoint after theta = 0, 120 rows and 22 pairs')
     ranks(current, [(1,[7,12,13]), (3,[0,4,8,8,6,4])])
-    print('PASS remaining pairs',sorted(pairs))
+    latest = list(possibilities())
+    kept = {r[0] for r in latest}
+    assert (len(latest),len(kept))==(105,20)
+    assert pairs-kept=={(25,3),(25,4)}
+    print('Current c30 <= i18, 105 rows and 20 pairs')
+    ranks(latest, [(1,[5,9,13]), (3,[0,3,7,8,6,4])])
+    print('PASS remaining pairs',sorted(kept))

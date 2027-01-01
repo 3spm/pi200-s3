@@ -1,4 +1,4 @@
-"""Verify historical projections and the sharp inequalities after theta = 0."""
+"""Verify historical projections and the sharp inequalities through the comparison at 30."""
 import csv
 from pathlib import Path
 from w import possibilities
@@ -96,8 +96,8 @@ def check():
 
     # With i21 = theta = 0 the second state is S and u is fixed by the first.
     current = [r for r in prior_theta if r[6][1]=='S' and r[7]==int(r[6][0]=='S')]
-    assert current==list(possibilities(details=True))
-    assert [r[:4] for r in current]==list(possibilities())
+    assert current==list(possibilities(before_b30=True,details=True))
+    assert [r[:4] for r in current]==list(possibilities(before_b30=True))
     assert len(current)==120
     projected = {(*p,h,s) for p,_,h,s,*_ in current}
     formula = {(a,b,h,s) for s in range(2) for h in range(s,s+3)
@@ -117,7 +117,7 @@ def check():
     assert len(remaining)==22
     assert len({r[0] for r in current if r[6][4]=='S'})==12
     assert len({r[0] for r in current if 'S' in r[6][3:]})==15
-    print('Current theta = 0, 120 rows and 22 pairs')
+    print('Checkpoint after theta = 0, 120 rows and 22 pairs')
     for test,expected in [((0,0),(18,9)),((0,1),(9,6)),((1,0),(63,15)),((1,1),(30,10))]:
         pool=[r[0] for r in current if r[4:6]==test]
         assert (len(pool),len(set(pool)))==expected
@@ -126,7 +126,40 @@ def check():
     print('PASS theta = 0 removes', sorted(left-remaining))
     print('PASS h counts',list(map(len,classes)),'and 42 quadruples (a,b,h,S30)')
     print('PASS a>=25, b>=0, 28<=a+b<=33, a+2b<=34, a+3b<=37')
-    print('PASS remaining pairs',sorted(remaining))
+
+    # Independent filter of every detailed witness before projection.
+    latest = [r for r in current if int(r[6][2]=='C') <= int(r[6][0]=='I')]
+    assert latest == list(possibilities(details=True))
+    assert [r[:4] for r in latest] == list(possibilities())
+    assert len(latest) == 105
+    assert len({(r[0],r[4],r[5],r[6]) for r in latest}) == 102
+    assert len({(r[0],r[6]) for r in latest}) == 93
+    projected = {(*p,h,s) for p,_,h,s,*_ in latest}
+    formula = {(a,b,h,s) for s in range(2) for h in range(s,s+3)
+               for a in range(26+2*h-s,34) for b in range(4-h+s)
+               if max(28+h,27+2*h-s) <= a+b <= 29+h+s and a+2*b <= 32+2*s}
+    assert projected == formula and len(projected) == 37
+    assert len({(a,b,h) for a,b,h,s in projected}) == 30
+    classes = [{(a,b) for a,b,h,s in projected if h==i} for i in range(4)]
+    assert list(map(len,classes)) == [7,11,8,4]
+    zero,positive = classes[0],set.union(*classes[1:])
+    assert len(positive)==16 and len(zero & positive)==3
+    kept = zero | positive
+    assert remaining-kept == {(25,3),(25,4)}
+    assert kept == {(a,b) for b in range(4)
+                    for a in range(max(26,28-b),min(33-b,34-2*b,37-3*b)+1)}
+    assert len(kept)==20
+    assert len({r[0] for r in latest if r[6][4]=='S'})==11
+    assert len({r[0] for r in latest if 'S' in r[6][3:]})==13
+    print('Current c30 <= i18, 105 rows and 20 pairs')
+    for test,expected in [((0,0),(18,9)),((0,1),(9,6)),((1,0),(54,14)),((1,1),(24,9))]:
+        pool=[r[0] for r in latest if r[4:6]==test]
+        assert (len(pool),len(set(pool)))==expected
+        print('A30,A32',test,'witnesses and pairs',expected)
+    assert kept-{r[0] for r in latest if sum(r[4:6])<=1}=={(26,2),(27,1),(28,0)}
+    print('PASS c30 <= i18 removes', sorted(remaining-kept))
+    print('PASS h counts',list(map(len,classes)),'and 37 quadruples (a,b,h,S30)')
+    print('PASS remaining pairs',sorted(kept))
 
 
 if __name__ == '__main__':

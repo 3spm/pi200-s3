@@ -1,21 +1,43 @@
 # The high rank $h$ in $\pi_{200}(S^3)_{(2)}$
 
-**22 pairs remain.** The [marked fibre calculation](math/75-h/erjoint.md)
-proves $\theta=c_{21}=0$. This excludes $(24,3),(24,4),(25,2),(26,1)$
-from the previous 26. In particular $a+b\ge28+h$ and $a\ge25+2h$.
-The cases $h=0$ and $h>0$ retain 9 and 16 pairs respectively,
+**20 pairs remain.** The [comparison at 30](math/75-h/b30.md)
+proves $c_{30}\le i_{18}$. This excludes $(25,3)$ and $(25,4)$
+from the previous 22. In particular $a\ge26$, $b\le3$ and
+$a+b\ge28+h$. The cases $h=0$ and $h>0$ retain 7 and 16 pairs,
 with 3 in common.
 **The value of $h$ remains open.**
 
-[Proof at 21](math/75-h/erjoint.md) · [Progress on the three classes](#progress-after-the-exclusion-at-28) · [Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 22 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
+[Proof at 30](math/75-h/b30.md) · [Proof at 21](math/75-h/erjoint.md) · [Progress on the three classes](#progress-after-the-exclusion-at-28) · [Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 20 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
 
 All results use the [standing comparison and convergence hypotheses](math/74-global/).
 Paths are relative to the repository root. Counts in the earlier
 proof notes refer to their stated checkpoints. The summary and
-replays here include all three restrictions at 21. The
+replays here include all three restrictions at 21 and the new one at 30. The
 [common placement comparison](A_28.md#a28translation) and
 [Boolean calculation for the obstruction at 20](A_28.md#a28value13)
 are available for further signed tests.
+
+## Excluding both pairs with $a=25$
+
+A surviving double at 30 requires an incoming image at 18.
+In particular doubles cannot start at both layers. The [full proof](math/75-h/b30.md)
+uses a [comparison from the cone of $\eta$ to a Moore source](math/75-h/b30cone.md).
+When the incoming test at 30 vanishes, its top obstruction kills
+involutions whose right product with $\eta$ through 19 is zero or
+the absolute image of $Z_{19}[6]$.
+
+With $i_{18}=0$ the [early reduction](math/75-h/erqk.md) leaves
+two masks at 13. For [mask 32](math/75-h/x32.md) the already
+determined obstruction of the degree-198 lift vanishes. For
+mask 38 a [short Moore extension](math/75-h/g38.md) clears the
+first reading. A [simultaneous extension](math/75-h/d38.md)
+and a [square product](math/75-h/y20sig.md) clear bit 128 at
+18. [Two cone comparisons](math/75-h/qd38.md) equate it to
+one of the tests at 19. A [coextension of $\nu$](math/75-h/q38.md)
+with its lift fixed through 17 clears the other. This leaves precisely
+the alternatives above. The new restriction removes 15 of the 120
+witnesses after [the marked fibre calculation](math/75-h/erjoint.md).
+Both eliminated pairs had $h=0$.
 
 ## What decides the question
 
@@ -31,7 +53,95 @@ Here $S_i$ counts an unused surviving direction at $i$. The [finite rank theorem
 | $v$ | $X_{35}[21]$ | $\dim\langle\pi u,\pi v\rangle=S_{34}+S_{32}$ |
 | $w$ | $X_{30}[3]$ | $\dim\langle\pi u,\pi v,\pi w\rangle=h$ |
 
-Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 12 pairs. A nonzero image of either $u$ or $v$ leaves at most 15. The rank of a span can be smaller than the number of nonzero images.
+Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 11 pairs. A nonzero image of either $u$ or $v$ leaves at most 13. The rank of a span can be smaller than the number of nonzero images.
+
+## Two finite ways to test for incoming images
+
+The [three-layer order test](math/75-h/line186.md) uses any lift of
+$U(186,26)[1]$ through 28. Its order is four after adjoining layers
+21 through 25, and $4-2z_{23}$ after adjoining layer 20 as well.
+Its double has terminal mask 38. Two independent columns clear 4 and
+32. The remaining bit 2 has incoming image precisely $2z_{23}$.
+The [degree-193 calculation](math/75-h/interval193.md) gives
+$$
+ \pi_{193}B[23,29]\cong
+ (\mathbb Z/2)^{12+z_{23}}\oplus(\mathbb Z/4)^{4-z_{23}}.
+$$
+Doubling and the two indicated right products on $\pi_{193}B[27,30]$
+have a common kernel after mapping to their respective intervals.
+The order drop in either calculation would leave 12 pairs. Both are
+tests of the same open coefficient. Run
+`python3 -B math/75-h/interval193.py` for the joint signed replay.
+
+There is a [six-layer calculation in degree 194](math/75-h/interval194.md).
+Let $e$ be any lift of $U(193,27)[8]$ to the ordinary interval
+$B[27,28]$. Let $q$ be the rank of $e\eta$ after adjoining down to 23.
+Then
+$$
+ q=1-z_{23},\qquad
+ \pi_{194} B[23,28]\cong(\mathbb Z/2)^{15+q}.
+$$
+The product is nonzero on the two layers alone. Vanishing on the
+larger interval is equivalent to [exclusion of top mask 2](math/75-h/top194.md)
+for one Moore extension. The [shortest prescription](math/75-h/interval194.md#a-single-column-without-intermediate-corrections)
+is to take $U(196,25)[3]$ with no intermediate corrections through
+29 and read bit 4 of its obstruction at 30. The bit is $z_{23}$.
+It is one exactly when the product of $U(192,29)[1]$ with $\nu$
+vanishes on $B[25,30]$, equivalently $q=0$. This gives $i_{30}=2$
+in the vanishing case.
+
+There is a [second product test](math/75-h/w18line.md#testing-all-directions-with-a-single-right-product).
+Take any lift $y$ of $U(198,30)[1]$ through 31 starting at 30.
+Then $y\nu$ survives on $B[19,31]$. Its vanishing on $B[18,31]$
+would imply $i_{34}=1$ before the quotient by doubles. The product
+vanishes exactly when the dimension of the initial symbols in $W_{18}$
+lifting through 31 is four. There are five through 30 and two
+of these extend over the tail by third differentials. Failure of
+any of the three remaining units $2,4,32$ suffices. The
+[determinant for unit 2](math/75-h/w18line.md#finite-formula)
+uses 15 scalar readings in the same ordinary diagram.
+
+| Extra hypothesis | Current rows retained | Distinct pairs |
+|---|---:|---:|
+| None | 105 | 20 |
+| $e\eta$ vanishes after adjoining 23 | 27 | 12 |
+| $y\nu$ vanishes after adjoining 18 | 57 | 14 |
+| Both | 15 | 8 |
+
+These are [conditional upper bounds](math/75-h/top194.md#combining-with-the-degree-202-test).
+Neither numerical test is settled. Run
+`python3 -B math/75-h/interval194.py --count-only` for the joint table.
+The full signed replays are `python3 -B math/75-h/interval194.py`
+and `python3 -B math/75-h/w18line.py`.
+
+## Testing parity using three higher spheres
+
+The [squaring-map calculation](math/75-h/squaring.md) computes the
+order and the number of order-four factors without a filtration
+on the three-sphere. Let $K_i(d)=\pi_i S^d[2]$,
+$Q_i(d)=\pi_i S^d/2$ and write $k_i(d),q_i(d)$ for their dimensions.
+All groups are at two. Put
+$$
+ t=\dim\ker(E^2:K_{199}(7)\to K_{201}(9)),\qquad
+ v=\operatorname{rank}(E^2:Q_{200}(7)\to Q_{202}(9)).
+$$
+Then
+$$
+ a+2b=k_{200}(5)+q_{201}(5)-k_{201}(9)+t-v .
+$$
+Even length would leave **11 pairs** and odd length **9 pairs**.
+The note gives a second version using a single suspension calculation
+with mod-four coefficients. The [checker](math/75-h/squaring.py) compares
+the cancellation identity with 32 small degrees. The five inputs
+above have not been evaluated in the target degrees.
+
+The [unitary bundle argument](math/75-h/unitary.md) gives an independent
+test for $b>0$. Let $P^{201}(2)$ have top pinch $q$, and let $\iota$ include
+$S^5$ into $\Sigma\mathbb HP^2$. Finding a single $y\in K_{200}(5)$ with
+$\iota y\eta_{200}q\ne0$ would retain **14 pairs**. A zero composite
+does not decide the question. The [three-term parity test](math/75-h/unitary.md#the-order-from-a-map-of-moore-sources)
+and [periodic summands](math/75-h/moore_j.md) isolate an odd contribution
+and three cancelling pairs of directions. The residual parity remains open.
 
 ## A sharper rank bound
 
@@ -54,20 +164,20 @@ The [marked calculation](math/75-h/erjoint.md) determines the
 rank of the doubles from 27 through 23 as $1-i_{18}$. The early
 excess $u$ in the [integer calculation](math/74-rank/joint.md#integer-projection)
 is thus $S_{18}$. Every actual double has its first nonzero
-symbol at 18, 30, 32 or 34. The three late slots have to accommodate
-the $h$ unused directions, so $b+h\le4$.
+symbol at 18, 30, 32 or 34. By [the comparison at 30](math/75-h/b30.md#projection),
+$c_{18}+c_{30}\le1$, so $b+h\le3+s$.
 
-The **integer projection** of all 120 refinements onto $(a,b,h,s)$
+The **integer projection** of all 105 refinements onto $(a,b,h,s)$
 consists exactly of the integer points satisfying the boxed bounds and
 $$
  s\in\{0,1\},\qquad 0\le h-s\le2,\qquad
- a\ge25+2h,\qquad 0\le b\le4-h,\qquad a+2b\le33+s .
+ a\ge26+2h-s,\qquad 0\le b\le3+s-h,\qquad a+2b\le32+2s .
 $$
-There are 42 quadruples, 32 triples $(a,b,h)$ and 22 pairs.
-Fixing $h$ to $0,1,2,3$ gives $9,11,8,4$ pairs respectively.
+There are 37 quadruples, 30 triples $(a,b,h)$ and 20 pairs.
+Fixing $h$ to $0,1,2,3$ gives $7,11,8,4$ pairs respectively.
 The [rank checker](math/75-h/count.py) starts with the 411
 refinements at the [previous checkpoint](A_28.md#six-exclusions)
-and applies the restrictions at 21 before projecting.
+and applies the restrictions at 21 and 30 before projecting.
 These are necessary conditions. Realization of an integer point
 requires additional homotopy information.
 
@@ -77,17 +187,16 @@ requires additional homotopy information.
 
 A cell lists every $h$ with a witness at its row $a$ and column $b$. A dash means the pair is excluded. These are necessary conditions only.
 
-| $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ | $b=4$ |
-|---:|:---:|:---:|:---:|:---:|:---:|
-| 25 | — | — | — | 0 | 0 |
-| 26 | — | — | 0 | 0 | — |
-| 27 | — | 0 | 0, 1 | 1 | — |
-| 28 | 0 | 0, 1 | 1 | 1 | — |
-| 29 | 0, 1 | 1, 2 | 1, 2 | — | — |
-| 30 | 1, 2 | 1, 2 | 2 | — | — |
-| 31 | 1, 2 | 2, 3 | — | — | — |
-| 32 | 2, 3 | 3 | — | — | — |
-| 33 | 3 | — | — | — | — |
+| $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ |
+|---:|:---:|:---:|:---:|:---:|
+| 26 | — | — | 0 | 0 |
+| 27 | — | 0 | 0, 1 | 1 |
+| 28 | 0 | 0, 1 | 1 | 1 |
+| 29 | 0, 1 | 1, 2 | 1, 2 | — |
+| 30 | 1, 2 | 1, 2 | 2 | — |
+| 31 | 1, 2 | 2, 3 | — | — |
+| 32 | 2, 3 | 3 | — | — |
+| 33 | 3 | — | — | — |
 
 ### The two remaining extra ranks
 
@@ -98,11 +207,11 @@ The following sets overlap.
 |---:|---:|---:|---:|---|
 | 0 | 0 | 18 | 9 | $(28,3),(30,2),(32,1)$ |
 | 0 | 1 | 9 | 6 | None |
-| 1 | 0 | 63 | 15 | $(25,4),(26,3),(27,3)$ |
-| 1 | 1 | 30 | 10 | $(25,3),(26,2),(27,1),(28,0)$ |
+| 1 | 0 | 54 | 14 | $(26,3),(27,3)$ |
+| 1 | 1 | 24 | 9 | $(26,2),(27,1),(28,0)$ |
 
 The joint upper bound $A_{30}+A_{32}\le1$ remains open. It would
-remove all four pairs of total 28, leaving 18.
+remove all three pairs of total 28, leaving 17.
 
 <a id="replay-rank"></a>
 
@@ -115,6 +224,9 @@ python3 -B math/75-h/primary21.py
 python3 -B math/75-h/c21test.py
 python3 -B math/75-h/erjoint.py
 python3 -B math/75-h/c21count.py
+python3 -B math/75-h/b30cone.py
+python3 -B math/75-h/rank38.py
+python3 -B math/75-h/y20sig.py
 python3 -B math/75-h/w.py
 python3 -B math/75-h/count.py
 ~~~
@@ -181,7 +293,7 @@ $$
                    c_{21}\le\theta\le A_3\le i_{18}.
 $$
 If $d_4^*=0$ then $i_{18}=1$ and 16 pairs remain.
-The case $d_4^*=1$ retains all 22. The differential remains open.
+The case $d_4^*=1$ retains all 20. The differential remains open.
 Run the
 [comparison](math/75-h/m38.py) from the root with assertions enabled.
 
@@ -228,7 +340,14 @@ A [joint test on the symbol at 22](math/75-h/z22joint.md)
 gives an explicit formula for the obstruction at $X_{34}[2]$
 when $z_{23}=0$. It uses three carries and 17 successive unit
 entries. Failure of $Z_{22}[2]$ to lift through 34 would leave
-16 pairs. The value of this test remains open.
+15 pairs. The value of this test remains open.
+
+The [degree-137 calculation](math/75-h/d137.md) forces three
+third-gap entries to vanish. Every lift of $U(137,10)[8]$ through
+13 has obstruction bit 1 at $U(136,14)$ equal to $d_4^*$.
+The symbol $U(137,10)[2]$ always lifts through 14 and admits a
+Moore extension there. Requiring zero initial top on this Moore
+extension is equivalent to $d_4^*=0$.
 
 ### A test on involutions through 32
 
@@ -243,8 +362,37 @@ $$
               \epsilon=A_{32}-w=1+S_{30}-t_{31},
 $$
 where $w$ is the last excess in the integer calculation.
-The [two cases](math/75-h/t33.py) leave 18 pairs if $\epsilon=0$
-and 12 if $\epsilon=1$. Both cases are open.
+The [two cases](math/75-h/t33.py) leave 17 pairs if $\epsilon=0$
+and 11 if $\epsilon=1$. Both cases are open.
+
+For $S_{30}=0$, a nonzero $\epsilon$ requires the
+[five-sphere source](math/75-h/eh31.md) for $H X_{31}[5]$.
+The [obstruction in degree 198](math/78-degree198/) factors
+through grade 19 and gives $\tau_6=\tau_{30}=0$. Consequently
+the source must start at 18 or earlier. A start at 18 requires
+$\xi(X_{19}[16])=1$. All six witnesses for the three remaining
+pairs with $a+b=28$ require a source. Excluding it in all
+grades would leave 17 pairs. This remains open.
+
+For a class through 29 starting at 16 or later, the
+[low right product reduction](math/75-h/erqk.md) leaves two tests
+for $\xi$, on chosen lifts of $X_{17}[2]$ and $X_{19}[16]$.
+Under $i_{18}=0$, [one test at 19](math/75-h/b30.md#the-second-incoming-test)
+suffices on **all** involutions through 29. If $c_{18}=1$ it
+suffices on the whole group through 29. In particular
+$c_{18}=A_{32}=1$ requires $\xi(X_{19}[16])=1$.
+
+More precisely, for $\rho=\xi(X_{19}[16])$ the
+[rank formula on involutions](math/75-h/b30.md#relation-to-the-obstruction-in-degree-198)
+gives $\epsilon\le\rho$ if $i_{18}=0$ and $\rho\le\epsilon$
+if $S_{30}A_{30}=0$. A proof of $\rho=1$ would leave 12 pairs.
+The zero alternative still allows all 20.
+
+The [comparison at 33](math/75-h/q33.md) and
+[the two Moore parameters](math/75-h/p31.md) give
+$R T_{33}[4]=0$, $R X_{31}[5]=0$ and $R X_{34}[6]=Y_{34}[40]$.
+For a pure top obstruction 5 the [uncorrected Moore image](math/75-h/nr31.md)
+has $f(NRm)=1$. A change by a pinch can change that test.
 
 ## Progress after the exclusion at 28
 
@@ -496,7 +644,7 @@ $a=1$ and $\xi(x_e)=0$, under the same assumption.
 A nonzero $a$ forces $h\le2$. If $2y$ is zero through 21, a
 nonzero $a$ even forces the extra ordinary incoming direction
 at $X_{30}$. The respective [conditional counts](math/75-h/j27.md#conditional-projection)
-at that checkpoint were 23 and 18 pairs. After the marked calculation at 21 they are 16 and 12 pairs. Both are conditional.
+at that checkpoint were 23 and 18 pairs. After the marked calculation at 21 they were 16 and 12 pairs. After the comparison at 30 both give 12 pairs. Both are conditional.
 For $y$ starting at 16 or later, $a=1$ would force $z_{23}=1$.
 The [shorter tests](math/75-h/z23short.md) express $z_{23}$ using
 fifth, sixth and seventh obstructions in lower degrees.
@@ -661,10 +809,10 @@ units $Q,T,Y$ in degrees 197 through 199. All three masks
 $6,24,30$ at $Y_{21}$ lift through 32. Their well-defined
 obstructions $\tau$ on bit 4 of $T_{33}$ satisfy
 $$
-              \tau_{24}=0,\qquad \tau_6=\tau_{30}.
+              \tau_{24}=\tau_6=\tau_{30}=0.
 $$
-In particular a five-sphere source from 20 with boundary 30
-requires $\tau_6=0$. The symbol $Y_{21}[24]$ **lifts through 34**.
+The last two vanishings use the [extension of $\eta$](math/78-degree198/).
+The symbol $Y_{21}[24]$ **lifts through 34**.
 It lifts through 35 exactly when bit 1 of $Q_{34}$ is zero in
 the specified connecting class from degree 198. This tests extension
 of the boundary. The left product null required for a five-sphere
@@ -782,9 +930,9 @@ If $j+p+q=\delta$, the [common low-stage formula](#h-sat) says $B_{22}(26)=B_{22
 
 The stabilized Hopf image of the matching class through 25 therefore extends through 34. After subtraction the difference has a lift on $B[23,28]$. This puts $\sigma c|_{25}$ in $D+E$ in [the terminal obstruction argument](#h-c24-the-terminal-obstruction), which is impossible. The symbols $D,E$ there are subgroups of the stable sphere and are separate from the groups $D_t$ above.
 
-A source starting at 21 or later has zero fibre boundary through 21. Thus if $j=p=q=0$, a half cannot exist on $P[22,35]$ even if the proposed stable ninth differential is nonzero. Every remaining witness for $(25,4)$ has $h=0$
-and ends in $CCC$. This requires $D_{33}/D_{34}\ne0$.
-Proving that quotient zero would exclude the pair.
+A source starting at 21 or later has zero fibre boundary through 21. Thus if $j=p=q=0$, a half cannot exist on $P[22,35]$ even if the proposed stable ninth differential is nonzero. At the 22-pair checkpoint every witness for $(25,4)$ had $h=0$
+and ended in $CCC$. This required $D_{33}/D_{34}\ne0$.
+The [comparison at 30](math/75-h/b30.md) now excludes the pair independently.
 
 ### A rank in degree 199 that would exclude the lowest totals
 
@@ -806,7 +954,7 @@ All these $R$ images are killed by two. It remains to impose the $e$ test throug
 With [the two exclusions](A_28.md#six-exclusions), the lower
 test is $A_{32}-S_{18}\le1$. A bound $d_*\le1$ would therefore
 leave the pair list unchanged. The sharper condition $d_*=0$
-would eliminate all four remaining pairs of total 28.
+would eliminate all three remaining pairs of total 28.
 
 The [involution test at 33](math/75-h/t33.md) also gives
 $d_*\ge\epsilon$. Indeed every member of $V\cap\ker e_{22}$ has
@@ -895,11 +1043,11 @@ The following are leads from finite signed calculations. They require additional
   Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 19 pairs after the marked calculation at 21. That equality remains open.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 16 pairs after the comparison at 30. That equality remains open.
 
 ### Replaying the conditional exclusions
 
-This checks the exceptional zero-branch pair and the counts for the proposed adjacent rank bounds. The calculation uses the refined total bound on the zero branch.
+This checks the zero branch and the counts for the proposed adjacent rank bounds. The calculation uses the refined total bound on the zero branch.
 
 ~~~sh
 python3 -B - <<'PY'
@@ -907,20 +1055,20 @@ import sys
 sys.path.insert(0,"math/75-h")
 from w import possibilities
 rows = list(possibilities(details=True))
-assert len(rows)==120
+assert len(rows)==105
 pairs = {r[0] for r in rows}
 zero = {r[0] for r in rows if r[2]==0}
 early = {r[0] for r in rows if r[2]==0 and "I" in r[6][2:]}
-assert len(pairs)==22 and len(zero)==9 and zero-early=={(25,4)}
+assert len(pairs)==20 and len(zero)==7 and zero==early
 assert not any(r[0] in zero-early and r[2] for r in rows)
 absolute = {r[0] for r in rows if r[6][3:] not in ("CC","CI")}
-assert pairs-absolute=={(25,3),(25,4),(28,3)}
+assert pairs-absolute=={(26,2),(26,3),(27,3),(28,3)}
 for bound in [0,1,2]:
     adjacent={r[0] for r in rows if r[5]-int(r[6][0]=="S")<=bound}
     assert pairs-adjacent=={p for p in pairs if sum(p)<29-bound}
 first = {r[0] for r in rows if r[4] and (r[6][2]!="S" or (r[5] and not r[7]))}
 second = {r[0] for r in rows if r[4] and r[6][2]=="I"}
-assert (len(first),len(second))==(16,12)
+assert (len(first),len(second))==(12,12)
 print(len(early),len(absolute),len(first),len(second))
 PY
 ~~~
@@ -938,6 +1086,8 @@ The proof that $\theta=c_{21}=0$ uses the
 [joint test](math/75-h/erjoint.md).
 
 **Main comparison and the latest result**
+
+- [The two exclusions at 30](math/75-h/b30.md) · [Cone comparison](math/75-h/b30cone.md) · [Simultaneous signed replay](math/75-h/rank38.py)
 
 - [The five source ranges and the six exclusions at 28](A_28.md)
 - [Signed placement comparison](A_28.md#a28translation) · [Scalar at 19](A_28.md#test19) · [Obstruction at 20](A_28.md#a28value13)
@@ -7339,7 +7489,7 @@ For a representative $y$ of this $R$ image on $P[21,31]$ the
 [low table](math/74-theory/r21.md#the-early-columns-and-the-right-product)
 with zero auxiliary input gives
 $$
-       [16](math/75-h/ey)_{23}=[2]y_{21}+[16]y_{21}.
+       [16](ey)_{23}=[2]y_{21}+[16]y_{21}.
 $$
 Here $ey$ vanishes through 22 and the table uses the same tested
 bit in both bases. The bit is well defined on the group through

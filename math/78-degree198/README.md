@@ -7,7 +7,7 @@ $$
 $$
 The restriction to grade 19 therefore determines $f$. The [previous calculation](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/q31.md) obtained $\tau_{24}=0$ and left $\tau_6$ open. The new ingredient is the extension of $\eta$ applied to a connecting class, with a relative double as the detector.
 
-For the four candidate pairs $(25,3),(26,2),(27,1),(28,0)$, a necessary five-sphere source must start **in grade 18 or earlier**. The proof below allows a nonzero bit 8 of the obstruction at grade 33. Earlier sources remain possible. The integer count is still 22.
+For the three remaining pairs $(26,2),(27,1),(28,0)$, a necessary five-sphere source must start **in grade 18 or earlier**. The proof below allows a nonzero bit 8 of the obstruction at grade 33. Earlier sources remain possible. The [comparison at 30](../75-h/b30.md) independently excludes $(25,3)$ and $(25,4)$, leaving 20 pairs.
 
 ## Setting
 
@@ -165,13 +165,13 @@ If $c$ starts at 19 or later, $y'$ starts at 20 or later, contradicting (1). If 
 
 ## 8. What this does to the pair count
 
-In [the 120 integer witnesses](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/w.py), let $s=S_{30}$ and $\epsilon=A_{32}-w$. The [double criterion](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/t33.md) with $s=0,\epsilon=1$ forces $X_{31}[5]$ to be a double through 31. Its [finite Hopf image](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/74-outgoing/finite-hopf.md) then vanishes through 30 by the sign identity. The symbol lifts one step by minimality, so the [terminal exactness argument](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/v.md#stable-image-and-the-relative-comparison) gives a five-sphere source through 29 with this Hopf obstruction. Algebraic EHP gives $\phi H=0$, and the comparison gives $[8]\sigma H X_{31}[5]=1$. Thus Section 7 applies.
+In [the current 105 integer witnesses](../75-h/w.py), let $s=S_{30}$ and $\epsilon=A_{32}-w$. The [double criterion](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/t33.md) with $s=0,\epsilon=1$ forces $X_{31}[5]$ to be a double through 31. Its [finite Hopf image](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/74-outgoing/finite-hopf.md) then vanishes through 30 by the sign identity. The symbol lifts one step by minimality, so the [terminal exactness argument](https://github.com/3spm/pi200-s3/blob/b2c61dcc28d97ffba56cc5770a38c1502d3af753/math/75-h/v.md#stable-image-and-the-relative-comparison) gives a five-sphere source through 29 with this Hopf obstruction. Algebraic EHP gives $\phi H=0$, and the comparison gives $[8]\sigma H X_{31}[5]=1$. Thus Section 7 applies.
 
-Each witness of a pair with $a+b=28$ has $s=0,\epsilon=1$. Excluding all such earlier five-sphere sources would therefore remove $(25,3),(26,2),(27,1),(28,0)$. All four still have witnesses. The count in **check.py** treats this stronger condition as hypothetical.
+Each witness of a pair with $a+b=28$ has $s=0,\epsilon=1$. Excluding all such earlier five-sphere sources would remove the nine witnesses requiring a source. Exactly three pairs would disappear, $(26,2),(27,1),(28,0)$. This would leave 96 witnesses over 17 pairs. The count in **check.py** treats this stronger condition as hypothetical.
 
 ## Reproduction
 
-Run **check.py** from the pinned checkout with Python assertions enabled. It verifies the new ordinary primary columns, runs the signed projections on a compact saved table and checks the exact integer projections. Run **regenerate.py** to recompute the ordinary diagram, the stable comparison and the stable signed tests directly from the checkout. Run **top19.py** for Section 6. Each script can be invoked by absolute path. The signed solver and compiler prerequisites are those of the repository.
+Run **check.py** from the current checkout with Python assertions enabled. It verifies the new ordinary primary columns, runs the signed projections on a compact saved table and checks the exact integer projections. Run **regenerate.py** to recompute the ordinary diagram, the stable comparison and the stable signed tests directly from the checkout. Run **top19.py** for Section 6. Each script can be invoked by absolute path. The signed solver and compiler prerequisites are those of the repository.
 
 The programs check finite tables and enumeration. The topological comparisons, connecting arguments and interpretation of the signed diagrams use the hypotheses and proofs cited above.
 

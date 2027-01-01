@@ -1,0 +1,426 @@
+# A length-three summand of the double suspension sequence
+
+Work at 2. Use the maps $f,g$ and spaces $W_s$ of the [squaring formula](squaring.md).
+There is a direct summand of short exact sequences
+$$
+\begin{array}{ccccc}
+\mathbb Z/2&\hookrightarrow&\mathbb Z/4\oplus\mathbb Z/2
+  &\twoheadrightarrow&(\mathbb Z/2)^2\\
+\downarrow&&\downarrow&&\downarrow\\
+\operatorname{coker}g&\hookrightarrow&\pi_{199}W_4
+  &\twoheadrightarrow&\ker f .
+\end{array} \tag{1}
+$$
+The upper left generator is sent to $(2,0)$. In particular
+$t\ge2$, $v\le\dim Q_{202}(9)-1$, and this summand contributes
+**odd** length to $\pi_{199}W_4$. The parity of the complement remains
+undetermined. The order-four class here belongs to $W_4$ and does not
+give an order-four class on the three-sphere.
+
+## A stable test for the classifying space
+
+Write $M$ for the stable Moore spectrum $S^0\cup_2 e^1$, with bottom
+inclusion $i$ and top pinch $q$. For a spectrum $D$ use
+$D_k(M)=\pi_k(D\wedge M)$. For a based space $Z$ write
+$QZ=\Omega^\infty\Sigma^\infty Z$, with the same notation for the
+zeroth space of a connective spectrum.
+
+For $s=3,4$, use the Gray–Richter fibration and the relation
+$E^2\phi_s\simeq 2$ in
+[Amelotte, Theorem 2.1 and Lemma 2.3](https://arxiv.org/pdf/1707.04185#page=3).
+Stabilizing the square
+$$
+\begin{array}{ccc}
+\Omega^2 S^{4s+1}&\xrightarrow{\phi_s}&S^{4s-1}\\
+\downarrow&&\downarrow\\
+QS^{4s-1}&\xrightarrow{2}&QS^{4s-1}
+\end{array}
+$$
+and taking fibres gives a map
+$$
+ r_s:BW_s\longrightarrow Q\Sigma^{4s-2}M.
+$$
+Its top pinch is the stabilization of $j_s:BW_s\to\Omega^2S^{4s+1}$.
+The map $r_s$ is an isomorphism on $\pi_{4s-2}$ by the two degree-two
+maps on the bottom homotopy groups. In particular
+$R=\Omega r_4: W_4\to Q\Sigma^{13}M$ induces the bottom isomorphism.
+
+## The bottom Moore space and its projection
+
+Let $p:W_4\to S^7$ be the fibre map, $d=E^2:S^7\to\Omega^2S^9$.
+There is a generator $a\in\pi_{14} S^7$ with $E^2a=2\sigma_9$,
+where $\sigma_9$ is the suspended octonionic Hopf map. Moreover
+$H_6a=\eta_{13}$ in $\pi_{14} S^{13}$.
+
+Here are low-dimensional checks. By EHP the first suspension from
+$\pi_{14}S^7$ is injective since $H_7$ has a section on homotopy,
+using the Hopf invariant one map. Equivalently use the retraction
+$\Omega S^8\to S^7$ from the octonionic bundle. The second suspension
+on $\pi_{15}S^8$ quotients by the Whitehead square, of Hopf invariant
+two. Hence the double suspension is injective with index two, and its
+target is the stable cyclic group of order 16 generated at 2 by
+$\sigma_9$. The map $\pi_{12}S^6\to\pi_{13}S^7$ is surjective
+by EHP and is injective, since both groups have order two.
+Thus $H_6:\pi_{14}S^7\to\pi_{14}S^{13}$ is surjective, as required.
+For the low groups see Toda, *Composition Methods in Homotopy Groups
+of Spheres*, Chapter V, or the tables for
+[$S^6$](https://spheres.konradvoelkel.com/classical-unstable/s/6/)
+and [$S^7$](https://spheres.konradvoelkel.com/classical-unstable/s/7/).
+
+Let $P^{14}=S^{13}\cup_2 e^{14}$. The Puppe sequence gives a map
+$u:P^{14}\to W_4$ with $pu=a q$, whose bottom restriction is the
+boundary of $\sigma_9$. Indeed, represent $d a$ by the composite of
+the degree-two map of $S^{14}$ with the twofold adjoint of $\sigma_9$.
+Use the canonical null of $[2]q$ in the cofiber sequence to null
+$d a q$. On the bottom cell this null traces the adjoint of
+$\sigma_9$, up to sign. The bottom restriction generates
+$\pi_{13} W_4=\mathbb Z/2$ by exactness. Thus the adjoint of $Ru$ is
+a stable self-equivalence of $\Sigma^{13}M$. It is an isomorphism on
+bottom homology and hence on integral homology of the Moore spectrum.
+
+The second test comes from
+$$
+ \Omega^2 S^7\xrightarrow{\nu_3}BW_3
+   \xrightarrow{r_3} Q\Sigma^{10}M .
+$$
+On the twofold adjoint of $a$ this gives an element
+$\theta\in\pi_2 M$ with $q\theta=\eta$, since
+$j_3\nu_3\simeq\Omega H_6$. Consequently, for any
+$x:S^{199}\to P^{14}$ which is a double suspension, this test on
+$pux$ is the stable composite
+$$
+                     \theta\,(qx)\ \in\pi_{187}M. \tag{2}
+$$
+The suspension condition ensures naturality of the twofold adjoint.
+
+## Two real K-theory calculations
+
+Use the stable lift $z\in\pi_2 M$ of $\eta$ and the
+[Adams map](https://arxiv.org/pdf/2401.16508#page=37)
+$A:\Sigma^8 M\to M$ inducing an isomorphism in complex K-theory.
+It is also a $KO$-equivalence by
+[Wood's cofiber sequence](https://arxiv.org/pdf/2401.16508#page=21)
+$\Sigma KO\xrightarrow{\eta}KO\xrightarrow{c}KU$.
+Indeed multiplication by $\eta$ is invertible on the $KO$-homology
+of the cofiber of $A$, and $\eta^3=0$ on $KO$.
+
+By the Moore relation, $2z=i\eta^2$. Its image in $KO_2(M)$ is
+nonzero after doubling since $i:KO_2/2\to KO_2(M)$ is injective.
+Hence $KO_2(M)$ is cyclic of order four and every lift of $\eta$
+is a generator there. In particular
+$$
+ \mu_k=q A^k z\in \pi_{8k+1}^S
+$$
+has nonzero $KO$-image, the Bott translate of $\eta$.
+The group $KO_3(M)$ is cyclic of order two, generated by
+$\eta\theta$, by pinching to $KO_2$. Also $KO_4(M)$ is cyclic of order
+two generated by $\eta^2\theta$. In fact $KO_4/2\to KO_4(M)$ is
+an isomorphism and $c:KO_4\to KU_4$ is multiplication by two, so
+$c:KO_4(M)\to KU_4(M)$ vanishes. Wood's sequence proves the claim.
+
+Put $J=\operatorname{fib}(\psi^3-1:KO\to KO)$, with the lift of
+the unit from the sphere. Use 2-complete coefficients. A stable generator
+$\sigma\in\pi_7^S$ maps to the boundary of an odd Bott generator
+in $KO_8$. Here is a direct verification. The image of $Ai$
+in $KO_8(M)$ is nonzero. If its $J$-image had zero pinch then
+it would come from $J_8$, which is finite since $\psi^3-1$ is
+injective on $KO_8$. But $J_8\to KO_8$ is zero by torsion-freeness.
+Thus the pinch $qAi$ has nonzero $J$-image. It is the unique
+involution $8\sigma$ in the cyclic 2-primary stable stem of order
+16. Since $J_7=KO_8/(3^4-1)$ has order 16, the assertion follows. The two elements
+$$
+          \theta\mu_{23},\qquad \theta\mu_{22}\eta\sigma
+                       \quad\text{in } J_{187}(M) \tag{3}
+$$
+are independent. The first maps to the nonzero element of
+$KO_{187}(M)$ by the $KO_3(M)$ computation. The second maps to zero
+there. By naturality of the boundary for the stable map
+$\theta\mu_{22}\eta$ it is the boundary of the nonzero element of
+$KO_{188}(M)$, by the $KO_4(M)$ computation. This boundary is injective
+because $\psi^3-1$ vanishes on $KO_{188}(M)$, a quotient of
+$KO_{188}$ by two.
+
+## The two unstable elements and the splitting
+
+Choose maps $x,y:S^{199}\to P^{14}$ representing
+$$
+              x=A^{23}z,\qquad y=A^{22}z\eta\sigma
+$$
+after suspending the displayed stable formulas by 13. They can be
+taken to be double suspensions. Indeed realize $A$ first with target
+$P^{12}$, bottom dimension 11 and source of dimension 20, using
+Freudenthal. Use its suspensions for all higher iterates and realize
+$z$ in the stable range on the resulting high-dimensional Moore
+space. Both composites then admit the prescribed two desuspensions.
+The order of $x$ divides four and that of $y$ divides two, since the
+input $z$ has order four and $z\eta\sigma$ has order at most two
+in the stable range at the start of the composite.
+
+Set $X=ux$, $Y=uy$. The $KO$-test after $R$ takes $X$ to a
+generator of $KO_{186}(M)\cong\mathbb Z/4$ and $Y$ to zero.
+The test (2) on $pX,pY$ gives exactly (3). These are independent
+elements of order two, since the kernel of double suspension on
+$\pi_{199}S^7$ is killed by two. Thus $X,Y$ span a copy of
+$\mathbb Z/4\oplus\mathbb Z/2$ and intersect $\ker p$ in
+$\langle 2X\rangle$.
+
+For an explicit retraction take the $KO$-test normalized by $X$ for
+the first coordinate. Take any linear functional on $\ker f$ equal
+to zero on $pX$ and one on $pY$, applied after $p$, for the second.
+The first coordinate takes $\ker p$ into $2(\mathbb Z/4)$ since
+$\ker p$ has exponent two. The second vanishes on $\ker p$.
+Hence this is a retraction of short exact sequences, proving (1).
+
+## A matching summand on the two smaller spheres
+
+The same construction gives another summand
+$D_2=\langle X_2,Y_2\rangle\cong\mathbb Z/4\oplus\mathbb Z/2$
+in $\pi_{198}W_2=\pi_{199}BW_2$. It can be placed simultaneously
+in the two Moore groups of the [squaring formula](squaring.md). Write
+$D_4=\langle X,Y\rangle$ for (1). In the table, the columns count
+the dimensions contributed to the top and bottom of the Moore
+cofiber sequence, and to the image of the right $\eta$ map.
+The top and bottom always refer to the cells of the Moore source.
+
+| Moore group | Summand | Top | Bottom | Right $\eta$ |
+|---|---|---:|---:|---:|
+| $M_5(200)$ | $D_2$ | 2 | 1 | 1 |
+| $M_9(201)$ | $D_2$ | 2 | 1 | 1 |
+| $M_9(201)$ | $D_4$ | 1 | 2 | 1 |
+
+In the second row the two top directions belong to $\operatorname{im}g$.
+In the third row the top direction maps nontrivially to $\operatorname{coker}g$.
+In particular
+$$
+  t\ge2,\quad j\ge1,\quad v\ge j+1,\quad
+  \operatorname{rank}e_9\ge j+1,\quad
+  \dim Q_{201}(5)\ge 1+\operatorname{rank}e_5.
+$$
+These summands contribute $3-6+3=0$ to the length formula.
+It would be an error to infer the parity of $L$ from them.
+
+### An unstable input for $BW_2$
+
+Use $r_2$ given by the same fibre square, with target $Q\Sigma^6 M$.
+An element $a_5\in\pi_{12} S^5$ of order two can be chosen with
+$E^2 a_5=4a$. In fact $\pi_{13}S^6$ has order four at 2 and the
+earlier calculation shows its suspension has image $2\langle a\rangle$.
+By EHP the suspension image from $\pi_{12}S^5$ has index at most
+two in $\pi_{13}S^6$, and [the source has order two](https://spheres.konradvoelkel.com/classical-unstable/s/5/)
+at 2. Extend $a_5$ to $b_5:P^{13}\to S^5$ and set
+$b_7=\Sigma^2 b_5:P^{15}\to S^7$.
+
+The map $d b_7:P^{15}\to\Omega^2S^9$ lifts to
+$U:P^{15}\to BW_2$. Indeed $\phi_2 d$ has degree two on $S^7$.
+Its effect on maps out of the suspended Moore space is doubling by
+the H-space structure of $S^7$ and the interchange law.
+But $2 b_7=(4a)\eta_{14} q=0$ by the Moore relation.
+The stable adjoint $B:\Sigma^8M\to M$ of $r_2 U$ after removing the
+shift by six satisfies $qBi=8\sigma$. Here we used the top pinch
+description of $r_2$.
+
+The map $B$ is a $KO$-equivalence. To see this, consider the two exact maps
+$$
+ J_8(M)\xrightarrow{q} J_7[2],\qquad
+ J_8(M)\longrightarrow KO_8(M)=\mathbb Z/2.
+$$
+Both are onto, the second since $\psi^3-1$ vanishes modulo two in
+degree eight. The kernel of the first is the image of $J_8$, mapping
+to zero in $KO_8$ since $J_8$ is finite. Both targets have order two.
+Thus the maps have the same kernel. The preceding computation sends
+$8\sigma$ to the nonzero element of $J_7[2]$. Consequently $Bi$
+generates $KO_8(M)$ and then $KU_8(M)$ since complexification of the
+real Bott generator in degree eight is a complex Bott generator.
+The $KU$-homology of $M$ is generated by its bottom cell over $KU_*$,
+so $B$ is a $KU$-equivalence. Wood's sequence gives the result for $KO$.
+
+### The two generators
+
+For the first generator take
+$$
+             X_2= U A^{22} z\sigma\in\pi_{199}BW_2
+$$
+with the dimensional shifts set by $U$. Its $r_2$ image in $J_{193}(M)$
+has order four. Indeed $BA^{22}z$ generates $KO_{186}(M)$.
+Composing with $\sigma$ gives in $J$ the boundary of an odd Bott
+multiple of this generator. The boundary on $KO_{194}(M)=\mathbb Z/4$
+is injective since the generator $A^{24}z$ comes from stable homotopy
+and is therefore fixed by $\psi^3$.
+The order of $X_2$ is at most four by the choice of $z$.
+
+For the second generator put
+$$
+ \mu=b_5 A^{23} z\in \pi_{198} S^5,\qquad
+ y_5=q^*(\nu_5 E^3\mu)\in M_5(200),\qquad Y_2=p_{1*}y_5 .
+$$
+The stable image of $\mu$ is $qBA^{23}z$ since $qB$ stabilizes
+$b_5$. Its $KO$-image is nonzero by pinching a generator of
+$KO_{194}(M)$. The class $Y_2$ is the boundary of $\nu_5 E^3\mu$
+for the double suspension fibration, hence is
+$(\partial\nu_5)\mu$ by adjunction.
+Here $\partial\nu_5$ generates $\pi_5 W_2=\mathbb Z/2$,
+as follows from the Hopf invariant one description at $S^4$
+just as for the octonionic map above. In particular $\Omega r_2$
+sends it to the bottom inclusion of the Moore spectrum.
+Thus $Y_2$ gives a nonzero element of $KO_{193}(M)$ since
+$i:KO_{193}/2\to KO_{193}(M)$ is injective. It is killed by two
+because $y_5$ lies on the top cell.
+On the other hand $j_{2*}Y_2=0$ because $H_4(\nu_5 E^3\mu)=0$,
+the input being a suspension. This uses $j_2\nu_2\simeq\Omega H_4$
+with the shift from $W_2$ to $BW_2$.
+
+The $J$-test after $r_2$ carries these two elements onto
+$J_{193}(M)\cong\mathbb Z/4\oplus\mathbb Z/2$.
+Indeed the kernel of the map to $KO_{193}(M)$ is the order-four
+boundary group above, while the latter target has order two and
+$Y_2$ hits it. This proves the direct summand claim.
+
+### Simultaneous placement
+
+Use $p_{1*}$ to lift $D_2$ to $M_5(200)$, taking $y_5$ as the lift of
+$Y_2$. Any lift of $X_2$ has order four since the Moore group has
+exponent at most four. Thus the lifts give a section on $D_2$,
+with top precisely the subgroup generated by the double and $y_5$.
+The retraction through $p_{1*}$ and the $J$-test carries the top
+into this subgroup, since every top is killed by two.
+
+In $M_9(201)$ take the inclusion $\tau_{2*}$ on $D_2$ and any
+homomorphic section of $p_{2*}$ on $D_4$, as supplied by the
+splitting. The inclusion of $Y_2$ is on the top by $j_{2*}Y_2=0$.
+The two doubles are also on the top. They and $Y_2$ exhaust
+the top in this summand. Indeed $p_{2*}$ maps every top to
+$\operatorname{coker}g$, meeting $D_4$ only on its double by (1).
+The remaining $D_2$ coordinate must have order at most two.
+The product retraction determined by the splitting and the two
+retractions already constructed preserves this top subgroup.
+Moreover the top kernel of $p_{2*}$ is $\operatorname{im}g$,
+so this subspace is preserved as well. The doubles are the images
+of the right $\eta$ maps. This proves all entries in the table
+and the stated inequalities.
+
+## Cancellation in the three-term parity test
+
+Write $A_0=\pi_{199}S^7$, $B_0=\pi_{201}S^9$ and $S(Z)$ for
+the image of $Z[2]\to Z/2$. There are **three independent directions
+in each of $S(A_0)$ and $S(B_0)$** that cancel in the
+[mod-four parity formula](unitary.md#the-order-from-a-map-of-moore-sources).
+Of these, two lift backwards by $\phi_2$ and one goes forwards by $E^2$.
+
+First, the group $J_{187}(M)$ of (3) has order four, by the exact
+sequence and the orders of $KO_{187}(M)$ and $KO_{188}(M)$.
+The two independent involutions of (3) show it has exponent two.
+Hence the test in (2) kills doubles on $A_0$, and $pX,pY$ are
+independent in $S(A_0)$. Each lifts along $\phi_2$ to an involution
+of $B_0$. Indeed lift $X,Y$ to $M_9(201)$ using $p_{2*}$, then
+restrict to the bottom cell. The pullback square gives the assertion.
+These lifts $x_9,y_9$ have independent images in $S(B_0)$.
+
+For the other direction set
+$$
+ u_7=b_7 A^{22}z\sigma,\qquad u_9=E^2u_7=j_{2*}X_2 .
+$$
+Here $2u_7=0$ since $2b_7=0$ and the map precomposed with $b_7$
+is a suspension. The class $u_9$ is the bottom of the order-four
+element $\tau_{2*}X_2$, so $u_9\eta_{201}$ is nonzero modulo two.
+Consequently $u_9$ is nonzero in $S(B_0)$, and $u_7$ in $S(A_0)$.
+
+Finally $E^2pX=E^2pY=0$ and $\phi_2u_9=2u_7=0$.
+Applying $E^2$ on one side and $\phi_2$ on the other proves
+independence of the triples modulo doubles. In adapted bases the
+two maps between these triples have ranks one and two respectively.
+
+The mod-four suspension rank $T_4$ is at least $v+1\ge3$.
+The top pinches give $v$ independent images even after dividing the
+mod-four mapping group by two. Indeed every bottom involution admits
+an involutive extension across the mod-four Moore space by the
+[coefficient argument](squaring.md#a-single-double-suspension-for-parity).
+Thus a top pinch that is twice a Moore class is already twice a
+top pinch, by subtracting an involutive extension of that class's
+bottom. The extra image comes from extending $u_7$ over the
+mod-four Moore space and using its nonzero bottom $u_9$ modulo two.
+
+These estimates by themselves impose no parity on the remaining
+quotients. Removing the two triples changes $s(A_0)+s(B_0)$ by six.
+
+## Removing a third explicit contribution
+
+There is also a one-dimensional quotient of $c_4$ in
+[the mod-four formula](unitary.md#the-order-from-a-map-of-moore-sources).
+Restrict a map $P^{201}(4)\to S^5$ to the bottom sphere and then
+stabilize into $J$. Reducing modulo two in the subgroup killed by
+four gives
+$$
+ \operatorname{coker}\bigl(\nu_5 E:M_7^{(4)}(199)/2
+       \longrightarrow M_5^{(4)}(200)/2\bigr)
+ \longrightarrow J_{195}[4]/2J_{195}[4]\cong\mathbb F_2. \tag{7}
+$$
+This is well defined. Indeed $J_3$ is the image of the boundary
+from $KO_4$. Precomposition with a stable element in stem 192
+kills this image, by naturality of the boundary and the zero
+$KO$-image of every such element. The latter follows from
+finiteness of the stable stem and torsion-freeness of $KO_{192}$.
+The use of $J_{195}[4]$ before taking the quotient is essential.
+
+### A generator for (7)
+
+Here is a construction showing (7) is onto. Put $M(8)=S/8$.
+Use the element $a\in\pi_{14}S^7$ above with $E^2 a=2\sigma_9$.
+Since $Ea$ is a suspension killed by eight, it has a coextension
+$d:S^{16}\to P^9(8)$ pinching to $2\sigma_9$. Also
+$\nu_5:S^8\to S^5$ has an extension $e:P^9(8)\to S^5$.
+This is the low Toda construction for $\zeta_5$, compare
+[Proposition 6.1.1(2),(7)](https://bimsa.net/doc/publication/5948.pdf#page=29).
+We only need the following calculation of its image.
+
+Stably $8\operatorname{id}_{M(8)}=0$. In fact the only other
+possibility is $i\eta q$ by the cofiber sequence. The cofiber of that
+map has a nonzero $Sq^2$ from the bottom to the top. To see it,
+compare successively the cofibers of $\eta$, $i\eta$ and $i\eta q$,
+using $i$ on the target and $q$ on the source. The comparison maps
+are isomorphisms in the two outer degrees in mod-two cohomology.
+But the cofiber of $8\operatorname{id}$ is $M(8)\wedge M(8)$,
+where this square vanishes by Cartan and the two vanishing $Sq^1$'s.
+
+Consequently the stabilized $d$ extends to a map
+$V:\Sigma^8 M(8)\to M(8)$ after removing the shift of eight.
+It is a $KO$-equivalence. Indeed in $J_8(M(8))$ the bottom
+restriction $Vi$ pinches to a generator of $J_7[8]$, by the calculation
+for $\sigma$ above. The pinch is onto $J_7[8]$ by exactness.
+Projection to $KO_8(M(8))$ is also onto since $3^4-1$ is a
+multiple of eight. The kernel of the pinch is in the kernel of
+the projection because $J_8\to KO_8$ is zero. Both quotients
+have order eight. Thus $Vi$ hits a generator in $KO_8(M(8))$,
+hence also in $KU_8(M(8))$. This proves the claim by Wood's sequence.
+
+For $j=3,11,195$ there are isomorphisms
+$$
+ J_j[8]\ \xleftarrow{\ \cong\ }\ [\Sigma^j M(8),J]\
+       \xrightarrow{\ \cong\ }\ [\Sigma^j M(8),KO].
+$$
+The left arrow is restriction since $J_{j+1}=0$. Both outer groups
+are cyclic of order eight, and the right arrow is onto because
+$\psi^3-1$ is zero on $KO_{j+1}/8$. The element $\nu$ generates
+$J_3$ since $4\nu=\eta^3$ maps nontrivially there. Indeed $\eta^2$
+maps nontrivially to $KO_2$ and multiplication by $\eta:J_2\to J_3$
+is injective by [the Wood calculation](../03-structural-adams/evidence/seed.md)
+with $d=4$. Precomposition by $V$ therefore shows that $ed$
+maps to a generator of $J_{11}$.
+
+By the [group in dimension 16](https://spheres.konradvoelkel.com/classical-unstable/s/5/),
+$8ed=0$ at two. Extend $ed$ across $P^{17}(8)$. The self-map
+$V$ can be represented unstably with this target by Freudenthal
+and then iterated 23 times. The same isomorphisms now show that
+the bottom restriction $z_5$ of the composite from $P^{201}(8)$
+generates $J_{195}$. Finally $2z_5$ is killed by four. Any
+extension of $2z_5$ over $P^{201}(4)$ maps to the generator in (7).
+
+### Remaining parity
+
+Let $c'_4$ be the dimension of the kernel in (7), and
+$s'_7,s'_9$ the two dimensions after removing the indicated triples
+of split involutions. The residual test is
+$$
+ \boxed{\quad a+2b\equiv 1+c'_4+s'_7+s'_9\pmod 2.\quad}
+$$
+This accounts for an explicit odd contribution and three cancelling
+pairs. It does not show that the residual sum is even.

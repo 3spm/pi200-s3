@@ -18,23 +18,25 @@ images is $h$. The value of $h$ remains open.
 ## Consequences for pairs
 
 The [new marked comparison](erjoint.md) proves $\theta=c_{21}=0$.
-The [count](count.py) checks the 120 refinements of the 117
+The [comparison at 30](b30.md) proves $c_{30}\le i_{18}$ and
+excludes $(25,3),(25,4)$.
+The [count](count.py) checks the 105 refinements of the 102
 remaining signatures. The pair projections overlap.
 
 | Condition | Pairs |
 |---|---:|
-| Current constraints | 22 |
-| $h=0$ | 9 |
+| Current constraints | 20 |
+| $h=0$ | 7 |
 | $h>0$ | 16 |
-| $\pi u$ or $\pi v$ nonzero | 15 |
-| $\pi u\ne0$ | 12 |
+| $\pi u$ or $\pi v$ nonzero | 13 |
+| $\pi u\ne0$ | 11 |
 | $S_{30}=1$ | 16 |
-| $i_{34}=1$ | 16 |
-| $i_{34}=0$ | 17 |
+| $i_{34}=1$ | 14 |
+| $i_{34}=0$ | 16 |
 
 A proof of $h>0$ would remove exactly
 $$
- (25,3),(25,4),(26,2),(26,3),(27,1),(28,0).
+ (26,2),(26,3),(27,1),(28,0).
 $$
 Run the following from the repository root.
 

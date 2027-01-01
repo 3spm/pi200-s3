@@ -20,9 +20,9 @@ def counts():
     pairs={r[0] for r in rows}
     reduced=[r for r in rows if r[6][2]=='I' or r[6][4]=='I']
     kept={r[0] for r in reduced}
-    assert (len(rows),len(pairs),len(reduced),len(kept))==(120,22,78,16)
-    assert pairs-kept=={(25,4),(27,3),(28,3),(30,2),(32,1),(33,0)}
-    print('PASS current theta = 0 with a nonzero obstruction, 78 rows and 16 pairs, excluded',sorted(pairs-kept))
+    assert (len(rows),len(pairs),len(reduced),len(kept))==(105,20,69,15)
+    assert pairs-kept=={(27,3),(28,3),(30,2),(32,1),(33,0)}
+    print('PASS current theta = 0 with a nonzero obstruction, 69 rows and 15 pairs, excluded',sorted(pairs-kept))
 
 
 if __name__ == '__main__':

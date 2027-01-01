@@ -30,13 +30,13 @@ def counts():
     })
     rows = list(possibilities(details=True))
     pairs = {r[0] for r in rows}
-    assert (len(rows), len(pairs)) == (120, 22)
-    print('Current theta = 0, 120 rows and 22 pairs')
+    assert (len(rows), len(pairs)) == (105, 20)
+    print('Current c30 <= i18, 105 rows and 20 pairs')
     check_branches(rows, pairs, theta, {
         (0, 0): (13, set()),
         (0, 1): (8, set()),
-        (1, 0): (18, {(25, 4), (27, 3), (28, 3), (30, 2), (32, 1)}),
-        (1, 1): (12, {(25, 3)}),
+        (1, 0): (17, {(27, 3), (28, 3), (30, 2), (32, 1)}),
+        (1, 1): (11, set()),
     })
 
 

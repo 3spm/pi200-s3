@@ -2,7 +2,7 @@
 
 ## Start here
 
-The [current list](../data/allowed.csv) has **22 pairs**. The new calculations start at 406 pairs.
+The [current list](../data/allowed.csv) has **20 pairs**. The new calculations start at 406 pairs.
 
 [Decision roadmap for $b$](../B.md) · [First eight missing entries](../B.md#1-decide-whether-the-line-at-18-is-hit) · [Finite calculation and checker](77-decision/)
 
@@ -59,6 +59,8 @@ The [current list](../data/allowed.csv) has **22 pairs**. The new calculations s
 | 75 | [Finite doubles through 21](75-h/early21.md) · [Second normalization](75-h/x38.md) | $c_{21}\le i_{18}$ and $b+h\le4$ | **27** |
 | 75 | [No incoming line at 21](75-h/in21.md) · [Signed checker](75-h/in21.hpp) | $i_{21}=0$ gives $a+2b\ge28+h$ | **26** |
 | 75 | [The double at 21](75-h/erjoint.md) · [Joint check](75-h/erjoint.py) | $\theta=c_{21}=0$ gives $a+b\ge28+h$ and $a\ge25+2h$ | **22** |
+| 78 | [The obstruction in degree 198](78-degree198/) | The rank tests at 33 factor through grade 19. A marked five-sphere source must start by 18 | 22 |
+| 75 | [Comparison at 30](75-h/b30.md) · [Signed tests](75-h/rank38.py) | $c_{30}\le i_{18}$ gives $a\ge26$ and $b\le3$ | **20** |
 
 The [fourth differential into grade 37](41-incoming37/) takes the list from 430 to **406 pairs**. The [stable calculation](41-incoming37/stable.md) explains the earlier chart ambiguity. Grade 37 contributes no new split factor. That intermediate list and the old conditional list differ by 16 pairs in each direction.
 

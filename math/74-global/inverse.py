@@ -1,4 +1,4 @@
-"""Check the endpoint projections from the 49-pair model through theta = 0.
+"""Check the endpoint projections from the 49-pair model through the comparison at 30.
 
 Run from the project root. Only --generate uses SciPy. Verification of
 both directions is integral and does not use an optimization library.
@@ -310,15 +310,13 @@ def main(generate=False):
     assert set(present)-set(pairs) == {(24,3), (24,4), (25,2), (26,1)}
     assert pairs == [(a, b) for b in range(5)
                      for a in range(max(28-b, 25), min(33-b, 34-2*b, 37-3*b)+1)]
-    with (DATA / 'allowed.csv').open() as f:
-        assert pairs == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
     print('PASS 22 pairs, 126 pair/state choices, 135 checked signatures with c21 = i21 = 0')
 
     # At the finer level c18 + c21 + u = 1 - i18. Check the full
     # signatures including A30 and A32 before projecting onto the pairs.
     possibilities = runpy.run_path(str(HERE.parent / '75-h/w.py'))['possibilities']
     prior = list(possibilities(before_theta=True, details=True))
-    detailed = list(possibilities(details=True))
+    detailed = list(possibilities(before_b30=True, details=True))
     assert len(prior) == 192 and {row[0] for row in prior} == set(present)
     assert detailed == [row for row in prior
                         if row[6][1] == 'S' and row[7] == int(row[6][0] == 'S')]
@@ -328,6 +326,30 @@ def main(generate=False):
     assert refined <= signatures and len(refined) == 117
     assert len({(pair, w) for pair, w, _, _ in refined}) == 108
     print('PASS 120 refined witnesses, 117 signatures and 108 pair/state choices with u = S18')
+
+    # Impose the new restriction on all signatures, independently of w.py.
+    model['extra'](both, 'double at 30 requires incoming at 18', 0, ends(30), (-1, ['i18']))
+    latest = defaultdict(list)
+    for pair, values in current.items():
+        for sig in values:
+            if sig[0][2] == 'C' and sig[0][0] != 'I':
+                continue
+            verify_witness(both, pair, sig)
+            latest[pair].append(sig)
+    kept = sorted(latest, key=lambda ab: ab[::-1])
+    summary, rows = summarize(kept, latest)
+    assert len(kept) == 20 and len(rows) == 112 and sum(r[2] for r in summary[1:]) == 102
+    assert set(pairs)-set(kept) == {(25,3), (25,4)}
+    with (DATA / 'allowed.csv').open() as f:
+        assert kept == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    final = list(possibilities(details=True))
+    assert final == [r for r in detailed if r[6][2]!='C' or r[6][0]=='I']
+    assert len(final)==105 and {r[0] for r in final}==set(kept)
+    coarse = {(pair, s[0], s[4], s[5]) for pair in kept for s in latest[pair]}
+    fine = {(pair, w, a30, a32) for pair, _, _, _, a30, a32, w, *_ in final}
+    assert fine <= coarse and len(fine)==102
+    assert len({(pair,w) for pair,w,_,_ in fine})==93
+    print('PASS 20 pairs, 105 refined witnesses, 102 signatures and 93 pair/state choices')
 
 
 if __name__ == '__main__':
