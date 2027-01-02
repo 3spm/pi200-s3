@@ -1,12 +1,19 @@
-"""Project the three pinch ranks and finite double constraints, through the incoming calculation at 18."""
+"""Project the three pinch ranks and finite double constraints, through the vanishing of xi."""
 import csv
 from pathlib import Path
 
 
-def current_witnesses():
-    """Detailed rows after the incoming test. Keep possibilities() for earlier replays."""
+def incoming_witnesses():
+    """The 16-pair checkpoint with i18 = 1."""
     for r in possibilities(details=True):
         if r[6][0]=='I':
+            yield r
+
+
+def current_witnesses():
+    """The vanishing of xi forces A32 = rank(xi restricted to ker D) = 0."""
+    for r in incoming_witnesses():
+        if r[5]==0:
             yield r
 
 
@@ -110,8 +117,14 @@ if __name__=='__main__':
     print('Checkpoint c30 <= i18, 105 rows and 20 pairs')
     ranks(latest, [(1,[5,9,13]), (3,[0,3,7,8,6,4])])
     print('PASS pairs before i18', sorted(kept))
-    final=list(current_witnesses())
+    final=list(incoming_witnesses())
     current_pairs={r[0] for r in final}
     assert len(final)==48 and len(current_pairs)==16
     assert kept-current_pairs=={(27,3),(28,3),(30,2),(32,1)}
     print('PASS i18 = 1, 48 rows and 16 pairs',sorted(current_pairs))
+
+    after=list(current_witnesses())
+    xi_pairs={r[0] for r in after}
+    assert len(after)==36 and len(xi_pairs)==13
+    assert current_pairs-xi_pairs=={(26,2),(27,1),(28,0)}
+    print('PASS xi = 0, A32 = 0, 36 rows and 13 pairs',sorted(xi_pairs))

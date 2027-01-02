@@ -1,4 +1,4 @@
-"""Verify historical projections and the sharp inequalities through the incoming test at 18."""
+"""Verify historical projections and the sharp inequalities through the vanishing of xi."""
 import csv
 from pathlib import Path
 from w import possibilities
@@ -162,6 +162,8 @@ def check():
     print('PASS pairs before i18', sorted(kept))
     from i18count import check as check_incoming
     check_incoming()
+    from czerocount import check as check_second_row
+    check_second_row()
 
 
 if __name__ == '__main__':

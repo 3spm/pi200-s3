@@ -1,17 +1,23 @@
 # The high rank $h$ in $\pi_{200}(S^3)_{(2)}$
 
-**16 pairs remain.** The [incoming line at 18](math/75-h/i18.md) is hit.
-The two ordinary columns from $Z_{14}[2]$ and $Z_{14}[4]$ satisfy
-$A_2+A_3=1$. A lift of their sum through 17 has connecting symbol
-$X_{18}[8]$. Thus $i_{18}=1$ and $c_{18}=S_{18}=0$. The
-[absolute Moore extension](math/75-h/paircut.md#the-shorter-test)
-exists through 18. This argument leaves the degree-164 coefficient
-$d=A_2=1+A_3$ open.
+**13 pairs remain.** The [new stable Moore lift](math/75-h/czero.md)
+gives $\xi=0$, hence $A_{32}=0$. The
+[new projection](math/75-h/czerocount.py) removes
+$(26,2),(27,1),(28,0)$. In particular
+$$
+ \boxed{a+b=30+h-A_{30},\quad 29+h\le a+b\le29+h+S_{30},\quad b+h\le3.}
+$$
+We have $h=0$ exactly when $a+b=29$. The four pairs in this case
+are disjoint from the nine for $h>0$. **The value of $h$ remains open.**
 
-The [new projection](math/75-h/i18count.py) removes $(27,3),(28,3),(30,2),(32,1)$.
-It gives $a\ge26+2h$, $b+h\le3$ and $a+b=30+h-A_{30}-A_{32}$.
-The cases $h=0$ and $h>0$ retain 7 and 11 pairs with 2 in common.
-**The value of $h$ remains open.**
+The [incoming line at 18](math/75-h/i18.md) is hit. The two ordinary
+columns from $Z_{14}[2]$ and $Z_{14}[4]$ satisfy $A_2+A_3=1$.
+A lift of their sum through 17 has connecting symbol $X_{18}[8]$.
+Thus $i_{18}=1$ and $c_{18}=S_{18}=0$. The
+[absolute Moore extension](math/75-h/paircut.md#the-shorter-test)
+exists through 18. The degree-164 coefficient $d=A_2=1+A_3$ remains
+open. The [earlier projection](math/75-h/i18count.py) removed
+$(27,3),(28,3),(30,2),(32,1)$, leaving 16 pairs at that checkpoint.
 
 The [certificate](math/75-h/i18.txt) uses secondary equations through
 operation degree 34. The [replay](math/75-h/i18.py) sums 5,965 of them
@@ -25,15 +31,33 @@ In degree 200 its group is $(\mathbb Z/2)^{32}$ and the image there
 from stage 27 is $(\mathbb Z/2)^{27}$. The only remaining possible
 births of actual doubles are 30, 32 and 34.
 
-[Proof at 18](math/75-h/i18.md) · [Proof at 30](math/75-h/b30.md) · [Proof at 21](math/75-h/erjoint.md) · [Progress on the three classes](#progress-after-the-exclusion-at-28) · [Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 16 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
+[Proof of $A_{32}=0$](math/75-h/czero.md) · [Proof at 18](math/75-h/i18.md) · [Proof at 30](math/75-h/b30.md) · [Proof at 21](math/75-h/erjoint.md) · [Progress on the three classes](#progress-after-the-exclusion-at-28) · [Proof of $A_{28}=0$](A_28.md) · [Proof of $A_{29}=0$](#h-a29) · [All 13 pairs](#pairs-by-rank) · [Rank replay](#replay-rank) · [Three further tests](#three-tests) · [Open calculations](#open-calculations) · [Proof index](#proof-index)
 
 All results use the [standing comparison and convergence hypotheses](math/74-global/).
 Paths are relative to the repository root. Counts in the earlier
 proof notes refer to their stated checkpoints. The summary and
-current enumeration include the restrictions at 21, 30 and 18. The
+current enumeration include the restrictions at 21, 30, 18 and 32. The
 [common placement comparison](A_28.md#a28translation) and
 [Boolean calculation for the obstruction at 20](A_28.md#a28value13)
 are available for further signed tests.
+
+## The extra incoming rank at 32 vanishes
+
+Use the stable representative starting at $T_{20}[1]$ in the
+[eta coordinates](math/75-h/etaoutput.md), old mask 5. In a larger
+stable diagram add $T_{23}[2],qT_{23}[8],T_{24}[1]$ on the bottom
+and $U_{23}[1]$ on top of the Moore source. The last direct test
+on $T_{29}[2]$ is $r+1+(1+r)=0$.
+Three earlier top corrections miss this test. Two possible bottom
+errors vanish by their outgoing $Sq^1$ entries.
+
+The [proof](math/75-h/czero.md) compares the resulting Moore map
+with $a$ at 20 and 21. Applying the [top elimination](math/75-h/mo31.md)
+on that input forces $d_\eta=0$ in the original diagram.
+Hence $J=0$ and $\xi(X_{19}[16])=0$. The [whole-row calculation](math/75-h/xicollapse.md)
+then gives $\xi=0$. This proves $A_{32}=0$ without deciding $S_{32}$.
+Use the [signed replay](math/75-h/czero.py) and the
+[36-row count](math/75-h/czerocount.py).
 
 ## Excluding both pairs with $a=25$
 
@@ -71,7 +95,7 @@ Here $S_i$ counts an unused surviving direction at $i$. The [finite rank theorem
 | $v$ | $X_{35}[21]$ | $\dim\langle\pi u,\pi v\rangle=S_{34}+S_{32}$ |
 | $w$ | $X_{30}[3]$ | $\dim\langle\pi u,\pi v,\pi w\rangle=h$ |
 
-Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 8 pairs. A nonzero image of either $u$ or $v$ leaves at most 10. The rank of a span can be smaller than the number of nonzero images.
+Any one nonzero image proves $h>0$. All three have to vanish to prove $h=0$. A nonzero image of $u$ leaves 8 pairs. A nonzero image of either $u$ or $v$ leaves at most 8. The rank of a span can be smaller than the number of nonzero images.
 
 ## Two ranks on the same Moore space
 
@@ -96,7 +120,18 @@ $$
  a+b=33-\log_2|Q|,\qquad S_{30}=0\iff d-r'=2.}
 $$
 In particular $h=0$ if and only if $d=4$. Proving $d\le3$
-would leave 11 pairs. Proving $r'\le 1$ would leave 10.
+would leave 9 pairs. Proving $r'\le 1$ would leave 8.
+
+The [vanishing of the second row](math/75-h/czero.md#consequences)
+now gives $2Q=0$, so $d=33-a-b=3-h+A_{30}$.
+The [joint projection](math/75-h/czerocount.py) has the following
+pair counts. A pair can occur in more than one row.
+
+| $r'$ | $d=0$ | $d=1$ | $d=2$ | $d=3$ | $d=4$ |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 2 | 0 | 0 |
+| 1 | 0 | 2 | 2 | 3 | 0 |
+| 2 | 0 | 0 | 3 | 3 | 4 |
 
 The [separate tests](math/75-h/dr.md) put both ranks into
 $A=[P_{199},B_{35}]$. Write $C=[P_{199},B[24,35]]$ and
@@ -114,8 +149,8 @@ $$
 $$
 One can compute $d-r'$ directly on $[P_{200},B_{29}]$
 as the rank of the two obstruction bits $D i^*,B$ at 30
-on $\ker(\xi i^*)$. The [joint table](math/75-h/dr.md#replay)
-uses the 105 witnesses before the new incoming test. Neither numerical rank has been decided.
+on $\ker(\xi i^*)$. The [earlier joint table](math/75-h/dr.md#replay)
+uses the 105 witnesses before the incoming test at 18. Neither numerical rank has been decided.
 
 The [lift of the coevaluation to Moore inputs](math/75-h/nend.md)
 shows that the image of the three rows $(P,B,T)=(D i^*,B,\xi i^*)$
@@ -128,10 +163,9 @@ $$
  m_0=3&\iff B,T\text{ are independent}.
  \end{aligned}
 $$
-After the incoming calculation the [rank test](math/75-h/nend.py)
-retains 9 pairs for $m_0\le1$ and 12 for $m_0\ge2$. Exact ranks
-$0,1,2,3$ retain $6,6,9,5$
-respectively. All counts are conditional. The [sources at 17](math/75-h/rank17cs.md)
+With $\xi=0$ we have $m_0=1+A_{30}-S_{30}$. Exact ranks
+$0,1,2,3$ retain $6,6,9,0$ pairs respectively.
+The [sources at 17](math/75-h/rank17cs.md)
 and [ordinary normalizations](math/75-h/rank13cs.md) give reduced
 generating lists down to the absolute endpoint.
 
@@ -145,10 +179,10 @@ $$
 $$
 The [second-row projection](math/75-h/xicount.py) cut the 105
 witnesses before the incoming calculation to 99 without losing a pair.
-All 48 witnesses with $i_{18}=1$ survive this restriction.
-For $c=0,1$ the [updated counts](math/75-h/i18count.py) are 13
-and 8 pairs. For $S_{30}=0,1$ they are 12 and 11. These counts
-assume the respective value of the extra bit. With no extra ordinary incoming at 30, a
+The [stable Moore lift](math/75-h/czero.md) gives $c=0$, so $T=0$
+and $m_0=2$ exactly when $S_{30}=0$. The [updated counts](math/75-h/czerocount.py)
+are 9 pairs for each value of $S_{30}$, with five pairs in common.
+With no extra ordinary incoming at 30, a
 [comparison retaining the null at 29](math/75-h/b30sigma.md)
 requires the $R$ image of the sigma lift to equal $w$ through 30
 for $S_{30}=0$.
@@ -333,7 +367,7 @@ $$
 $$
 Doubling and the two indicated right products on $\pi_{193}B[27,30]$
 have a common kernel after mapping to their respective intervals.
-The order drop in either calculation would leave 8 pairs. Both are
+The order drop in either calculation would leave 6 pairs. Both are
 tests of the same open coefficient. Run
 `python3 -B math/75-h/interval193.py` for the joint signed replay.
 
@@ -369,14 +403,14 @@ is zero.
 
 | Extra hypothesis | Current rows retained | Distinct pairs |
 |---|---:|---:|
-| None | 48 | 16 |
-| $e\eta$ vanishes after adjoining 23 | 12 | 8 |
-| $y\nu$ vanishes after adjoining 18 | 24 | 11 |
-| Both | 6 | 5 |
+| None | 36 | 13 |
+| $e\eta$ vanishes after adjoining 23 | 9 | 6 |
+| $y\nu$ vanishes after adjoining 18 | 12 | 8 |
+| Both | 3 | 3 |
 
 These are [conditional upper bounds](math/75-h/top194.md#combining-with-the-degree-202-test).
 Neither numerical test is settled. Run
-`python3 -B math/75-h/i18count.py` for the joint table.
+`python3 -B math/75-h/czerocount.py` for the joint table.
 The full signed replays are `python3 -B math/75-h/interval194.py`
 and `python3 -B math/75-h/w18line.py`.
 
@@ -395,7 +429,7 @@ Then
 $$
  a+2b=k_{200}(5)+q_{201}(5)-k_{201}(9)+t-v .
 $$
-Even and odd length each retain **8 pairs**.
+Even length retains **6 pairs** and odd length **7 pairs**.
 The note gives a second version using a single suspension calculation
 with mod-four coefficients. The [checker](math/75-h/squaring.py) compares
 the cancellation identity with 32 small degrees. The five inputs
@@ -411,79 +445,58 @@ and three cancelling pairs of directions. The residual parity remains open.
 
 ## A sharper rank bound
 
-Put $s=S_{30}$. The [simultaneous pinch bounds](math/74-rank/joint.md)
-give $t_{27}=1$ since $A_{28}=0$, $t_{31}\le1+s$ and $t_{35}=h-s$.
-Thus $\tau=t_{27}+t_{31}+t_{35}\le2+h$.
-The [involutive source](#h-w) gives $g\le27+\tau+s$.
-By the [count at 28](A_28.md#six-exclusions),
-$g=29+S-A_{30}-A_{32}$ and $A_{32}\le i_{34}\le1-S_{34}$.
-Here $S=S_{18}+S_{21}+h$. Since $i_{21}=c_{21}=0$, we have
-$S_{21}=1$. Hence $g\ge28+h+S_{34}$, with $S_{34}\ge h-s-1$.
-This gives
+Put $s=S_{30}$. The first two letters of the state are IS by
+[the exclusion at 21](math/75-h/erjoint.md) and
+[the incoming line at 18](math/75-h/i18.md). We have $u=v=w=0$
+in [the integer calculation](math/74-rank/joint.md#integer-projection).
+With $A_{28}=A_{29}=A_{32}=0$ the simultaneous pinch ranks satisfy
 $$
-        \boxed{\max(28+h,27+2h-s)\le g\le29+h+s.}
+ t_{27}=1,\qquad t_{31}=1+s,\qquad t_{35}=h-s,\qquad \tau=2+h.
 $$
-In particular $g=28$ forces $h=0$, $g\ge30$ forces $h>0$,
-$g\ge32$ forces $h\ge2$ and $g=33$ forces $h=3$.
-
-The rank of the doubles from 27 through 23 is
-$1-i_{18}=0$ by the [marked calculation](math/75-h/erjoint.md).
-Thus $u=v=w=0$ in the [integer calculation](math/74-rank/joint.md#integer-projection)
-and the first two letters of the state are IS. We obtain
+The [count at 28](A_28.md#six-exclusions) now gives $g=a+b=30+h-A_{30}$.
+By the [involutive source](#h-w) $g\le27+\tau+s$.
+The [36-row projection](math/75-h/czerocount.py) onto $(a,b,h,s)$
+consists exactly of the integers satisfying
 $$
- \boxed{g=30+h-A_{30}-A_{32},\qquad b+h\le3,\qquad a\ge26+2h.}
+ 0\le s\le1,\qquad s\le h\le s+2,\qquad 0\le b\le3-h,\qquad
+ \boxed{29+h\le a+b\le29+h+s}.
 $$
-
-The **integer projection** of the 48 witnesses onto $(a,b,h,s)$
-consists exactly of the points satisfying both bounds on $g$ above and
+Thus $a\ge26+2h$. There are 21 quadruples, 16 triples $(a,b,h)$
+and 13 pairs. Fixing $h$ to $0,1,2,3$ gives $4,6,4,2$ pairs.
+For $b,h\ge0$ with $b+h\le3$ the exact interval in this projection is
 $$
- s\in\{0,1\},\qquad s\le h\le s+2,\qquad
- a\ge26+2h,\qquad 0\le b\le3-h .
+ 29+h\le a+b\le29+h+\mathbf{1}_{h>0}.
 $$
-Here the bounds on $g$ are $\max(28+h,27+2h-s)\le g\le29+h+s$.
-The [enumeration](math/75-h/i18count.py) gives 29 quadruples,
-22 triples $(a,b,h)$ and 16 pairs. Fixing $h$ to $0,1,2,3$
-gives $7,8,5,2$ pairs respectively.
-A [short count](math/75-h/i18.md#a-short-count-using-only-the-three-late-layers)
-reproduces all 48 rows by independent choices at 30, 32 and 34.
-For $b,h\ge0$ with $b+h\le3$, the exact interval in this projection is
-$$
-  28+h+\mathbf{1}_{b+h=3}\le a+b\le29+h+\mathbf{1}_{h>0}.
-$$
-These are necessary conditions. Realization of an integer point
-requires additional homotopy information.
+These are necessary conditions. Realization requires additional
+homotopy information.
 
 <a id="pairs-by-rank"></a>
 
 ### All remaining pairs
 
-A cell lists every $h$ with a witness at its row $a$ and column $b$. A dash means the pair is excluded. These are necessary conditions only.
+A cell lists every $h$ with a witness at the displayed $a,b$.
+A dash means the pair is excluded.
 
 | $a$ | $b=0$ | $b=1$ | $b=2$ | $b=3$ |
 |---:|:---:|:---:|:---:|:---:|
-| 26 | — | — | 0 | 0 |
-| 27 | — | 0 | 0 | — |
-| 28 | 0 | 0, 1 | 1 | — |
-| 29 | 0, 1 | 1 | 1 | — |
-| 30 | 1, 2 | 1, 2 | — | — |
+| 26 | — | — | — | 0 |
+| 27 | — | — | 0 | — |
+| 28 | — | 0 | 1 | — |
+| 29 | 0 | 1 | 1 | — |
+| 30 | 1 | 1, 2 | — | — |
 | 31 | 1, 2 | 2 | — | — |
 | 32 | 2, 3 | — | — | — |
 | 33 | 3 | — | — | — |
 
-### The two remaining extra ranks
+### The remaining extra rank
 
-The [joint test](math/75-h/xi.md) has rank $A_{30}+A_{32}$.
-The following sets overlap.
+The [joint test](math/75-h/xi.md) has rank $A_{30}+A_{32}=A_{30}$.
+The two sets of pairs overlap.
 
 | $A_{30}$ | $A_{32}$ | Witnesses | Pairs | Pairs unique to this case |
 |---:|---:|---:|---:|---|
 | 0 | 0 | 9 | 6 | $(29,2),(31,1),(33,0)$ |
-| 0 | 1 | 3 | 3 | None |
-| 1 | 0 | 27 | 10 | $(26,3),(27,2),(28,2)$ |
-| 1 | 1 | 9 | 6 | $(26,2),(27,1),(28,0)$ |
-
-The joint upper bound $A_{30}+A_{32}\le1$ remains open. It would
-remove the three pairs of total 28, leaving 13.
+| 1 | 0 | 27 | 10 | $(26,3),(27,2),(28,1),(28,2),(29,0),(29,1),(30,0)$ |
 
 <a id="replay-rank"></a>
 
@@ -503,6 +516,8 @@ python3 -B math/75-h/w.py
 python3 -B math/75-h/count.py
 python3 -B math/75-h/i18.py
 python3 -B math/75-h/i18count.py
+python3 -B math/75-h/czero.py
+python3 -B math/75-h/czerocount.py
 ~~~
 
 The [first normalization](math/75-h/early21.md) compares the two
@@ -621,7 +636,7 @@ A [joint test on the symbol at 22](math/75-h/z22joint.md)
 gives an explicit formula for the obstruction at $X_{34}[2]$
 when $z_{23}=0$. It uses three carries and 17 successive unit
 entries. Failure of $Z_{22}[2]$ to lift through 34 would leave
-11 pairs. The value of this test remains open.
+8 pairs. The value of this test remains open.
 
 The [degree-137 calculation](math/75-h/d137.md) forces three
 third-gap entries to vanish. Every lift of $U(137,10)[8]$ through
@@ -653,32 +668,18 @@ $$
               \epsilon=A_{32}-w=1+S_{30}-t_{31},
 $$
 where $w$ is the last excess in the integer calculation.
-Since $w=0$, the [two cases](math/75-h/t33.md) are now exactly the
-values of $A_{32}$. They leave 13 pairs for $\epsilon=0$ and 8 for
-$\epsilon=1$. Both cases are open.
-
-For $S_{30}=0$, a nonzero $\epsilon$ requires the
-[five-sphere source](math/75-h/eh31.md) for $H X_{31}[5]$.
-The [obstruction in degree 198](math/78-degree198/) factors
-through grade 19 and gives $\tau_6=\tau_{30}=0$. Consequently
-the source must start at 18 or earlier. A start at 18 requires
-$\xi(X_{19}[16])=1$. All four witnesses for the three remaining
-pairs with $a+b=28$ require a source. Excluding it in all
-grades would leave 13 pairs. This remains open.
-
-For a class through 29 starting at 16 or later, the
-[low right product reduction](math/75-h/erqk.md) leaves two tests
-for $\xi$, on chosen lifts of $X_{17}[2]$ and $X_{19}[16]$.
-The [rank formula on involutions](math/75-h/b30.md#relation-to-the-obstruction-in-degree-198)
-gives $\rho\le\epsilon$ if $S_{30}A_{30}=0$, where
-$\rho=\xi(X_{19}[16])$. This is $c$ in the second-row projection.
-The values $0,1$ retain 13 and 8 pairs respectively.
+Since $w=0$ and $A_{32}=0$, we have $\epsilon=0$ and $f=0$.
+Consequently every member of $V$ lies in the image from actual
+classes. The branch requiring the [five-sphere source](math/75-h/eh31.md)
+for $S_{30}=0$ and $\epsilon=1$ is excluded. The earlier
+[obstruction in degree 198](math/78-degree198/) gives
+$\tau_6=\tau_{30}=0$ independently.
 
 The [comparison at 33](math/75-h/q33.md) and
 [the two Moore parameters](math/75-h/p31.md) give
 $R T_{33}[4]=0$, $R X_{31}[5]=0$ and $R X_{34}[6]=Y_{34}[40]$.
 For a pure top obstruction 5 the [uncorrected Moore image](math/75-h/nr31.md)
-has $f(NRm)=1$. A change by a pinch can change that test.
+has $f(NRm)=1$. The hypotheses of that test are now impossible.
 
 ## Progress after the exclusion at 28
 
@@ -811,19 +812,27 @@ $$
                   Ad+BJ=0,\qquad
                   \xi(X_{19}[16])=(A(\beta+1)+B)d .
 $$
-A nonzero contribution therefore forces $B=d=1$, $A=J$ and
-$A(1+\beta)=0$. These are conditions on the remaining direction
-at 19. Earlier sources for $\xi$ are separate.
+The [stable Moore lift](math/75-h/czero.md) now gives $d=0$ in
+this equation, and the [whole-row result](math/75-h/xicollapse.md)
+handles all earlier starts.
 
 The [comparison on the input](math/75-h/gauge19.md) identifies
 $$
             B=D(S(201,18)[1], S(200,22)[2])
 $$
 in the stable diagram of the eta projections. This is a scalar
-of span four. The source may still have an earlier obstruction.
-Separately, the [sixth obstruction](math/75-h/beta6.md) identifies
-$\beta$ with the coefficient of $14207$ in $d_6(13301)$, using
-the stable chart labels. Neither identification sets the bit.
+of span four. The [larger stable window](math/75-h/bcols.md)
+gives a nonzero third obstruction and fourth entry one,
+and constructs the old mask 5 through 28 with no correction
+at 21 and zero eta product through 24. In the fixed coordinates
+this gives
+$$
+        B=1,\qquad \beta=0,\qquad J=Ad,\qquad c=(1+A)d.
+$$
+Thus $d_6(13301)=0$ in the sense of the
+[sixth obstruction](math/75-h/beta6.md).
+Here $A$ is the first ordinary coefficient of this reduction,
+distinct from the extra ranks at 30 and 32.
 The [span-three test](math/75-h/bthird.md) now gives
 $C(S(188,16)[1],S(192,19)[4])=(1+B)Sq^5$ in a specified stable
 window. Hence a nonzero contribution to $\xi$ from $X_{19}[16]$
@@ -1220,7 +1229,7 @@ A source starting at 21 or later has zero fibre boundary through 21. Thus if $j=
 and ended in $CCC$. This required $D_{33}/D_{34}\ne0$.
 The [comparison at 30](math/75-h/b30.md) excludes the pair independently. At the current checkpoint the unique witness for $(26,3)$ has state ISCCC. It requires the same nonzero fibre boundary.
 
-### A rank in degree 199 that would exclude the lowest totals
+### A rank in degree 199
 
 Use inclusive stages $A_j(n)$ and $I_j(n)=\operatorname{im}(A_{j+1}(n)\to A_j(n))$. Let $L$ be the image of $A_{35}(199)$ through 21. Let $U'$ be the image through 21 of the elements $y\in I_{26}(199)$ with $2y=0$ and $ey=0$ through 26. For $d_*=\dim_{\mathbb F_2}((U'+L)/L)$ one has
 $$
@@ -1239,8 +1248,7 @@ All these $R$ images are killed by two. It remains to impose the $e$ test throug
 
 With [the two exclusions](A_28.md#six-exclusions), the lower
 test is $A_{32}-S_{18}\le1$. A bound $d_*\le1$ would therefore
-leave the pair list unchanged. The sharper condition $d_*=0$
-would eliminate all three remaining pairs of total 28.
+leave the pair list unchanged. The stronger condition $d_*=0$ also leaves the list unchanged now that $A_{32}=0$.
 
 The [involution test at 33](math/75-h/t33.md) also gives
 $d_*\ge\epsilon$. Indeed every member of $V\cap\ker e_{22}$ has
@@ -1329,7 +1337,7 @@ The following are leads from finite signed calculations. They require additional
   Both $\lambda$ and $\mu$ have filtration gap four. The former is a direct $Sq^1$ entry from $S(200,25)[4]$ to $S(200,29)[2]$. The latter is the unshifted degree-seven entry of Milnor index zero from $S(194,24)[1]$ to $S(200,28)[1]$, on an interval of height two. Only their sum has been identified with an invariant. The ninth differential is nonzero exactly if $\lambda=\mu$.
 * **The line detecting $D$.** In the notation of [the degree-207 test](#h-adj201-207), a potential ambiguity comes from $a'=U(206,30)[2]$ with proposed double $U(206,32)[62]$. Adding that double times the bit at $U(206,29)[8]$ would interchange the two candidate lines while acting trivially on associated graded pieces. To use such an ambiguity one has to verify compatibility with the connecting map, beyond the dimensions and the orders of the finite groups.
 
-* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would leave 13 pairs after the incoming calculation at 18. That equality remains open.
+* **An absolute test at 21.** The [early quotient calculation](#h-early_boundary) identifies the relevant part of $D_{33}/D_{34}$ with a left-product quotient of dimension at most one. In the notation there a proof that $D_{33}^\circ=D_{34}$ would now leave 11 pairs, excluding $(26,3),(29,2)$. That equality remains open.
 
 ### Replaying the conditional exclusions
 
@@ -1341,20 +1349,20 @@ import sys
 sys.path.insert(0,"math/75-h")
 from w import current_witnesses
 rows = list(current_witnesses())
-assert len(rows)==48
+assert len(rows)==36
 pairs = {r[0] for r in rows}
 zero = {r[0] for r in rows if r[2]==0}
 early = {r[0] for r in rows if r[2]==0 and "I" in r[6][2:]}
-assert len(pairs)==16 and len(zero)==7 and zero-early=={(26,3)}
+assert len(pairs)==13 and len(zero)==4 and zero-early=={(26,3)}
 assert not any(r[0] in zero-early and r[2] for r in rows)
 absolute = {r[0] for r in rows if r[6][3:] not in ("CC","CI")}
-assert pairs-absolute=={(26,2),(26,3),(29,2)}
+assert pairs-absolute=={(26,3),(29,2)}
 for bound in [0,1,2]:
     adjacent={r[0] for r in rows if r[5]-int(r[6][0]=="S")<=bound}
     assert pairs-adjacent=={p for p in pairs if sum(p)<29-bound}
 first = {r[0] for r in rows if r[4] and (r[6][2]!="S" or (r[5] and not r[7]))}
 second = {r[0] for r in rows if r[4] and r[6][2]=="I"}
-assert (len(first),len(second))==(12,8)
+assert (len(first),len(second))==(9,6)
 print(len(early),len(absolute),len(first),len(second))
 PY
 ~~~
@@ -1362,6 +1370,8 @@ PY
 <a id="proof-index"></a>
 
 ## Proof index
+
+* [The second row vanishes](math/75-h/czero.md) · [Signed replay](math/75-h/czero.py) · [Source audit](math/75-h/czero_data.py) · [13-pair projection](math/75-h/czerocount.py)
 
 * [The incoming line at 18](math/75-h/i18.md) · [Certificate replay](math/75-h/i18.py) · [16-pair projection](math/75-h/i18count.py)
 
