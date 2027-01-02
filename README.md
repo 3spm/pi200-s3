@@ -1,23 +1,25 @@
 # $\pi_{200}(S^3)$ — Project Status
 
-**Updated 1 January 2027 (UTC).** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
+**Updated 2 January 2027 (UTC).** Under the project's chart, comparison, and convergence hypotheses, the working decomposition is
 
 $$
 \pi_{200}(S^3) \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b \oplus (\mathbb{Z}/3)^5 \oplus (\mathbb{Z}/5)^2.
 $$
 
-Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The two-primary pair $(a,b)$ remains open. There are **20 candidate pairs**.
+Under these hypotheses the odd-primary exponents are $c=5$ and $d=2$. The two-primary pair $(a,b)$ remains open. There are **16 candidate pairs**.
 The [rank at 21](math/74-global/rank-one.md) is one. The extra
 ranks at [29](math/75-h/a29.md) and [28](A_28.md) both vanish.
 The [early doubling restriction](math/75-h/early21.md) gives
 $c_{21}\le i_{18}$ and the [incoming test](math/75-h/in21.md) gives $i_{21}=0$.
 The [marked fibre calculation](math/75-h/erjoint.md) proves
 $\theta=c_{21}=0$. The [comparison at 30](math/75-h/b30.md)
-gives $c_{30}\le i_{18}$. Consequently $a+b\ge28$, $a\ge26$ and $b\le3$.
+gives $c_{30}\le i_{18}$. The [incoming calculation at 18](math/75-h/i18.md)
+proves $i_{18}=1$ via a lift of $Z_{14}[6]$ with connecting symbol $X_{18}[8]$.
+This leaves $a+b\ge28$, $a\ge26$ and $b\le3$.
 
 **[Roadmap for deciding $b$](B.md)** · [Grade-18 sphere calculation](math/76-grade18/lift.md) · [Lifting tables and checker](math/77-decision/).
-The first open row tests eight incoming classes at grade 18. The final
-calculation tests doubles at 18, 30, 32 and 34 on the image of the
+The rank at 18 is known. Individual columns still matter when lifting
+the kernel. The final calculation tests doubles at 30, 32 and 34 on the image of the
 stage through 36 in the stage through 34. Both $b=0$ and $b>0$ remain possible. Six pairs have $b=0$, with $28\le a\le33$.
 
 **[High-rank handoff and proof index](H.md)** · [Individual checks](math/75-h/).
@@ -25,12 +27,12 @@ stage through 36 in the stage through 34. Both $b=0$ and $b>0$ remain possible. 
 [The degree-198 obstruction](math/78-degree198/) has $\tau_6=0$ and factors through grade 19. Each of the three remaining pairs with $a+b=28$ requires a five-sphere source at grade 18 or earlier.
 
 The high rank $h$ is open. Applying the simultaneous pinch constraints
-with the restrictions at 21 and 30 leaves 7 pairs for $h=0$ and 16 for $h>0$.
-The two lists overlap in 3 pairs.
+with the restrictions at 18, 21 and 30 leaves 7 pairs for $h=0$ and 11 for $h>0$.
+The two lists overlap in 2 pairs.
 
 For each integer $0\le b\le3$, the surviving integers $a$ form the interval
 $$
-     \max(28-b,26)\le a\le\min(33-b,34-2b,37-3b).
+     \max(28-b,26)\le a\le\min(33-2b,35-3b).
 $$
 
 The [proof index](math/README.md) tracks the reductions from [406 pairs](data/incoming37_406.csv).
@@ -45,7 +47,7 @@ The [Moore comparisons](math/57-moore/) determine a [fifth differential from gra
 
 The [seventh differential from grade 29](math/60-stable29/) uses the last available rank at grade 36 and leaves 69 pairs. [Restrictions on the remaining targets](math/60-targets15/), [common tests in grades 18 and 19](math/60-grade18/) and [a double or loss from grade 13](math/61-unit32/) reduce this to 62. The [nonzero third differential from grade 33](math/62-lambda/) rules out any extra rank at grade 31 and leaves 59 pairs. A [rank bound for two late doubles](math/68-rank21/) raises the minimum of $a$ to 21, leaving 56 pairs. A [forced incoming boundary at 18 or 19](math/69-incoming/) rules out $b=6$ and leaves **49 pairs**.
 
-The [grade-15 calculation](math/58-grade15/) gives 64 choices for a half with the same double through grade 18. Each [lifts through grade 27](math/57-moore/survival.md). Survival to the limit and nonvanishing of the double remain open. The [test for incoming boundaries](math/60-grade18/#the-incoming-ranks) has eight columns. At $b=0$ the seven cases $27\le a\le33$ remain.
+The [grade-15 calculation](math/58-grade15/) gives 64 choices for a half with the same double through grade 18. Each [lifts through grade 27](math/57-moore/survival.md). The [incoming boundary](math/75-h/i18.md) makes their absolute doubles zero through 18. Survival to the limit and nonvanishing of a later double remain open. At $b=0$ the six cases $28\le a\le33$ remain.
 
 [Two vanishing ninth differentials](math/70-grade21/) give $z_{21}=3$ and force any extra incoming boundary at grade 32 to start at grade 22 or earlier. The [last coefficient of the fifth differential at 13](math/71-unit2/) is $p_{1158}=0$, so the lost direction is detected by bit 8. The [product from grade 13](math/72-incoming19/) gives $i_{19}=3$ and $c_{19}=0$. No nonzero double first appears at grade 19.
 
@@ -56,8 +58,9 @@ when $i_{18}=0$ no double through 27 can first appear at 21. This
 excludes $(23,4),(23,5),(26,4)$. The [incoming calculation](math/75-h/in21.md)
 excludes $(27,0)$. The [test of the double at 21](math/75-h/erjoint.md)
 excludes $(24,3),(24,4),(25,2),(26,1)$. The [comparison of the two cones](math/75-h/b30.md)
-excludes $(25,3),(25,4)$. The refined projection gives
-$a\ge26+2h-S_{30}$, $a+b\ge28+h$ and $b+h\le3+S_{30}$. See the [complete table](H.md#pairs-by-rank).
+excludes $(25,3),(25,4)$. The [sum of two incoming columns](math/75-h/i18.md)
+excludes $(27,3),(28,3),(30,2),(32,1)$. The new projection gives
+$a\ge26+2h$, $a+b\ge28+h$ and $b+h\le3$. See the [complete table](H.md#pairs-by-rank).
 
 **The high-filtration correction is zero.** Under the stated hypotheses, [the tail proof](math/51-tail/) gives $c_{41}=0$, so $Q_{41}=B$. The same group can be recovered as the image on $\pi_{200}$ from $P_{<37}$ to $P_{<35}$. Its invariant factors remain unknown.
 
@@ -71,9 +74,10 @@ The grade-37 proof removes 24 pairs from the [430-pair checkpoint](math/40-check
 
 | Want to… | Open |
 |---|---|
-| See the **20** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
+| See the **16** surviving $(a,b)$ pairs | [`data/allowed.csv`](data/allowed.csv) · [`data/excluded.csv`](data/excluded.csv) · [`data/duals.json`](data/duals.json) |
 | Browse all computed data & replay scripts | [`data/README.md`](data/README.md) |
 | Read the active proofs in order | [`math/README.md`](math/README.md) |
+| Check the reduction from 20 to 16 | [Incoming line at 18](math/75-h/i18.md) · [Certificate replay](math/75-h/i18.py) · [Enumeration](math/75-h/i18count.py) |
 | Check the reduction from 22 to 20 | [Double at 30](math/75-h/b30.md) · [Comparison](math/75-h/b30cone.md) · [Enumeration](math/75-h/count.py) |
 | Check the reduction from 26 to 22 | [Double at 21](math/75-h/erjoint.md) · [Marked fibre](math/75-h/erbridge.md) · [Combined check](math/75-h/erjoint.py) |
 | Check the reduction from 27 to 26 | [Incoming images at 21](math/75-h/in21.md) · [Signed identity](math/75-h/in21.hpp) |
@@ -130,18 +134,18 @@ The grade-37 proof removes 24 pairs from the [430-pair checkpoint](math/40-check
 
 Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$, $G = a+b$, and $L = a+2b$. (James's exponent theorem gives $4X=0$ unconditionally; see [`math/04-general-lemmas.md`](math/04-general-lemmas.md).)
 
-| Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Jan 1)** |
+| Quantity | Dec 15 | Dec 20 | Dec 23 (superseded) | **Current (Jan 2)** |
 |---|---:|---:|---:|---:|
 | $a$ | 3–61 | 3–57 | 4–57 | **26–33** |
 | $b$ | 0–25 | 0–22 | 0–21 | **0–3** |
 | $G = a+b$ | 3–61 | 3–57 | 4–57 | **28–33** |
-| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **28–34** |
-| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 37** |
+| $L = a+2b$ | 3–64 | 3–59 | 4–59 | **28–33** |
+| $a+3b$ | ≤ 87 | ≤ 78 | ≤ 77 | **≤ 35** |
 | $3b-a$ | ≤ 68 | ≤ 57 | ≤ 54 | **≤ -17** |
 | $b-a$ | — | — | — | **≤ -23** |
-| Candidate pairs | 948 | 787 | 754 | **20** |
+| Candidate pairs | 948 | 787 | 754 | **16** |
 
-- At $b = 3$, the possibilities are $a=26,27,28$.
+- At $b=3$, only $a=26$ remains.
 - **No positive lower bound on $b$ has been proved** ($b=0$ is still feasible in the inequalities).
 
 ---
@@ -151,8 +155,7 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 1. **Determine $B = \mathrm{im}(\pi_{200}(S^3)_{(2)} \to P_{<38})$.** Under the filtration-38 splitting, $b = \dim_{\mathbb{F}_2}(2B)$ and $a = 1 + \log_2|B| - 2b$.
 2. **Compute the invariant factors of the finite image** $\mathrm{im}(\pi_{200}P_{<37}\to\pi_{200}P_{<35})$. By the [tail proof](math/51-tail/#consequences) this image is isomorphic to $B$, so it suffices to measure its length and the rank of doubling.
 3. **Investigate further reductions.**
-   - Proving **$b \ge 1$** would exclude all six pairs with $b=0$, leaving **20**. The [grade-15 candidate](math/57-moore/survival.md) still requires survival after grade 27 and a proof that its grade-18 double is not hit.
-   - Bound short doubling (hidden 2-extensions of jump ≤ 3). The [sensitivity estimates](data/sensitivity.csv) use the December 20 baseline of 787 pairs.
+   - Proving **$b \ge 1$** would exclude all six pairs with $b=0$, leaving **10**. The [grade-15 family](math/57-moore/survival.md) has zero absolute double through 18. Any later double must start at 30, 32 or 34.
    - At $s=34$, the [stable comparison](math/09-prime2-dec24-d3sq-and-f34.md) sends mask 6 to `#14824 (195,33)` with $l=9979$. The [high-grade tests](math/52-high/) rule out any further outgoing loss there. The incoming rank remains open. The conditional counts of 745 and 723 there use the December 23 baseline of 754 pairs.
 
 ---
@@ -162,7 +165,7 @@ Write $X = \pi_{200}(S^3)_{(2)} \cong (\mathbb{Z}/2)^a \oplus (\mathbb{Z}/4)^b$,
 The [current checker](data/bounds_current.py) uses integer arithmetic to verify the current bounds and pair lists against the [787-pair snapshot](data/baseline_787/). It also checks the conditional calculation against the [754-pair snapshot](data/baseline_754/). For the [rank proof](math/74-global/rank-one.md#reproduction), set the shell variable `ARCHIVE` to the root of a checkout of the tag [archive/pre-simplify](https://github.com/3spm/pi200-s3/tree/archive/pre-simplify). Among the new rank checks, only the mixed comparison needs that checkout.
 
 ```bash
-python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98 -> 86 -> 84 -> 69 -> 65 -> 64 -> 62 -> 59 -> 56 -> 49 -> 46 -> 40 -> 36 -> 30 -> 27 -> 26 -> 22 -> 20
+python3 -B data/bounds_current.py         # 787 -> 486 -> 481 -> 477 -> 459 -> 435 -> 430 -> 406 -> 369 -> 365 -> 361 -> 338 -> 321 -> 311 -> 306 -> 284 -> 277 -> 275 -> 260 -> 251 -> 238 -> 212 -> 158 -> 150 -> 142 -> 128 -> 119 -> 101 -> 99 -> 98 -> 86 -> 84 -> 69 -> 65 -> 64 -> 62 -> 59 -> 56 -> 49 -> 46 -> 40 -> 36 -> 30 -> 27 -> 26 -> 22 -> 20 -> 16
 python3 -B math/74-global/inverse.py
 python3 -B math/75-h/a29.py
 python3 -B math/75-h/a28.py
@@ -172,6 +175,8 @@ python3 -B math/75-h/erjoint.py
 python3 -B math/75-h/c21count.py
 python3 -B math/75-h/w.py
 python3 -B math/75-h/count.py
+python3 -B math/75-h/i18.py
+python3 -B math/75-h/i18count.py
 python3 -B math/74-global/high.py
 python3 -B math/74-outgoing/product-rank.py
 python3 -B math/74-outgoing/elementary.py

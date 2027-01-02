@@ -76,7 +76,8 @@ AFTER28 = {**NO29, (-1, -1): -27, (-1, 0): -23, (-1, 1): -18, (-1, 3): -8}
 BEFORE_THETA = {**AFTER28, (-1, -2): -28, (-1, 0): -24, (0, 1): 4,
                 (1, 3): 37, (-1, 1): -20, (-1, 3): -12}
 BEFORE_B30 = {**BEFORE_THETA, (-1, -1): -28, (-1, 0): -25, (-1, 1): -21, (-1, 3): -13}
-BOUNDS = {**BEFORE_B30, (-1, 0): -26, (0, 1): 3, (-1, 1): -23, (-1, 3): -17}
+BEFORE_I18 = {**BEFORE_B30, (-1, 0): -26, (0, 1): 3, (-1, 1): -23, (-1, 3): -17}
+BOUNDS = {**BEFORE_I18, (1, 2): 33, (1, 3): 35}
 DOUBLING = DATA.parent / 'math' / '34-doubling'
 
 
@@ -880,20 +881,31 @@ def check(generate=False):
     assert len(latest)==102 and sum(len(choices(r)) for r in latest)==105
     assert remaining-project(latest)=={(25,3),(25,4)}
     remaining=project(latest)
+    assert remaining=={p for p in original if fits(*p,BEFORE_I18)}
+    assert all(max(u*a+v*b for a,b in remaining)==cap for (u,v),cap in BEFORE_I18.items())
+    assert remaining=={(a,b) for b in range(4)
+                       for a in range(max(28-b,26),min(33-b,34-2*b,37-3*b)+1)}
+    counts.append(len(remaining))
+    # Section 75, i18.md. Z14[6] has connecting symbol X18[8].
+    incoming = [r for r in latest if r['state'][0]=='I']
+    assert len(incoming)==48 and all(len(choices(r))==1 for r in incoming)
+    assert remaining-project(incoming)=={(27,3),(28,3),(30,2),(32,1)}
+    remaining=project(incoming)
     assert remaining=={p for p in original if fits(*p,BOUNDS)}
     assert all(max(u*a+v*b for a,b in remaining)==cap for (u,v),cap in BOUNDS.items())
     assert remaining=={(a,b) for b in range(4)
-                       for a in range(max(28-b,26),min(33-b,34-2*b,37-3*b)+1)}
+                       for a in range(max(28-b,26),min(33-2*b,35-3*b)+1)}
     counts.append(len(remaining))
     allowed, excluded = [], []
     for row in baseline:
         (allowed if tuple(map(int, row[:2])) in remaining else excluded).append(row)
-    assert len(allowed) == 20 and len(excluded) == 767
+    assert len(allowed) == 16 and len(excluded) == 771
     check_csv('allowed.csv', allowed)
     check_csv('excluded.csv', excluded)
     print('Current calculation', ' -> '.join(map(str, counts)))
     print('Theta = 0 leaves 117 signatures with 120 refined witnesses over 22 pairs')
     print('c30 <= i18 leaves 102 signatures with 105 refined witnesses over 20 pairs')
+    print('i18 = 1 leaves 48 signatures with one witness each over 16 pairs')
     print('Current bounds for u*a + v*b by (u,v)', BOUNDS)
     high = max(b for a, b in remaining)
     print(f'At b = {high} the remaining a values are', sorted(a for a, b in remaining if b == high))

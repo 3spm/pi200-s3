@@ -1,12 +1,12 @@
 # How to decide $b$ in $\pi_{200}(S^3)$
 
-**The decision is still open.** Of the [20 possible pairs](data/allowed.csv),
+**The decision is still open.** Of the [16 possible pairs](data/allowed.csv),
 six have $b=0$, with $28\le a\le33$. One nonzero double in the actual
 group eliminates those six. Proving zero requires exhausting every
 possible double. This plan gives both stopping criteria and, if run to
 the end, the exact pair $(a,b)$.
 
-[First unfinished calculation](#1-decide-whether-the-line-at-18-is-hit) ·
+[Resolved incoming rank and remaining columns](#1-decide-whether-the-line-at-18-is-hit) ·
 [Sphere calculation](math/76-grade18/lift.md) ·
 [Starting tables](math/77-decision/through17.json) ·
 [How to compute each entry](math/77-decision/) ·
@@ -44,10 +44,12 @@ gives five candidate increments, each at most one. The
 [marked fibre calculation](math/75-h/erjoint.md) gives $c_{21}=0$.
 The [incoming calculation](math/75-h/in21.md) also gives $i_{21}=0$,
 so the second letter in each five-letter state is fixed to S.
+The [incoming line at 18](math/75-h/i18.md) is hit, fixing the first
+letter to I. Only three possible increments remain.
 
 | $t$ | Representative in $X_t$ | Possible birth grades of a half | Maximum tests in step 4 |
 |---:|---:|---|---:|
-| 18 | 8 | 13–15 | 18 |
+| 18 | 8 | 13–15 | 0 |
 | 30 | 3 | 13–19 | 28 |
 | 32 | 1 | 13–19, 21, 23 | 30 |
 | 34 | 6 | 13–19, 21, 23 | 30 |
@@ -79,7 +81,14 @@ The smaller spheres $S^4,S^7,S^9,\ldots$ below are comparison **targets**
 that make a particular obstruction easier to study. They do not replace
 the degree-200 and degree-201 sources.
 
-## 1. Decide whether the line at 18 is hit
+<a id="1-decide-whether-the-line-at-18-is-hit"></a>
+
+## 1. The line at 18 is hit
+
+A [lift of $Z_{14}[6]$](math/75-h/i18.md) through 17 has connecting
+symbol $X_{18}[8]$. The two columns at indices 9 and 10 sum to mask
+8 in this placement. Hence $i_{18}=1$ and $c_{18}=0$. Their individual
+values remain open. The full kernel is needed to continue lifting.
 
 Start with the [tables through 17](math/77-decision/through17.json).
 From the repository root run
@@ -100,10 +109,10 @@ Here $\ell$ reads bit 2 in the uncorrected test at 17 from $Z_{12}[2]$.
 | 4 | `13.2` | $Z_{13}[4]$ | $A_6$ |
 | 5 | `13.3` | $Z_{13}[8]+Z_{14}[8]+Z_{15}[1]$ | $A_7$, zero modulo $A_1,A_2,A_3$ |
 | 8 | `14.0` | $Z_{14}[1]$ | $A_1$ |
-| 9 | `14.1` | $Z_{14}[2]$ | $A_2$ |
+| 9 | `14.1` | $Z_{14}[2]$ | $A_2=d$ |
 | 10 | `14.2` | $Z_{14}[4]$ | $A_3=1+d$ |
 
-First pursue index 10. In the notation $U_m(n,s)$ for the unstable
+To separate indices 9 and 10, one can study the following differential. In the notation $U_m(n,s)$ for the unstable
 Adams second page of $S^m$, let $d$ be bit 2 of
 $d_4 U_3(164,11)[4]$ in $U_3(163,15)$. The [new sphere calculation](math/76-grade18/lift.md)
 gives a page-four source on $S^7$, its image on $S^9$ and an explicit
@@ -128,17 +137,9 @@ for each lift before taking third differentials.
    It applies to all eight entries. Save the chosen corrections and the
    resulting masks $0$ or $8$ in a working copy of the table.
 
-A single 8 gives $i_{18}=1$ and $c_{18}=0$. In particular $d=0$ does this.
-If $d=1$, six further tests of vanishing remain before using
-the dependence of $A_7$. Vanishing of the entire row gives $i_{18}=0$.
-The [conditional counts](math/77-decision/decision.py) give 16 pairs for a hit, 19 for no hit and
-14, all with $b>0$, for a proved actual double at 18. The first two
-branches overlap after projection to pairs. Neither value of $d$ by
-itself settles $b$. Complete the row for the later lifting steps, even
-when its rank is already known.
-
-If $i_{18}=0$, the [Moore comparison at 30](math/75-h/b30.md)
-also gives $c_{30}=0$. The incoming test at 30 still matters.
+Either value of $d$ gives a pivot. In the common placement the two
+entries are $8d$ and $8(1+d)$, with the scalar arithmetic in
+$\mathbb F_2$. Do not fill either individual column from the sum alone.
 
 ## 2. Produce all the actual halves
 
@@ -162,20 +163,13 @@ specifies every input, output, basis change and stopping grade.
    These generate $B$. The [suffix argument](math/77-decision/#why-the-compression-is-exact)
    proves that removing a pivot this way loses no hidden double.
 
-At $s=20$ the list length must be $33-i_{18}$. After stage 27 its
-projection through 20 must have length $28-i_{18}$. Here length means
-$\log_2$ of the group order. The [finite calculation](math/74-outgoing/finite20.md)
-gives the stronger checkpoint
-
+At $s=20$ the list length is 32. After stage 27 its projection through
+20 has length 27. Here length means $\log_2$ of the group order. The
+[finite calculation](math/74-outgoing/finite20.md) now gives
 $$
- J=\operatorname{im}(A_{27}\to A_{20})
-   \cong C_2^{26+i_{18}}\oplus C_4^{1-i_{18}},\qquad
- A_{20}\cong J\oplus C_2^5.
+ J=\operatorname{im}(A_{27}\to A_{20})\cong C_2^{27},
+ \qquad A_{20}\cong C_2^{32}.
 $$
-
-Thus even a confirmed $C_4$ in $J$ leaves a specific question. Does the
-image of $A_{36}$ in $J$ contain an element outside $J[2]$, the subgroup
-killed by two? This is precisely the grade-18 question on actual halves.
 
 ## 3. Track the first promising family during the lifts
 
@@ -195,22 +189,16 @@ generators and let $M$ be the corresponding columns of $O_s$.
 * Otherwise save a word $v$ with $Mv=0$ and $pv=1$. Carry the full kernel
   to the next stage, since a different choice of lift can matter later.
 
-**First possible positive certificate.** If $i_{18}=0$ and bit 1 is still
-attained at 36, the surviving word and the zero incoming row prove
-$b>0$. The checker tracks the masks in `X15_projections`. If this family
-dies, halves beginning at 13 or 14 can still contribute. Include them in
-step 4. If $i_{18}=1$, keep all the halves for later targets even though
-their doubles vanish through 18.
+The grade-18 symbol is an incoming boundary. Keep all surviving
+halves for later targets even though their doubles vanish through 18.
 
-## 4. Evaluate the four quotients, in order
+## 4. Evaluate the three remaining quotients in order
 
-Use $t=18,30,32,34$. Maintain a basis of **combinations of halves**
-whose doubles are zero through the previous target. Start with one unit
-per generator born through 15. Add those born in 16–19 before 30 and
-those born in 20–23 before 32. This uses
-$2F^{16}\subset F^{30}$, $2F^{20}\subset F^{32}$ and $2F^{24}=0$.
-The bounds in the first table give at most 106 residuals across all four
-targets.
+Use $t=30,32,34$. Maintain a basis of combinations of halves whose
+doubles vanish through the previous target. Start with one unit per
+generator born through 19. Add those born in 20–23 before 32.
+This uses $2F^{20}\subset F^{32}$ and $2F^{24}=0$. The bounds in the
+first table give at most 88 residuals across the three targets.
 
 1. Reduce the listed target mask $u_t$ by $D_t$. If it is hit, record the
    boundary word and $c_t=0$. Keep the entire active list.
@@ -229,20 +217,19 @@ targets.
    of the chosen representatives or recompute them. Labels can be reduced
    modulo two because $4B=0$.
 
-For example, two independent halves may both double to 8 at 18. That is
-one rank at 18. Their sum now doubles to zero there and could expose a
-second rank at 30. Counting the two initial hits separately or dropping
-both halves would each give an unreliable answer.
+For example, two independent halves may both give the same nonzero
+double at 30. Their sum is in the kernel at 30 and might give a
+second rank at 32. Retaining the kernel accounts for both possibilities.
 
 ## 5. Read off the answer and audit the proof
 
 $$
- \boxed{b=c_{18}+c_{30}+c_{32}+c_{34},\qquad
+ \boxed{b=c_{30}+c_{32}+c_{34},\qquad
         a=1+\log_2|B|-2b.}
 $$
 
-Four zero ranks prove $b=0$. One nonzero rank decides positivity.
-All four ranks decide the exact value. The length of $B$ comes from the
+Three zero ranks prove $b=0$. One nonzero rank decides positivity.
+All three ranks decide the exact value. The length of $B$ comes from the
 same lifting tables. Check the [length identity](math/77-decision/#audit)
 and [allowed pairs](data/allowed.csv). Save the map representatives,
 choices of nullhomotopies, basis changes, obstruction columns, incoming
@@ -263,6 +250,6 @@ specifies the same obstruction by a finite extension problem. Without a
 verified transfer to minimal coordinates one can [compute the image
 directly](math/77-decision/#direct-finite-decision) in the uncompressed
 tower. That gives a termination argument. Its size is prohibitive for a
-naive enumeration. The 106 bound applies only to the last pass of the
+naive enumeration. The 88 bound applies only to the last pass of the
 compressed plan. None of these counts estimates the runtime of the
 missing geometry.

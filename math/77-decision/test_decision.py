@@ -81,13 +81,22 @@ class TestDecision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'd1'):
             d.check(seed, [])
 
+    def test_incoming_18(self):
+        data = json.loads((d.HERE / 'through17.json').read_text())
+        data['D']['18'] = [0]*25
+        with self.assertRaisesRegex(ValueError, 'grade 18 must hit unit 8'):
+            d.check(data, [])
+        data['D']['18'][8] = 8
+        with self.assertRaisesRegex(ValueError, 'grade 18 columns must sum to 8'):
+            d.check(data, [])
+
     def test_algebraic_completion(self):
-        # Exercise both branches on mock data in memory. These are deliberately
-        # artificial columns and are not estimates for any unresolved maps.
-        for hit in (0, 1):
+        # Model each possible choice of the pivot on units 2 and 4.
+        # Neither value of the degree-164 coefficient is assumed.
+        for pivot in (9, 10):
             data = json.loads((d.HERE / 'through17.json').read_text())
             data['D']['18'] = [0]*25
-            data['D']['18'][10] = hit*8
+            data['D']['18'][pivot] = 8
             for _ in range(60):
                 history = []
                 try:
@@ -109,13 +118,11 @@ class TestDecision(unittest.TestCase):
                             21: ['18.1'], 22: ['17.1', '20.1', '20.2', '20.3']}
                     for j, label in enumerate(kill.get(s, [])):
                         cols[labels.index(label)] = 1 << j
-                if k == 'R' and s == 18:
-                    ids = history[-1]['ordered_labels']
-                    cols[ids.index('15.0')] = 8
+                self.assertNotEqual((k, s), ('R', 18))
                 data[k][str(s)] = cols
             else:
                 self.fail('did not finish mock calculation')
-            self.assertEqual((out['a'], out['b']), (33, 0) if hit else (32, 1))
+            self.assertEqual((out['a'], out['b']), (33, 0))
 
 
 if __name__ == '__main__':

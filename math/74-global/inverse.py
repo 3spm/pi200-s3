@@ -1,4 +1,4 @@
-"""Check the endpoint projections from the 49-pair model through the comparison at 30.
+"""Check the endpoint projections from the 49-pair model through the incoming calculation at 18.
 
 Run from the project root. Only --generate uses SciPy. Verification of
 both directions is integral and does not use an optimization library.
@@ -340,8 +340,6 @@ def main(generate=False):
     summary, rows = summarize(kept, latest)
     assert len(kept) == 20 and len(rows) == 112 and sum(r[2] for r in summary[1:]) == 102
     assert set(pairs)-set(kept) == {(25,3), (25,4)}
-    with (DATA / 'allowed.csv').open() as f:
-        assert kept == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
     final = list(possibilities(details=True))
     assert final == [r for r in detailed if r[6][2]!='C' or r[6][0]=='I']
     assert len(final)==105 and {r[0] for r in final}==set(kept)
@@ -349,7 +347,18 @@ def main(generate=False):
     fine = {(pair, w, a30, a32) for pair, _, _, _, a30, a32, w, *_ in final}
     assert fine <= coarse and len(fine)==102
     assert len({(pair,w) for pair,w,_,_ in fine})==93
-    print('PASS 20 pairs, 105 refined witnesses, 102 signatures and 93 pair/state choices')
+    print('PASS checkpoint of 20 pairs, 105 refined witnesses, 102 signatures and 93 pair/state choices')
+    # Incoming at 18 on Z14[6], see ../75-h/i18.md.
+    now = [r for r in final if r[6][0]=='I']
+    selected = {(pair,w,a30,a32) for pair,w,a30,a32 in fine if w[0]=='I'}
+    assert len(now)==len(selected)==48
+    assert {(r[0],r[6],r[4],r[5]) for r in now}==selected
+    assert len({(r[0],r[6]) for r in now})==45
+    allowed = sorted({r[0] for r in now}, key=lambda ab: ab[::-1])
+    assert set(kept)-set(allowed)=={(27,3),(28,3),(30,2),(32,1)}
+    with (DATA / 'allowed.csv').open() as f:
+        assert allowed == [(int(t['a']), int(t['b'])) for t in csv.DictReader(f)]
+    print('PASS 16 pairs, 48 signatures and 45 pair/state choices')
 
 
 if __name__ == '__main__':

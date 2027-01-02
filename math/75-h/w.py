@@ -1,6 +1,14 @@
-"""Project the three pinch ranks and finite double constraints, through the comparison at 30."""
-from pathlib import Path
+"""Project the three pinch ranks and finite double constraints, through the incoming calculation at 18."""
 import csv
+from pathlib import Path
+
+
+def current_witnesses():
+    """Detailed rows after the incoming test. Keep possibilities() for earlier replays."""
+    for r in possibilities(details=True):
+        if r[6][0]=='I':
+            yield r
+
 
 if not __debug__:
     raise RuntimeError('Run with assertions enabled')
@@ -8,7 +16,7 @@ if not __debug__:
 
 def possibilities(*, historical=False, before28=False, before21=False, before_in21=False,
                   before_theta=False, before_b30=False, details=False):
-    """Yield current witnesses, or the 40, 36, 30, 27, 26 and 22 pair checkpoints."""
+    """Yield the pre-i18 witnesses, or the 40, 36, 30, 27, 26 and 22 pair checkpoints."""
     assert sum((historical,before28,before21,before_in21,before_theta,before_b30))<=1
     path = Path(__file__).resolve().parents[1] / '74-global' / 'late_signatures.csv'
     with path.open() as f:
@@ -99,6 +107,11 @@ if __name__=='__main__':
     kept = {r[0] for r in latest}
     assert (len(latest),len(kept))==(105,20)
     assert pairs-kept=={(25,3),(25,4)}
-    print('Current c30 <= i18, 105 rows and 20 pairs')
+    print('Checkpoint c30 <= i18, 105 rows and 20 pairs')
     ranks(latest, [(1,[5,9,13]), (3,[0,3,7,8,6,4])])
-    print('PASS remaining pairs',sorted(kept))
+    print('PASS pairs before i18', sorted(kept))
+    final=list(current_witnesses())
+    current_pairs={r[0] for r in final}
+    assert len(final)==48 and len(current_pairs)==16
+    assert kept-current_pairs=={(27,3),(28,3),(30,2),(32,1)}
+    print('PASS i18 = 1, 48 rows and 16 pairs',sorted(current_pairs))

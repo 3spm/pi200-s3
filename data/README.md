@@ -2,12 +2,14 @@
 
 All live numerical outputs, certificates, minimal resolution slices, and offline replay scripts needed to reproduce the current state of $\pi_{200}(S^3)$.
 
-## Current results (31 December 2026 UTC)
+## Current results (2 January 2027 UTC)
 
 | File | Description |
 |---|---|
-| `allowed.csv` | Current **22** candidate $(a,b)$ pairs |
-| `excluded.csv` | **765** pairs removed from the December 20 list of 787 |
+| `allowed.csv` | Current **16** candidate $(a,b)$ pairs |
+| `excluded.csv` | **771** pairs removed from the December 20 list of 787 |
+| [Incoming line at 18](../math/75-h/i18.md) | $i_{18}=1$ removes $(27,3),(28,3),(30,2),(32,1)$ and leaves [48 witnesses](../math/75-h/i18count.py). |
+| [Comparison at 30](../math/75-h/b30.md) | $c_{30}\le i_{18}$ removes $(25,3),(25,4)$ and leaves 20 pairs. |
 | [Double at 21](../H.md) | $\theta=0$ removes $(24,3),(24,4),(25,2),(26,1)$, leaving 22 pairs and [120 refined witnesses](../math/75-h/w.py). |
 | [Incoming test at 21](../math/75-h/in21.md) | $i_{21}=0$ removes $(27,0)$, leaving 26 pairs and 192 refined witnesses. |
 | [Early doubling test](../math/75-h/early21.md) | The restriction $c_{21}\le i_{18}$ leaves 27 pairs. The [refined count](../math/75-h/count.py) checks 312 witnesses at this step. |
@@ -52,9 +54,10 @@ All live numerical outputs, certificates, minimal resolution slices, and offline
 
 The model counts $a-1$ because the high order-two summand has already split off. Restoring that summand, the current candidates are exactly the integer pairs satisfying
 $$
-a\ge25,\qquad b\ge0,\qquad 28\le a+b\le33,\qquad a+2b\le34,\qquad a+3b\le37.
+a\ge26,\qquad b\ge0,\qquad 28\le a+b,\qquad a+2b\le33,\qquad a+3b\le35.
 $$
-For $b=0,1,2,3,4$ the respective ranges of $a$ are $28$–$33$, $27$–$32$, $26$–$30$, $25$–$28$ and $25$ alone.
+For $b=0,1,2,3$ the respective ranges of $a$ are $28$–$33$, $27$–$31$,
+$26$–$29$ and $26$ alone. All 48 signatures have initial letters IS.
 
 The [finite double formula](../math/75-h/c21test.md) with $i_{21}=\theta=0$ gives $c_{21}=0$ and $u=S_{18}$. Of the 183 signatures at the 26-pair checkpoint, 135 have $S_{21}=1$. The [pinch tests](../math/75-h/w.md) with this value of $u$ retain 117 signatures with 120 choices of refined data. Both the 135 and the 117 project to the same 22 pairs.
 

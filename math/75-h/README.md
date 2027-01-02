@@ -20,23 +20,24 @@ images is $h$. The value of $h$ remains open.
 The [new marked comparison](erjoint.md) proves $\theta=c_{21}=0$.
 The [comparison at 30](b30.md) proves $c_{30}\le i_{18}$ and
 excludes $(25,3),(25,4)$.
-The [count](count.py) checks the 105 refinements of the 102
-remaining signatures. The pair projections overlap.
+The [incoming calculation at 18](i18.md) gives $i_{18}=1$.
+In the common placement, $A_2+A_3=1$. The [updated count](i18count.py)
+leaves 48 signatures. Several signatures may project to one pair.
 
 | Condition | Pairs |
 |---|---:|
-| Current constraints | 20 |
+| Current constraints | 16 |
 | $h=0$ | 7 |
-| $h>0$ | 16 |
-| $\pi u$ or $\pi v$ nonzero | 13 |
-| $\pi u\ne0$ | 11 |
-| $S_{30}=1$ | 16 |
-| $i_{34}=1$ | 14 |
-| $i_{34}=0$ | 16 |
+| $h>0$ | 11 |
+| $\pi u$ or $\pi v$ nonzero | 10 |
+| $\pi u\ne0$ | 8 |
+| $S_{30}=1$ | 11 |
+| $i_{34}=1$ | 11 |
+| $i_{34}=0$ | 12 |
 
 A proof of $h>0$ would remove exactly
 $$
- (26,2),(26,3),(27,1),(28,0).
+ (26,2),(26,3),(27,1),(27,2),(28,0).
 $$
 Run the following from the repository root.
 
@@ -47,6 +48,8 @@ Run the following from the repository root.
     python3 -B math/75-h/a28.py
     python3 -B math/75-h/count.py
     python3 -B math/75-h/w.py
+    python3 -B math/75-h/i18.py
+    python3 -B math/75-h/i18count.py
 
 On the 411 refinements before the restrictions at 21, $t_{27}=1$ by the [joint bounds](../74-rank/joint.md).
 The bound $a+b\le27+\tau+S_{30}$ from

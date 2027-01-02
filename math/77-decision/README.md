@@ -5,7 +5,9 @@
 
 The algorithm below decides the exact $b$ under the hypotheses of
 [§51](../51-tail/#consequences) and [§73](../73-doubles/#candidate-list).
-The current data stop at the incoming row at 18. This directory supplies
+The [rank at 18](../75-h/i18.md) is one. The starting file leaves the
+individual columns of this row open. Their values are needed to
+continue the kernel calculation. This directory supplies
 a calculation plan, a proved reduction and a checker for the resulting
 tables. It does not contain the missing geometric lifts.
 
@@ -45,7 +47,7 @@ Append the vertical generators in ascending bit order. Store generator
 labels, lifts and nulls, including any change of a lift by a vertical
 class. The label records birth, not the current representative.
 
-Only $D_t$ at the four remaining targets enters the final quotient tests directly.
+Only the three targets at 30, 32 and 34 enter the final quotient tests directly.
 The other $D_s$ are useful for constructing representatives, for removing
 earlier residues and for compressing the lists. We can retain all $Z_s$
 without deciding any incoming map from degree 202. They may represent
@@ -151,14 +153,14 @@ give the following final schedule.
 
 | $t$ | $u_t$ | $\dim X_t$ | Maximum $D_t$ columns before compression | Active words at most |
 |---:|---:|---:|---:|---:|
-| 18 | 8 | 5 | 28 | 18 |
+| 18 | 8 | 5 | 28 | 0 residuals |
 | 30 | 3 | 7 | 85 | 28 |
 | 32 | 1 | 9 | 95 | 30 |
 | 34 | 6 | 4 | 109 | 30 |
 
 Grade 21 is fixed to S by [the incoming calculation](../75-h/in21.md)
 and [the double calculation](../75-h/erjoint.md). Retain $D_{21}$ for
-lifting. The final schedule requires at most 106 masks, or 676 bits,
+lifting. Grade 18 is fixed to I. The final schedule requires at most 88 masks, or 586 bits,
 before positive pivots and hits.
 These are bounds on output sizes. Producing one mask may require
 computing many intermediate extensions.
@@ -339,7 +341,7 @@ $L_{20}=33-i_{18}$ and the length $28-i_{18}$ of the image from 27
 through 20 using [§74](../74-outgoing/finite20.md). Add one split
 involution to the length of $B$ and subtract twice the doubling rank to
 obtain $a$. The letter at each target is `I` for hit, `C` for a
-double and `S` for neither. Compare the five letters, including the fixed S at 21, and $(a,b)$
+double and `S` for neither. Compare the five letters, including I at 18 and S at 21, and $(a,b)$
 with the [refined endpoint enumeration](../75-h/w.py). This last comparison is a
 consistency check. Membership in the enumeration cannot establish an
 actual class or boundary.
@@ -358,7 +360,7 @@ The optional archive check reads the unpacked
 at `bounds_20261220/source/bockstein_20261214/left/full21.res`.
 It checks the hash, header, basis order and counts. The tests include
 exhaustive small binary examples and two deliberately artificial
-completions in memory to exercise both endings of the algorithm.
+completions in memory with opposite choices of pivot at 18. The checker rejects an empty incoming image at 18 and requires the two columns of the supplied basis to sum to 8.
 
 A working file has exactly three objects `D`, `O` and `R` keyed by
 decimal grade. Each value is an array of integer **columns**, in the
@@ -366,7 +368,9 @@ order printed by `--next`. An absent row is requested automatically
 unless empty or forced zero by minimality. An explicit `null` always
 means unfinished. For example the slot `D["18"][10]` in the supplied
 file takes the integer $8(1+d)$ with $1+d$ calculated in $\mathbb F_2$.
-Do not put a coefficient 1 there in place of mask 8.
+The companion entry at index 9 is $8d$ in this same placement.
+The sum of the two is known. Neither individual value is supplied
+by the rank proof. Do not put a coefficient 1 in place of mask 8.
 
 * In `D` and `O`, `s.i` is the label born at grade $s$ with unit $2^i$.
   Read `lift201` and `lift200` as lists of **previous-stage** labels to

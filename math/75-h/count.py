@@ -1,4 +1,4 @@
-"""Verify historical projections and the sharp inequalities through the comparison at 30."""
+"""Verify historical projections and the sharp inequalities through the incoming test at 18."""
 import csv
 from pathlib import Path
 from w import possibilities
@@ -151,7 +151,7 @@ def check():
     assert len(kept)==20
     assert len({r[0] for r in latest if r[6][4]=='S'})==11
     assert len({r[0] for r in latest if 'S' in r[6][3:]})==13
-    print('Current c30 <= i18, 105 rows and 20 pairs')
+    print('Checkpoint c30 <= i18, 105 rows and 20 pairs')
     for test,expected in [((0,0),(18,9)),((0,1),(9,6)),((1,0),(54,14)),((1,1),(24,9))]:
         pool=[r[0] for r in latest if r[4:6]==test]
         assert (len(pool),len(set(pool)))==expected
@@ -159,7 +159,9 @@ def check():
     assert kept-{r[0] for r in latest if sum(r[4:6])<=1}=={(26,2),(27,1),(28,0)}
     print('PASS c30 <= i18 removes', sorted(remaining-kept))
     print('PASS h counts',list(map(len,classes)),'and 37 quadruples (a,b,h,S30)')
-    print('PASS remaining pairs',sorted(kept))
+    print('PASS pairs before i18', sorted(kept))
+    from i18count import check as check_incoming
+    check_incoming()
 
 
 if __name__ == '__main__':

@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DIGEST = 'c7ce21502af83485a1acb22c830100cb482dc87b7024e66a0f31c0c75bfd33e5'
 TARGETS = {18: 8, 21: 18, 30: 3, 32: 1, 34: 6}
-# Retain all five letters for endpoint comparisons. The second is now
-# fixed to S, leaving four residual rows with the following birth limits.
+# Retain all five letters. The first two are fixed to I and S.
+# At 18 we keep the birth bound for carrying the active list forward.
 LIMITS = {18: (15, 18), 30: (19, 28), 32: (23, 30), 34: (23, 30)}
 with (HERE / 'layers.csv').open() as f:
     rows = list(csv.DictReader(f))
@@ -172,15 +172,15 @@ def verify_layers(path):
 
 
 def branches():
-    possibilities = runpy.run_path(str(HERE.parent / '75-h/w.py'))['possibilities']
-    rows = list(possibilities(details=True))
-    require(len(rows) == 105, 'unexpected number of refined witnesses')
+    current = runpy.run_path(str(HERE.parent / '75-h/w.py'))['current_witnesses']
+    rows = list(current())
+    require(len(rows) == 48, 'unexpected number of refined witnesses')
     sigs = set()
     for pair, _, _, _, _, _, state, u, _, _ in rows:
         require(state[1] == 'S' and u == int(state[0] == 'S'), 'violates theta = 0')
         require(state[2] != 'C' or state[0] == 'I', 'violates c30 <= i18')
         sigs.add((*pair, state))
-    require(len(sigs) == 93, 'unexpected number of pair/state choices')
+    require(len(sigs) == 45, 'unexpected number of pair/state choices')
     with (ROOT / 'data/allowed.csv').open() as f:
         allowed = {(int(r['a']), int(r['b'])) for r in csv.DictReader(f)}
     require({(a, b) for a, b, st in sigs} == allowed, 'integer projections disagree')
@@ -197,11 +197,12 @@ def plan():
         free = sum(target[s]*sum(source[:s-1]) for s in range(11, last+1))
         print(name, 'through', last, 'bits <=', raw, 'excluding adjacent zeros <=', free)
     print('grade mask Xdim Dcols<= source_end tests<=')
-    for t, limit in LIMITS.items():
+    tests = {t: lim for t,lim in LIMITS.items() if t != 18}
+    for t, limit in tests.items():
         print(t, TARGETS[t], X[t], sum(Z[:t]), *limit)
-    print('Grade 21 is fixed to S by i21 = c21 = 0')
-    print('Total tests <=', sum(n for _, n in LIMITS.values()),
-          'residual bits <=', sum(X[t]*n for t, (_, n) in LIMITS.items()))
+    print('Grade 18 is fixed to I by i18 = 1 and 21 to S by i21 = c21 = 0')
+    print('Total tests <=', sum(n for _, n in tests.values()),
+          'residual bits <=', sum(X[t]*n for t, (_, n) in tests.items()))
     sigs = branches()
     for label, states in [('all', 'ICS'), ('hit', 'I'), ('unhit', 'CS'), ('double', 'C')]:
         pairs = {(a, b) for a, b, st in sigs if st[0] in states}
@@ -257,7 +258,11 @@ def check(data, history):
                 expected = {16: 1, 17: 2, 19: 3, 20: 1}.get(s, 0)
                 if s == 18:
                     hit = int(not Span(cols).reduce(8)[0])
-                    expected = hit
+                    require(hit, 'grade 18 must hit unit 8 by section 75')
+                    seed = json.loads((HERE / 'through17.json').read_text())['D']
+                    if all(data['D'].get(k) == v for k, v in seed.items() if int(k) < 18):
+                        require(cols[9] ^ cols[10] == 8, 'grade 18 columns must sum to 8')
+                    expected = 1
                 require(step['D_rank'] == expected, f'D rank at {s} contradicts section 74')
         cols = read_row(data, 'O', s, x, Y[s], True)
         if s >= 16:
@@ -301,7 +306,6 @@ def check(data, history):
             if died is None and s >= 16:
                 require('lift_word' in step['coset'], 'survival has no certificate')
     final = [k for k in x if birth(k) <= 34]
-    projected = {k: v for k, v in zip(x, tags) if birth(k) == 15}
     require(len(final) == length, 'image length mismatch')
     history.append({'image_length': length, 'ordered_labels': final,
                     'grade15_first_loss': died, 'hit18': hit})
@@ -327,16 +331,9 @@ def check(data, history):
         require(len(active) <= bound, f'too many inputs at {t}')
         required = active if Span(incoming[t]).reduce(mask)[0] else []
         values = read_row(data, 'R', t, required, X[t])
-        if t == 18:
-            for w, v in zip(required, values):
-                k = final[w.bit_length()-1]
-                if k in projected:
-                    require(v == 8*(projected[k] & 1), 'grade-15 double contradicts section 58')
         active, result = one_line(incoming[t], X[t], mask, active, values)
         state += result['state']
         history.append({'target': t, 'words': required, **result})
-        if t == 18 and died is None and not hit:
-            require(state == 'C', 'the surviving grade-15 family forces a double')
     b = state.count('C')
     a = 1 + length - 2*b
     require((a, b, state) in branches(), 'inconsistent with the endpoint enumeration')
